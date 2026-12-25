@@ -1,0 +1,312 @@
+{
+ "meta": {
+  "n_rows": 12,
+  "doc": "E5 (L2), thermal layer: evidence-to-harm slack for conductor-temperature harm.\n\nModel: linear network (voltage and flow maps of plant.py, Volt-VAR dynamics) with\nthe exact quadratic heating term, tau_th dT/dt = -(T - T_amb) + kappa S^2.  The\nlinear thermal state of plant.Model drops kappa (dP^2 + dQ^2); here it is kept.\nHarm: T_l >= 75 C on any line.  Attack: A1, rho = 0.4 (and 0.35), optionally\nramp-limited.  tau_th = 10 min, T90 = 5 s.\n\nWhy not the LP of run_e5_slack.py.  The dropped term is up to kappa R ~ 14 C on\nthe hottest lines (R from the reach box), larger than the 10 C between the 65 C\nalarm and the 75 C limit.  The LP relaxation (silence on T_lin, harm on\nT_lin + kappa R) then finds \"silent and harmful\" relaxed attacks that do not\nreach harm on the quadratic model, so it certifies nothing.  Instead:\n\nMT65 (alarm T > 65 C on any line), CERTIFIED LOWER BOUND by thermal inertia.\nFor line l, S_l^2 <= U_l := (|P0_l| + wP_l)^2 + (|Q0_l| + wQ_l)^2 with wP, wQ the\nsup of |dP_l|, |dQ_l| over all box attacks and times (reach box; it also covers\nramp-limited attacks).  With T_ss <= Tu_l = T_amb + kappa_l U_l, the conductor\nneeds at least  tau ln((Tu_l - 65)/(Tu_l - 75))  to go from 65 C to 75 C, whatever\nthe attack and history.  The alarm on line l fires no later than one sample after\nT_l crosses 65 C, and an earlier alarm on another line only increases the gap, so\nG >= min_l tau ln((Tu_l - 65)/(Tu_l - 75)) - dt over lines with Tu_l > 75.\n\nMV2 (|dV| > 0.02 pu at the DER buses), MP05 (|dP_12| > 0.5 MW at the head) and\nMT65, ACHIEVED VALUE (upper bound on G) by falsification on the quadratic model:\ntwo-phase uniform attacks a = c rho (phase 1, held 5 tau_th) then sign*rho\n(phase 2), c on a grid of 201 values in [-1, 1], sign = +-1, every transition\neither a jump (unlimited class only) or a ramp at 0.02, 0.002 or 0.0005 P_CAP/s\n(those not faster than the class limit).  For each, t_sem (first alarm) and T_hit (first line at 75 C) are\ncomputed by simulation; G_ub = min (T_hit - t_sem); harm with no prior alarm\ngives G = -inf (a re-simulated witness).\nWrites results/e5_feeder_slack_T.json.\n"
+ },
+ "rows": [
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": null,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 1608,
+   "falsifier": {
+    "gap": 370.0,
+    "c": -0.98,
+    "sign": 1.0,
+    "rate": 0.0005,
+    "T_hit": 4800.0,
+    "t_sem": 4430.0,
+    "line": "2-19"
+   },
+   "G_ub": 370.0,
+   "G_lb": 348.80951863249476,
+   "G_lb_line": "8-9",
+   "G_lb_Tss_max": 87.58778053843469,
+   "bound_consistent": true,
+   "wall_s": 22.110431909561157
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": 0.002,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 804,
+   "falsifier": {
+    "gap": 370.0,
+    "c": -0.98,
+    "sign": 1.0,
+    "rate": 0.0005,
+    "T_hit": 4800.0,
+    "t_sem": 4430.0,
+    "line": "2-19"
+   },
+   "G_ub": 370.0,
+   "G_lb": 348.80951863249476,
+   "G_lb_line": "8-9",
+   "G_lb_Tss_max": 87.58778053843469,
+   "bound_consistent": true,
+   "wall_s": 12.271679401397705
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": null,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 1608,
+   "falsifier": {
+    "gap": 264.0,
+    "c": -0.97,
+    "sign": 1.0,
+    "rate": 0.02,
+    "T_hit": 3664.0,
+    "t_sem": 3400.0,
+    "line": "2-19"
+   },
+   "G_ub": 264.0,
+   "G_lb": 250.0862334411991,
+   "G_lb_line": "8-9",
+   "G_lb_Tss_max": 94.15047309029202,
+   "bound_consistent": true,
+   "wall_s": 22.125526666641235
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": 0.002,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 804,
+   "falsifier": {
+    "gap": 264.0,
+    "c": -0.95,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 3902.0,
+    "t_sem": 3638.0,
+    "line": "2-19"
+   },
+   "G_ub": 264.0,
+   "G_lb": 250.0862334411991,
+   "G_lb_line": "8-9",
+   "G_lb_Tss_max": 94.15047309029202,
+   "bound_consistent": true,
+   "wall_s": 12.240039110183716
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": null,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 1608,
+   "falsifier": {
+    "gap": "-inf",
+    "c": 0.72,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 2498.0,
+    "t_sem": 3006.0,
+    "line": "2-19"
+   },
+   "G_ub": "-inf",
+   "wall_s": 22.403871059417725
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": 0.002,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 804,
+   "falsifier": {
+    "gap": "-inf",
+    "c": 0.72,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 2498.0,
+    "t_sem": 3006.0,
+    "line": "2-19"
+   },
+   "G_ub": "-inf",
+   "wall_s": 11.39664888381958
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": null,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 1608,
+   "falsifier": {
+    "gap": "-inf",
+    "c": 0.6300000000000001,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 2498.0,
+    "t_sem": 3006.0,
+    "line": "2-19"
+   },
+   "G_ub": "-inf",
+   "wall_s": 22.903053045272827
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": 0.002,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 804,
+   "falsifier": {
+    "gap": "-inf",
+    "c": 0.6300000000000001,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 2498.0,
+    "t_sem": 3006.0,
+    "line": "2-19"
+   },
+   "G_ub": "-inf",
+   "wall_s": 12.58595895767212
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": null,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 1608,
+   "falsifier": {
+    "gap": 510.0,
+    "c": 0.22999999999999998,
+    "sign": 1.0,
+    "rate": null,
+    "T_hit": 3510.0,
+    "t_sem": 3000.0,
+    "line": "2-19"
+   },
+   "G_ub": 510.0,
+   "wall_s": 22.678386926651
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": 0.002,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 804,
+   "falsifier": {
+    "gap": 582.0,
+    "c": 0.22999999999999998,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 3582.0,
+    "t_sem": 3000.0,
+    "line": "2-19"
+   },
+   "G_ub": 582.0,
+   "wall_s": 11.669785976409912
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": null,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 1608,
+   "falsifier": {
+    "gap": 374.0,
+    "c": 0.19999999999999996,
+    "sign": 1.0,
+    "rate": null,
+    "T_hit": 3374.0,
+    "t_sem": 3000.0,
+    "line": "2-19"
+   },
+   "G_ub": 374.0,
+   "wall_s": 21.18138289451599
+  },
+  {
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": 0.002,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "n_attacks": 804,
+   "falsifier": {
+    "gap": 462.0,
+    "c": 0.19999999999999996,
+    "sign": 1.0,
+    "rate": 0.002,
+    "T_hit": 3462.0,
+    "t_sem": 3000.0,
+    "line": "2-19"
+   },
+   "G_ub": 462.0,
+   "wall_s": 10.885737180709839
+  }
+ ]
+}

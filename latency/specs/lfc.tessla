@@ -1,0 +1,17 @@
+-- LFC area-1 instantaneous threshold monitors (E3 MONITORS).
+-- key = sid * 1000000 + seq identifies the violating sample.
+in key: Events[Int]
+in f1: Events[Float]
+in ace1: Events[Float]
+in ptie: Events[Float]
+in tick: Events[Unit]
+
+def m_f005 = filter(key, f1 >. 0.05 || f1 <. (0.0 -. 0.05))
+def m_f010 = filter(key, f1 >. 0.1 || f1 <. (0.0 -. 0.1))
+def m_ace005 = filter(key, ace1 >. 0.05 || ace1 <. (0.0 -. 0.05))
+def m_ptie002 = filter(key, ptie >. 0.02 || ptie <. (0.0 -. 0.02))
+
+out m_f005
+out m_f010
+out m_ace005
+out m_ptie002

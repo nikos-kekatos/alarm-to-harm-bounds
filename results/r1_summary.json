@@ -1,0 +1,2802 @@
+{
+ "tau_ext": [
+  0.0,
+  0.1,
+  0.5,
+  1.0,
+  2.0,
+  4.0,
+  10.0
+ ],
+ "0": {
+  "harmful": 100,
+  "blind": 34,
+  "nonblind": 66,
+  "pre_slack_lb_range": [
+   0.0,
+   1.85
+  ],
+  "pre_credit_count": {
+   "0": 61,
+   "0.1": 47,
+   "0.5": 13,
+   "1": 4,
+   "2": 0,
+   "4": 0,
+   "10": 0
+  },
+  "post_n": 66,
+  "post_committed_witness": 42,
+  "post_committed_lb": 42,
+  "post_tight": 57,
+  "post_gap_samples_max": 3,
+  "post_lb_positive": 22,
+  "post_lb_range_positive": [
+   0.05,
+   1.75
+  ],
+  "post_credit_count": {
+   "0": 22,
+   "0.1": 20,
+   "0.5": 7,
+   "1": 4,
+   "2": 0,
+   "4": 0,
+   "10": 0
+  },
+  "post_one_sample": {
+   "no_positive_lb": 46,
+   "no_positive_lb_sampled": 44,
+   "committed_witness_gu_le_1": 42,
+   "positive": 20,
+   "positive_range": [
+    0.10000000000000002,
+    1.7
+   ],
+   "credit_count": {
+    "0": 20,
+    "0.1": 18,
+    "0.5": 6,
+    "1": 4,
+    "2": 0,
+    "4": 0,
+    "10": 0
+   }
+  },
+  "post_old_positive_but_committed": 37,
+  "old_lb_positive": 61,
+  "post_lower_than_old": 66,
+  "post_le_old_ub_check": true,
+  "tail_ok_all": true,
+  "dual_checks": 24,
+  "dual_ok_all": true,
+  "lp_failures": 0,
+  "committed_by_monitor": {
+   "|\u0394f1| > 0.05 Hz": [
+    12,
+    18
+   ],
+   "|\u0394f1| > 0.1 Hz": [
+    12,
+    18
+   ],
+   "|ACE1| > 0.05 pu": [
+    12,
+    18
+   ],
+   "|\u0394Ptie| > 0.02 pu": [
+    6,
+    12
+   ]
+  },
+  "committed_by_harm_signal": {
+   "f1": [
+    18,
+    30
+   ],
+   "rocof1": [
+    0,
+    4
+   ],
+   "Ptie": [
+    24,
+    32
+   ]
+  },
+  "rows": [
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.35000000000000003,
+    "ub": 0.5,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.55,
+    "old_lb": 0.55,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 19,
+     "max_dual_bound": 0.9889465602466337,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.75,
+    "ub": 0.75,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.8500000000000001,
+    "old_lb": 0.8500000000000001,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 32,
+     "max_dual_bound": 0.9599195490478268,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.4,
+    "ub": 0.4,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.8,
+    "old_lb": 0.8,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 26,
+     "max_dual_bound": 0.09986117648646282,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.45,
+    "old_lb": 0.4,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.25,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 17,
+     "max_dual_bound": 0.9752184917202865,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.6000000000000001,
+    "ub": 0.6000000000000001,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.7000000000000001,
+    "old_lb": 0.7000000000000001,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 29,
+     "max_dual_bound": 0.9730852751053153,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.2,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.7000000000000001,
+    "old_lb": 0.7000000000000001,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 22,
+     "max_dual_bound": 0.09785217902156434,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.2,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 16,
+     "max_dual_bound": 0.9688784123969154,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.55,
+    "ub": 0.55,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.65,
+    "old_lb": 0.65,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 28,
+     "max_dual_bound": 0.9741069745329897,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.2,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.65,
+    "old_lb": 0.65,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 22,
+     "max_dual_bound": 0.09920930795805738,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.0,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 12,
+     "max_dual_bound": 0.9725018334786566,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.30000000000000004,
+    "ub": 0.30000000000000004,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 23,
+     "max_dual_bound": 0.9805498229692181,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.05,
+    "ub": 0.05,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 19,
+     "max_dual_bound": 0.09944390777932217,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 1.75,
+    "ub": 1.8,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 1.85,
+    "old_lb": 1.85,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 41,
+     "max_dual_bound": 0.4897322656765926,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.2,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 26,
+     "max_dual_bound": 0.954400028905995,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.30000000000000004,
+    "ub": 0.30000000000000004,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.6000000000000001,
+    "old_lb": 0.6000000000000001,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 35,
+     "max_dual_bound": 0.09821275223514257,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 1.7000000000000002,
+    "ub": 1.7000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 1.75,
+    "old_lb": 1.75,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 40,
+     "max_dual_bound": 0.49777323507801424,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 25,
+     "max_dual_bound": 0.9198328881725042,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.2,
+    "ub": 0.2,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.55,
+    "old_lb": 0.55,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 33,
+     "max_dual_bound": 0.0983269034589745,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 1.6500000000000001,
+    "ub": 1.7000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 1.75,
+    "old_lb": 1.75,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 39,
+     "max_dual_bound": 0.4911222682926608,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 25,
+     "max_dual_bound": 0.9596016945658942,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.2,
+    "ub": 0.2,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.5,
+    "old_lb": 0.5,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 33,
+     "max_dual_bound": 0.09905429991827817,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 1.5,
+    "ub": 1.5,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 1.55,
+    "old_lb": 1.55,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 36,
+     "max_dual_bound": 0.4979289969583453,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.0,
+    "ub": 0.05,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 22,
+     "max_dual_bound": 0.9807399054046871,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.05,
+    "ub": 0.05,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 29,
+     "max_dual_bound": 0.09961299689862284,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   }
+  ]
+ },
+ "0.005": {
+  "harmful": 104,
+  "blind": 38,
+  "nonblind": 66,
+  "pre_slack_lb_range": [
+   0.0,
+   5.6000000000000005
+  ],
+  "pre_credit_count": {
+   "0": 60,
+   "0.1": 45,
+   "0.5": 10,
+   "1": 4,
+   "2": 4,
+   "4": 4,
+   "10": 0
+  },
+  "post_n": 66,
+  "post_committed_witness": 40,
+  "post_committed_lb": 42,
+  "post_tight": 52,
+  "post_gap_samples_max": 3,
+  "post_lb_positive": 22,
+  "post_lb_range_positive": [
+   0.05,
+   5.45
+  ],
+  "post_credit_count": {
+   "0": 22,
+   "0.1": 19,
+   "0.5": 5,
+   "1": 4,
+   "2": 4,
+   "4": 4,
+   "10": 0
+  },
+  "post_one_sample": {
+   "no_positive_lb": 47,
+   "no_positive_lb_sampled": 44,
+   "committed_witness_gu_le_1": 41,
+   "positive": 19,
+   "positive_range": [
+    0.10000000000000002,
+    5.4
+   ],
+   "credit_count": {
+    "0": 19,
+    "0.1": 13,
+    "0.5": 5,
+    "1": 4,
+    "2": 4,
+    "4": 4,
+    "10": 0
+   }
+  },
+  "post_old_positive_but_committed": 34,
+  "old_lb_positive": 60,
+  "post_lower_than_old": 66,
+  "post_le_old_ub_check": true,
+  "tail_ok_all": true,
+  "dual_checks": 24,
+  "dual_ok_all": true,
+  "lp_failures": 0,
+  "committed_by_monitor": {
+   "|\u0394f1| > 0.05 Hz": [
+    12,
+    19
+   ],
+   "|\u0394f1| > 0.1 Hz": [
+    8,
+    15
+   ],
+   "|ACE1| > 0.05 pu": [
+    12,
+    19
+   ],
+   "|\u0394Ptie| > 0.02 pu": [
+    8,
+    13
+   ]
+  },
+  "committed_by_harm_signal": {
+   "f1": [
+    18,
+    34
+   ],
+   "rocof1": [
+    0,
+    4
+   ],
+   "Ptie": [
+    22,
+    28
+   ]
+  },
+  "rows": [
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 5.45,
+    "ub": 5.5,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 5.6000000000000005,
+    "old_lb": 5.6000000000000005,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 113,
+     "max_dual_bound": 0.4987407147315434,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.25,
+    "ub": 0.4,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.5,
+    "old_lb": 0.5,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 19,
+     "max_dual_bound": 0.9618302716481281,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.65,
+    "ub": 0.65,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.75,
+    "old_lb": 0.75,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 35,
+     "max_dual_bound": 0.9822647748150944,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.7000000000000001,
+    "old_lb": 0.7000000000000001,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 27,
+     "max_dual_bound": 0.09920596764783374,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.4,
+    "old_lb": 0.4,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 5.3500000000000005,
+    "ub": 5.4,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 5.5,
+    "old_lb": 5.5,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 111,
+     "max_dual_bound": 0.49915930776699213,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.2,
+    "ub": 0.2,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 18,
+     "max_dual_bound": 0.9816474568691309,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.5,
+    "ub": 0.5,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.55,
+    "old_lb": 0.55,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 32,
+     "max_dual_bound": 0.9971241027399181,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.0,
+    "ub": 0.05,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.6000000000000001,
+    "old_lb": 0.6000000000000001,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 25,
+     "max_dual_bound": 0.09848288428031686,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 5.300000000000001,
+    "ub": 5.3500000000000005,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 5.45,
+    "old_lb": 5.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 110,
+     "max_dual_bound": 0.4989074655461385,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.2,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.4,
+    "old_lb": 0.4,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 17,
+     "max_dual_bound": 0.9760229932297912,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.4,
+    "ub": 0.4,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 30,
+     "max_dual_bound": 0.9904257101208538,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.0,
+    "ub": 0.0,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.55,
+    "old_lb": 0.55,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 25,
+     "max_dual_bound": 0.0999911500621098,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 5.050000000000001,
+    "ub": 5.15,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 5.25,
+    "old_lb": 5.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 105,
+     "max_dual_bound": 0.49972531086269034,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": 0.05,
+    "committed_ub": false,
+    "committed_lb": true,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "rocof1",
+     1.0,
+     0.1
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 25,
+     "max_dual_bound": 0.9796948190405712,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.4,
+    "old_lb": 0.4,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "agc",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 0.4,
+    "ub": 0.4,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 18,
+     "max_dual_bound": 0.49317844047225196,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.2,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 27,
+     "max_dual_bound": 0.9915913041239004,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.2,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.55,
+    "old_lb": 0.55,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 40,
+     "max_dual_bound": 0.0964543454273034,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.05 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 0.30000000000000004,
+    "ub": 0.30000000000000004,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.35000000000000003,
+    "old_lb": 0.35000000000000003,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 16,
+     "max_dual_bound": 0.48904925825123796,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 26,
+     "max_dual_bound": 0.9571305027585049,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.05,
+    "ub": 0.1,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.5,
+    "old_lb": 0.5,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 37,
+     "max_dual_bound": 0.09724999115332716,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394f1| > 0.1 Hz",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.2,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.0,
+    "old_lb": 0.0,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 0.25,
+    "ub": 0.25,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 15,
+     "max_dual_bound": 0.48700222984057384,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     0.5,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": 0.15000000000000002,
+    "ub": 0.15000000000000002,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.2,
+    "old_lb": 0.2,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 26,
+     "max_dual_bound": 0.9973815605242267,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": 0.05,
+    "ub": 0.1,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.45,
+    "old_lb": 0.45,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 37,
+     "max_dual_bound": 0.09770986328314085,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|ACE1| > 0.05 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.25,
+    "old_lb": 0.25,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     0.5,
+     0.1
+    ],
+    "lb": 0.05,
+    "ub": 0.1,
+    "committed_ub": false,
+    "committed_lb": false,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": {
+     "n_lp": 12,
+     "max_dual_bound": 0.49530040008111564,
+     "ok": true
+    },
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "f1",
+     1.0,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": 0.05,
+    "committed_ub": false,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.1,
+    "old_lb": 0.1,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.05,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.05,
+    "old_lb": 0.05,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.1
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.30000000000000004,
+    "old_lb": 0.30000000000000004,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   },
+   {
+    "key": [
+     "load",
+     "|\u0394Ptie| > 0.02 pu",
+     "Ptie",
+     0.1,
+     0.3
+    ],
+    "lb": -0.05,
+    "ub": -0.05,
+    "committed_ub": true,
+    "committed_lb": true,
+    "old": 0.15000000000000002,
+    "old_lb": 0.15000000000000002,
+    "tail_ok": true,
+    "dual": null,
+    "lpf": 0
+   }
+  ]
+ },
+ "latency_block": {
+  "n_closing_configs": 15,
+  "bonferroni_conf": 0.9966666666666667,
+  "max_k_monitor": 2,
+  "max_k_pooled": 6,
+  "max_cp_indep_monitor": 0.012537605409672668,
+  "max_cp_indep_pooled": 0.005799624640264536,
+  "max_cp_block": 0.17381130653830862,
+  "max_cp_block_bonf": 0.2565659094757674,
+  "max_cp_witness": 0.12620655673085027,
+  "max_boot95": 0.006866110838646395,
+  "max_cp_indep_pooled_bonf": 0.007964050447551697,
+  "block_counts": [
+   [
+    0,
+    34
+   ],
+   [
+    1,
+    34
+   ],
+   [
+    2,
+    34
+   ]
+  ]
+ }
+}

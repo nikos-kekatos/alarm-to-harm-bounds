@@ -1,0 +1,982 @@
+{
+ "meta": {
+  "script": "code/r3_grc_disconnect.py",
+  "date": "2026-11-15",
+  "g_grc": 0.0016666666666666668,
+  "W": 600,
+  "dt": 0.05,
+  "dt_sim": 0.001,
+  "wall_s": 130.6,
+  "note": "linear committed witness, attack zeroed at the first GRC monitor violation sample; Euler 1 ms"
+ },
+ "summary": {
+  "agc": {
+   "n": 21,
+   "n_alarm_on_grc": 14,
+   "alarm_s_range": [
+    12.55,
+    41.6
+   ],
+   "harm_after_disconnect": 0,
+   "harm_after_alarm_s_range": null,
+   "peak_range_by_signal": {
+    "Ptie": [
+     0.0203,
+     0.0285
+    ],
+    "f1": [
+     0.059,
+     0.1821
+    ]
+   },
+   "theta_by_signal": {
+    "Ptie": [
+     0.05,
+     0.1
+    ],
+    "f1": [
+     0.2,
+     0.5
+    ]
+   }
+  },
+  "load": {
+   "n": 21,
+   "n_alarm_on_grc": 21,
+   "alarm_s_range": [
+    0.05,
+    0.75
+   ],
+   "harm_after_disconnect": 8,
+   "harm_after_alarm_s_range": [
+    34.1,
+    54.35
+   ],
+   "peak_range_by_signal": {
+    "Ptie": [
+     0.0104,
+     0.0265
+    ],
+    "f1": [
+     0.2583,
+     0.6679
+    ]
+   },
+   "theta_by_signal": {
+    "Ptie": [
+     0.05,
+     0.1
+    ],
+    "f1": [
+     0.2,
+     0.5
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 13.05,
+    "t_harm": null,
+    "peak": 0.1509
+   },
+   "disconnected": {
+    "alarm_sample": 261,
+    "alarm_s": 13.05,
+    "t_viol": 13.05,
+    "t_harm": null,
+    "peak": 0.1122,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 1.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0844
+   },
+   "disconnected": {
+    "alarm_sample": 251,
+    "alarm_s": 12.55,
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.1821,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0844
+   },
+   "disconnected": {
+    "alarm_sample": 251,
+    "alarm_s": 12.55,
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.1821,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 13.05,
+    "t_harm": null,
+    "peak": 0.0216
+   },
+   "disconnected": {
+    "alarm_sample": 261,
+    "alarm_s": 13.05,
+    "t_viol": 13.05,
+    "t_harm": null,
+    "peak": 0.021,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 2.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0353
+   },
+   "disconnected": {
+    "alarm_sample": 251,
+    "alarm_s": 12.55,
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0203,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0353
+   },
+   "disconnected": {
+    "alarm_sample": 251,
+    "alarm_s": 12.55,
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0203,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 4.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0933
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0931
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0953
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0223
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0377
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0402
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 41.6,
+    "t_harm": null,
+    "peak": 0.0897
+   },
+   "disconnected": {
+    "alarm_sample": 832,
+    "alarm_s": 41.6,
+    "t_viol": 41.6,
+    "t_harm": null,
+    "peak": 0.0897,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 1.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0944
+   },
+   "disconnected": {
+    "alarm_sample": 319,
+    "alarm_s": 15.95,
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.059,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 1.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.1004
+   },
+   "disconnected": {
+    "alarm_sample": 319,
+    "alarm_s": 15.95,
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.059,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.021
+   },
+   "disconnected": null
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0412
+   },
+   "disconnected": {
+    "alarm_sample": 319,
+    "alarm_s": 15.95,
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0285,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 4.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0415
+   },
+   "disconnected": {
+    "alarm_sample": 319,
+    "alarm_s": 15.95,
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0285,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 8.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 13.55,
+    "t_harm": null,
+    "peak": 0.0215
+   },
+   "disconnected": {
+    "alarm_sample": 271,
+    "alarm_s": 13.55,
+    "t_viol": 13.55,
+    "t_harm": null,
+    "peak": 0.0207,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 2.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 13.200000000000001,
+    "t_harm": null,
+    "peak": 0.0345
+   },
+   "disconnected": {
+    "alarm_sample": 264,
+    "alarm_s": 13.2,
+    "t_viol": 13.200000000000001,
+    "t_harm": null,
+    "peak": 0.0206,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 13.200000000000001,
+    "t_harm": null,
+    "peak": 0.0345
+   },
+   "disconnected": {
+    "alarm_sample": 264,
+    "alarm_s": 13.2,
+    "t_viol": 13.200000000000001,
+    "t_harm": null,
+    "peak": 0.0206,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 6.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 2.1,
+    "peak": 5.852
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": 49.4,
+    "peak": 0.2583,
+    "harm": true,
+    "harm_after_alarm_s": 49.3
+   },
+   "wall_s": 2.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.05,
+    "t_harm": 2.1,
+    "peak": 6.3616
+   },
+   "disconnected": {
+    "alarm_sample": 1,
+    "alarm_s": 0.05,
+    "t_viol": 0.05,
+    "t_harm": 49.45,
+    "peak": 0.2618,
+    "harm": true,
+    "harm_after_alarm_s": 49.4
+   },
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.05,
+    "t_harm": 4.3,
+    "peak": 6.3616
+   },
+   "disconnected": {
+    "alarm_sample": 1,
+    "alarm_s": 0.05,
+    "t_viol": 0.05,
+    "t_harm": null,
+    "peak": 0.2618,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 6.0,
+    "peak": 0.0748
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": null,
+    "peak": 0.0105,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.05,
+    "t_harm": 5.95,
+    "peak": 0.1335
+   },
+   "disconnected": {
+    "alarm_sample": 1,
+    "alarm_s": 0.05,
+    "t_viol": 0.05,
+    "t_harm": null,
+    "peak": 0.0104,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.05,
+    "t_harm": 18.2,
+    "peak": 0.154
+   },
+   "disconnected": {
+    "alarm_sample": 1,
+    "alarm_s": 0.05,
+    "t_viol": 0.05,
+    "t_harm": null,
+    "peak": 0.0104,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 6.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.2,
+    "t_harm": 0.9500000000000001,
+    "peak": 6.1227
+   },
+   "disconnected": {
+    "alarm_sample": 4,
+    "alarm_s": 0.2,
+    "t_viol": 0.2,
+    "t_harm": 34.35,
+    "peak": 0.6183,
+    "harm": true,
+    "harm_after_alarm_s": 34.15
+   },
+   "wall_s": 2.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 0.85,
+    "peak": 9.5931
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": 34.2,
+    "peak": 0.6679,
+    "harm": true,
+    "harm_after_alarm_s": 34.1
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 2.35,
+    "peak": 9.5677
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": 54.1,
+    "peak": 0.6679,
+    "harm": true,
+    "harm_after_alarm_s": 54.0
+   },
+   "wall_s": 2.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.2,
+    "t_harm": 1.0,
+    "peak": 0.099
+   },
+   "disconnected": {
+    "alarm_sample": 4,
+    "alarm_s": 0.2,
+    "t_viol": 0.2,
+    "t_harm": null,
+    "peak": 0.0218,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 0.9500000000000001,
+    "peak": 0.2038
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": null,
+    "peak": 0.0213,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 2.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 5.95,
+    "peak": 0.1965
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": null,
+    "peak": 0.0213,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 4.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.2,
+    "t_harm": 1.55,
+    "peak": 5.7669
+   },
+   "disconnected": {
+    "alarm_sample": 4,
+    "alarm_s": 0.2,
+    "t_viol": 0.2,
+    "t_harm": 34.45,
+    "peak": 0.5859,
+    "harm": true,
+    "harm_after_alarm_s": 34.25
+   },
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 1.5,
+    "peak": 7.3765
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": 35.9,
+    "peak": 0.589,
+    "harm": true,
+    "harm_after_alarm_s": 35.8
+   },
+   "wall_s": 1.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 3.0,
+    "peak": 7.5592
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": 54.45,
+    "peak": 0.589,
+    "harm": true,
+    "harm_after_alarm_s": 54.35
+   },
+   "wall_s": 3.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.2,
+    "t_harm": 2.25,
+    "peak": 0.0858
+   },
+   "disconnected": {
+    "alarm_sample": 4,
+    "alarm_s": 0.2,
+    "t_viol": 0.2,
+    "t_harm": null,
+    "peak": 0.0225,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 3.4,
+    "peak": 0.1692
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": null,
+    "peak": 0.023,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 2.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.1,
+    "t_harm": 13.35,
+    "peak": 0.1863
+   },
+   "disconnected": {
+    "alarm_sample": 2,
+    "alarm_s": 0.1,
+    "t_viol": 0.1,
+    "t_harm": null,
+    "peak": 0.023,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 4.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.75,
+    "t_harm": 8.0,
+    "peak": 0.1311
+   },
+   "disconnected": {
+    "alarm_sample": 15,
+    "alarm_s": 0.75,
+    "t_viol": 0.75,
+    "t_harm": null,
+    "peak": 0.0265,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 1.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.25,
+    "t_harm": 5.7,
+    "peak": 0.1553
+   },
+   "disconnected": {
+    "alarm_sample": 5,
+    "alarm_s": 0.25,
+    "t_viol": 0.25,
+    "t_harm": null,
+    "peak": 0.0255,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 3.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "lin_committed": true,
+   "open_loop": {
+    "t_viol": 0.25,
+    "t_harm": 18.150000000000002,
+    "peak": 0.157
+   },
+   "disconnected": {
+    "alarm_sample": 5,
+    "alarm_s": 0.25,
+    "t_viol": 0.25,
+    "t_harm": null,
+    "peak": 0.0255,
+    "harm": false,
+    "harm_after_alarm_s": null
+   },
+   "wall_s": 7.1
+  }
+ ]
+}

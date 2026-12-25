@@ -1,0 +1,2158 @@
+{
+ "meta": {
+  "script": "code/postmit.py",
+  "date": "2026-11-15",
+  "eps": 0.0,
+  "dt": 0.05,
+  "K_rel_s": 10.0,
+  "s_ach_s": 30.0,
+  "H_big_samples": 4000,
+  "mitigation": "attacker disconnected (a=0) from t_sem + D + tau on; controllers and noise continue",
+  "sigma_post": "(g_post - 1) * dt before subtracting tau",
+  "wall_s": 2653.1
+ },
+ "rows": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.2,
+   "slack_lb_old": 0.2,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.200000000000003,
+    "mitigation": 30.0,
+    "peak": 0.2685
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 24.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.4,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.1,
+    "mitigation": 30.0,
+    "peak": 0.6223
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    5.3e-05,
+    7.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 48.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.8,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.3,
+    "mitigation": 30.0,
+    "peak": 0.6248
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    5.2e-05,
+    7.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 121.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 3.0500000000000003,
+   "slack_old": 0.55,
+   "slack_lb_old": 0.55,
+   "g_post_ub": 11,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.650000000000002,
+    "mitigation": 30.55,
+    "peak": 1.0079
+   },
+   "g_post_lb": 8,
+   "lb_dual_check": {
+    "n_lp": 19,
+    "max_dual_bound": 0.9889465602466337,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    4.6e-05,
+    7.2e-05
+   ],
+   "sigma_post_ub": 0.5,
+   "sigma_post_lb": 0.35000000000000003,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 395.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.9500000000000002,
+   "slack_old": 0.8500000000000001,
+   "slack_lb_old": 0.8500000000000001,
+   "g_post_ub": 16,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.85,
+    "mitigation": 30.8,
+    "peak": 1.0002
+   },
+   "g_post_lb": 16,
+   "lb_dual_check": {
+    "n_lp": 32,
+    "max_dual_bound": 0.9599195490478268,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    9.1e-05,
+    0.000128
+   ],
+   "sigma_post_ub": 0.75,
+   "sigma_post_lb": 0.75,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 317.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.45,
+   "slack_lb_old": 0.45,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.5,
+    "mitigation": 30.0,
+    "peak": 0.0694
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    8e-06
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 86.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.65,
+   "slack_old": 0.30000000000000004,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.3,
+    "mitigation": 30.0,
+    "peak": 0.1529
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 88.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.9000000000000004,
+   "slack_old": 0.8,
+   "slack_lb_old": 0.8,
+   "g_post_ub": 9,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.900000000000002,
+    "mitigation": 30.450000000000003,
+    "peak": 0.1004
+   },
+   "g_post_lb": 9,
+   "lb_dual_check": {
+    "n_lp": 26,
+    "max_dual_bound": 0.09986117648646282,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    5e-06,
+    8e-06
+   ],
+   "sigma_post_ub": 0.4,
+   "sigma_post_lb": 0.4,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 457.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.9,
+   "slack_old": 0.45,
+   "slack_lb_old": 0.4,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.5,
+    "mitigation": 30.0,
+    "peak": 0.1606
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 348.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.1,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.1,
+    "mitigation": 30.0,
+    "peak": 0.3105
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 26.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.4,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.05,
+    "mitigation": 30.0,
+    "peak": 0.7495
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    5.3e-05,
+    7.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 25.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.8,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.200000000000003,
+    "mitigation": 30.0,
+    "peak": 0.7523
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    5.2e-05,
+    7.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 60.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 3.0500000000000003,
+   "slack_old": 0.45,
+   "slack_lb_old": 0.45,
+   "g_post_ub": 6,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.5,
+    "mitigation": 30.3,
+    "peak": 1.0065
+   },
+   "g_post_lb": 6,
+   "lb_dual_check": {
+    "n_lp": 17,
+    "max_dual_bound": 0.9752184917202865,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    4.5e-05,
+    7.3e-05
+   ],
+   "sigma_post_ub": 0.25,
+   "sigma_post_lb": 0.25,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 259.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.9500000000000002,
+   "slack_old": 0.7000000000000001,
+   "slack_lb_old": 0.7000000000000001,
+   "g_post_ub": 13,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.700000000000003,
+    "mitigation": 30.650000000000002,
+    "peak": 1.0241
+   },
+   "g_post_lb": 13,
+   "lb_dual_check": {
+    "n_lp": 29,
+    "max_dual_bound": 0.9730852751053153,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    9e-05,
+    0.000129
+   ],
+   "sigma_post_ub": 0.6000000000000001,
+   "sigma_post_lb": 0.6000000000000001,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 342.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.30000000000000004,
+   "slack_lb_old": 0.30000000000000004,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.35,
+    "mitigation": 30.0,
+    "peak": 0.06
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    8e-06
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 62.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.65,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.1449
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 57.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.9000000000000004,
+   "slack_old": 0.7000000000000001,
+   "slack_lb_old": 0.7000000000000001,
+   "g_post_ub": 6,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.75,
+    "mitigation": 30.3,
+    "peak": 0.1009
+   },
+   "g_post_lb": 5,
+   "lb_dual_check": {
+    "n_lp": 22,
+    "max_dual_bound": 0.09785217902156434,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    5e-06,
+    8e-06
+   ],
+   "sigma_post_ub": 0.25,
+   "sigma_post_lb": 0.2,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 263.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.9,
+   "slack_old": 0.35000000000000003,
+   "slack_lb_old": 0.35000000000000003,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.400000000000002,
+    "mitigation": 30.0,
+    "peak": 0.1947
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 148.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.05,
+    "mitigation": 30.0,
+    "peak": 0.322
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 23.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.4,
+   "slack_old": 0.0,
+   "slack_lb_old": 0.0,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.0,
+    "mitigation": 30.0,
+    "peak": 0.7193
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    5.3e-05,
+    7.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 33.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.8,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.7675
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    5.2e-05,
+    7.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 85.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 3.0500000000000003,
+   "slack_old": 0.45,
+   "slack_lb_old": 0.45,
+   "g_post_ub": 6,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.450000000000003,
+    "mitigation": 30.3,
+    "peak": 1.0129
+   },
+   "g_post_lb": 5,
+   "lb_dual_check": {
+    "n_lp": 16,
+    "max_dual_bound": 0.9688784123969154,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    4.5e-05,
+    7.3e-05
+   ],
+   "sigma_post_ub": 0.25,
+   "sigma_post_lb": 0.2,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 289.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.9500000000000002,
+   "slack_old": 0.65,
+   "slack_lb_old": 0.65,
+   "g_post_ub": 12,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.650000000000002,
+    "mitigation": 30.6,
+    "peak": 1.0212
+   },
+   "g_post_lb": 12,
+   "lb_dual_check": {
+    "n_lp": 28,
+    "max_dual_bound": 0.9741069745329897,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    9e-05,
+    0.000129
+   ],
+   "sigma_post_ub": 0.55,
+   "sigma_post_lb": 0.55,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 227.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.35000000000000003,
+   "slack_lb_old": 0.35000000000000003,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.35,
+    "mitigation": 30.0,
+    "peak": 0.0769
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    8e-06
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 102.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.65,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.25,
+    "mitigation": 30.0,
+    "peak": 0.1913
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 54.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.9000000000000004,
+   "slack_old": 0.65,
+   "slack_lb_old": 0.65,
+   "g_post_ub": 6,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.700000000000003,
+    "mitigation": 30.3,
+    "peak": 0.1021
+   },
+   "g_post_lb": 5,
+   "lb_dual_check": {
+    "n_lp": 22,
+    "max_dual_bound": 0.09920930795805738,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    5e-06,
+    8e-06
+   ],
+   "sigma_post_ub": 0.25,
+   "sigma_post_lb": 0.2,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 193.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.9,
+   "slack_old": 0.35000000000000003,
+   "slack_lb_old": 0.35000000000000003,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.400000000000002,
+    "mitigation": 30.0,
+    "peak": 0.1988
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.4e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 108.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 3.0500000000000003,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 4,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.3,
+    "mitigation": 30.200000000000003,
+    "peak": 1.011
+   },
+   "g_post_lb": 1,
+   "lb_dual_check": {
+    "n_lp": 12,
+    "max_dual_bound": 0.9725018334786566,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    4.5e-05,
+    7.4e-05
+   ],
+   "sigma_post_ub": 0.15000000000000002,
+   "sigma_post_lb": 0.0,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 194.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.9500000000000002,
+   "slack_old": 0.35000000000000003,
+   "slack_lb_old": 0.35000000000000003,
+   "g_post_ub": 7,
+   "witness": {
+    "t_sem": 3.35,
+    "t_harm": 30.35,
+    "mitigation": 30.35,
+    "peak": 1.0026
+   },
+   "g_post_lb": 7,
+   "lb_dual_check": {
+    "n_lp": 23,
+    "max_dual_bound": 0.9805498229692181,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    8.8e-05,
+    0.000132
+   ],
+   "sigma_post_ub": 0.30000000000000004,
+   "sigma_post_lb": 0.30000000000000004,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 135.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 1.2000000000000002,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.0956
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    8e-06
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 16.1
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.65,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.05,
+    "mitigation": 30.0,
+    "peak": 0.234
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 30.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.9000000000000004,
+   "slack_old": 0.45,
+   "slack_lb_old": 0.45,
+   "g_post_ub": 2,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.5,
+    "mitigation": 30.1,
+    "peak": 0.1018
+   },
+   "g_post_lb": 2,
+   "lb_dual_check": {
+    "n_lp": 19,
+    "max_dual_bound": 0.09944390777932217,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    5e-06,
+    8e-06
+   ],
+   "sigma_post_ub": 0.05,
+   "sigma_post_lb": 0.05,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 68.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.9,
+   "slack_old": 0.2,
+   "slack_lb_old": 0.2,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.200000000000003,
+    "mitigation": 30.0,
+    "peak": 0.234
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    1.7e-05,
+    2.5e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 58.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.45,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.1,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.2544
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 17.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.15000000000000002,
+   "slack_old": 0.0,
+   "slack_lb_old": 0.0,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.0,
+    "mitigation": 30.0,
+    "peak": 0.6207
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6.3e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 7.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.0,
+   "slack_old": 1.85,
+   "slack_lb_old": 1.85,
+   "g_post_ub": 37,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 31.85,
+    "mitigation": 31.85,
+    "peak": 0.5099
+   },
+   "g_post_lb": 36,
+   "lb_dual_check": {
+    "n_lp": 41,
+    "max_dual_bound": 0.4897322656765926,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    2e-05,
+    2.6e-05
+   ],
+   "sigma_post_ub": 1.8,
+   "sigma_post_lb": 1.75,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 290.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.1,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.200000000000003,
+    "mitigation": 30.0,
+    "peak": 0.6207
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6.2e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 40.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 1.1500000000000001,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 6,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.3,
+    "mitigation": 30.3,
+    "peak": 1.0656
+   },
+   "g_post_lb": 5,
+   "lb_dual_check": {
+    "n_lp": 26,
+    "max_dual_bound": 0.954400028905995,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-05,
+    8.7e-05
+   ],
+   "sigma_post_ub": 0.25,
+   "sigma_post_lb": 0.2,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 103.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.7000000000000001,
+   "slack_old": 0.35000000000000003,
+   "slack_lb_old": 0.35000000000000003,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.5,
+    "mitigation": 30.0,
+    "peak": 0.0676
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    7e-06,
+    1e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 52.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.25,
+    "mitigation": 30.0,
+    "peak": 0.1333
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 41.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 2.0500000000000003,
+   "slack_old": 0.6000000000000001,
+   "slack_lb_old": 0.6000000000000001,
+   "g_post_ub": 7,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.700000000000003,
+    "mitigation": 30.35,
+    "peak": 0.1003
+   },
+   "g_post_lb": 7,
+   "lb_dual_check": {
+    "n_lp": 35,
+    "max_dual_bound": 0.09821275223514257,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    9e-06
+   ],
+   "sigma_post_ub": 0.30000000000000004,
+   "sigma_post_lb": 0.30000000000000004,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 169.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.55,
+   "slack_old": 0.30000000000000004,
+   "slack_lb_old": 0.30000000000000004,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.450000000000003,
+    "mitigation": 30.0,
+    "peak": 0.1608
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 87.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.45,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.05,
+    "mitigation": 30.0,
+    "peak": 0.2884
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 10.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.15000000000000002,
+   "slack_old": 0.0,
+   "slack_lb_old": 0.0,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.0,
+    "mitigation": 30.0,
+    "peak": 0.7289
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6.3e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 6.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.0,
+   "slack_old": 1.75,
+   "slack_lb_old": 1.75,
+   "g_post_ub": 35,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 31.75,
+    "mitigation": 31.75,
+    "peak": 0.5043
+   },
+   "g_post_lb": 35,
+   "lb_dual_check": {
+    "n_lp": 40,
+    "max_dual_bound": 0.49777323507801424,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    2e-05,
+    2.6e-05
+   ],
+   "sigma_post_ub": 1.7000000000000002,
+   "sigma_post_lb": 1.7000000000000002,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 213.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.1,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.7297
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6.2e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 16.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 1.1500000000000001,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 4,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.3,
+    "mitigation": 30.200000000000003,
+    "peak": 1.0005
+   },
+   "g_post_lb": 4,
+   "lb_dual_check": {
+    "n_lp": 25,
+    "max_dual_bound": 0.9198328881725042,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-05,
+    8.7e-05
+   ],
+   "sigma_post_ub": 0.15000000000000002,
+   "sigma_post_lb": 0.15000000000000002,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 109.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.7000000000000001,
+   "slack_old": 0.2,
+   "slack_lb_old": 0.2,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.35,
+    "mitigation": 30.0,
+    "peak": 0.0566
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    7e-06,
+    1e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 35.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.05,
+    "mitigation": 30.0,
+    "peak": 0.1352
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 11.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 2.0500000000000003,
+   "slack_old": 0.55,
+   "slack_lb_old": 0.55,
+   "g_post_ub": 5,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.700000000000003,
+    "mitigation": 30.25,
+    "peak": 0.1
+   },
+   "g_post_lb": 5,
+   "lb_dual_check": {
+    "n_lp": 33,
+    "max_dual_bound": 0.0983269034589745,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    9e-06
+   ],
+   "sigma_post_ub": 0.2,
+   "sigma_post_lb": 0.2,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 119.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.55,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.35,
+    "mitigation": 30.0,
+    "peak": 0.1716
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 37.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.45,
+   "slack_old": 0.0,
+   "slack_lb_old": 0.0,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.0,
+    "mitigation": 30.0,
+    "peak": 0.2985
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 9.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.15000000000000002,
+   "slack_old": 0.0,
+   "slack_lb_old": 0.0,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.0,
+    "mitigation": 30.0,
+    "peak": 0.7005
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6.3e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 9.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.0,
+   "slack_old": 1.75,
+   "slack_lb_old": 1.75,
+   "g_post_ub": 35,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 31.75,
+    "mitigation": 31.75,
+    "peak": 0.5073
+   },
+   "g_post_lb": 34,
+   "lb_dual_check": {
+    "n_lp": 39,
+    "max_dual_bound": 0.4911222682926608,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    2e-05,
+    2.6e-05
+   ],
+   "sigma_post_ub": 1.7000000000000002,
+   "sigma_post_lb": 1.6500000000000001,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 249.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.1,
+    "mitigation": 30.0,
+    "peak": 0.7142
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    6.2e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 22.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 1.1500000000000001,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 4,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.25,
+    "mitigation": 30.200000000000003,
+    "peak": 1.0069
+   },
+   "g_post_lb": 4,
+   "lb_dual_check": {
+    "n_lp": 25,
+    "max_dual_bound": 0.9596016945658942,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-05,
+    8.7e-05
+   ],
+   "sigma_post_ub": 0.15000000000000002,
+   "sigma_post_lb": 0.15000000000000002,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 192.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.7000000000000001,
+   "slack_old": 0.30000000000000004,
+   "slack_lb_old": 0.30000000000000004,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.35,
+    "mitigation": 30.0,
+    "peak": 0.0736
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    7e-06,
+    1e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 43.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.1467
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 37.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 2.0500000000000003,
+   "slack_old": 0.5,
+   "slack_lb_old": 0.5,
+   "g_post_ub": 5,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.6,
+    "mitigation": 30.25,
+    "peak": 0.1011
+   },
+   "g_post_lb": 5,
+   "lb_dual_check": {
+    "n_lp": 33,
+    "max_dual_bound": 0.09905429991827817,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    9e-06
+   ],
+   "sigma_post_ub": 0.2,
+   "sigma_post_lb": 0.2,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 153.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.55,
+   "slack_old": 0.25,
+   "slack_lb_old": 0.25,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.35,
+    "mitigation": 30.0,
+    "peak": 0.1862
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 57.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 3.0,
+   "slack_old": 1.55,
+   "slack_lb_old": 1.55,
+   "g_post_ub": 31,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 31.55,
+    "mitigation": 31.55,
+    "peak": 0.5015
+   },
+   "g_post_lb": 31,
+   "lb_dual_check": {
+    "n_lp": 36,
+    "max_dual_bound": 0.4979289969583453,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    1.9e-05,
+    2.7e-05
+   ],
+   "sigma_post_ub": 1.5,
+   "sigma_post_lb": 1.5,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 131.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 1.1500000000000001,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.1,
+   "g_post_ub": 2,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.1,
+    "mitigation": 30.1,
+    "peak": 1.0556
+   },
+   "g_post_lb": 1,
+   "lb_dual_check": {
+    "n_lp": 22,
+    "max_dual_bound": 0.9807399054046871,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-05,
+    8.8e-05
+   ],
+   "sigma_post_ub": 0.05,
+   "sigma_post_lb": 0.0,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 347.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 0.7000000000000001,
+   "slack_old": 0.1,
+   "slack_lb_old": 0.1,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.1,
+    "mitigation": 30.0,
+    "peak": 0.0947
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    7e-06,
+    1e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 19.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.35000000000000003,
+   "slack_old": 0.05,
+   "slack_lb_old": 0.05,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.05,
+    "mitigation": 30.0,
+    "peak": 0.2052
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 42.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "eps": 0.0,
+   "T_hit_L1": 2.0500000000000003,
+   "slack_old": 0.30000000000000004,
+   "slack_lb_old": 0.30000000000000004,
+   "g_post_ub": 2,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.400000000000002,
+    "mitigation": 30.1,
+    "peak": 0.1043
+   },
+   "g_post_lb": 2,
+   "lb_dual_check": {
+    "n_lp": 29,
+    "max_dual_bound": 0.09961299689862284,
+    "ok": true
+   },
+   "tail_ok": true,
+   "tail_bound": [
+    6e-06,
+    1e-05
+   ],
+   "sigma_post_ub": 0.05,
+   "sigma_post_lb": 0.05,
+   "committed_lb": false,
+   "committed_ub": false,
+   "lp_failures": 0,
+   "wall_s": 115.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eps": 0.0,
+   "T_hit_L1": 0.55,
+   "slack_old": 0.15000000000000002,
+   "slack_lb_old": 0.15000000000000002,
+   "g_post_ub": 0,
+   "witness": {
+    "t_sem": 30.0,
+    "t_harm": 30.150000000000002,
+    "mitigation": 30.0,
+    "peak": 0.2053
+   },
+   "g_post_lb": 0,
+   "lb_dual_check": null,
+   "tail_ok": true,
+   "tail_bound": [
+    2.1e-05,
+    2.9e-05
+   ],
+   "sigma_post_ub": -0.05,
+   "sigma_post_lb": -0.05,
+   "committed_lb": true,
+   "committed_ub": true,
+   "lp_failures": 0,
+   "wall_s": 84.0
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "script": "code/feeder/r3_thermal_post.py",
+  "date": "2026-11-15",
+  "dt_grid": 0.05,
+  "t_end": 120.0,
+  "T90": 5.0,
+  "tau_th_min": 10.0,
+  "doc": "Thermal rows under disconnection.  Runtime: seconds.\n\nClaim.  For the thermal rows of Table tab:insurance (A1, rho in {0.35, 0.4}, tau_th = 10 min,\nT90 = 5 s, monitor T > 65 C), the slack under disconnection satisfies\n    sigma^+ >= G_lb - L - tau',\nwhere G_lb is the inertia lower bound of run_e5_slack_thermal.py and L is the return lag\ncomputed here.\n\nArgument.  (1) Every input sequence in the attack box, including an attack set to zero at\nany instant, keeps the line flows inside the reach box used for U_l (run_e5_slack_thermal.py\ninertia_bound), so the heating bound tau ln((Tu-65)/(Tu-75)) applies before and after the\ndisconnection.  (2) After disconnection dp = 0 and the Volt-VAR state decays,\ndq(t) = exp(A_qq t) dq(t_d), with dq(t_d) in the reach box of dq.  The instantaneous\nsteady-state temperature of line l is u_l(t) = T_amb + kappa_l S_l(t)^2.  Let L be such that\nu_l(t) < 75 C for all l, all t >= t_d + L and all dq(t_d) in the box.  A first-order lag\nstays between its initial value and the sup of its input, so T_l(t) <= max(T_l(t_d+L),\nsup_{t>=t_d+L} u_l(t)) for t >= t_d + L.  (3) If D + tau' + L <= G_lb, T_l(t_d + L) < 75 C by\n(1), and by (2) T_l stays below 75 C afterwards.  Harm therefore needs D + tau' > G_lb - L.\n\nL is computed from the support function of the box: |dP_l(t)| <= sum_j |(F_Pq e^{A t})_{lj}| r_j,\nlikewise dQ, on a grid of 0.05 s up to T_END; beyond T_END the tail is covered by a 2-norm\ncontraction check of A_qq (A_qq + A_qq^T negative definite gives ||dq(t)||_2 non-increasing).\nThe quadratic heating term is kept exactly, as in run_e5_slack_thermal.py.\nOutput: results/r3_thermal_post.json\n"
+ },
+ "rows": [
+  {
+   "rho": 0.35,
+   "ramp": null,
+   "G_lb_s": 348.80951863249476,
+   "L_s": 0.0,
+   "sigma_plus_lb_before_tau_s": 348.80951863249476,
+   "u_max_at_0": 63.241108656501936,
+   "u_max_after_L": 63.241108656501936,
+   "A_qq_contraction_max_eig": -0.9241021032313883,
+   "tail_ok": true,
+   "u_tail_bound": 53.66300502130652,
+   "T0_max": 53.66300502130652
+  },
+  {
+   "rho": 0.35,
+   "ramp": 0.002,
+   "G_lb_s": 348.80951863249476,
+   "L_s": 0.0,
+   "sigma_plus_lb_before_tau_s": 348.80951863249476,
+   "u_max_at_0": 63.241108656501936,
+   "u_max_after_L": 63.241108656501936,
+   "A_qq_contraction_max_eig": -0.9241021032313883,
+   "tail_ok": true,
+   "u_tail_bound": 53.66300502130652,
+   "T0_max": 53.66300502130652
+  },
+  {
+   "rho": 0.4,
+   "ramp": null,
+   "G_lb_s": 250.0862334411991,
+   "L_s": 0.0,
+   "sigma_plus_lb_before_tau_s": 250.0862334411991,
+   "u_max_at_0": 65.09453479964176,
+   "u_max_after_L": 65.09453479964176,
+   "A_qq_contraction_max_eig": -0.9241021032313883,
+   "tail_ok": true,
+   "u_tail_bound": 53.66300502130652,
+   "T0_max": 53.66300502130652
+  },
+  {
+   "rho": 0.4,
+   "ramp": 0.002,
+   "G_lb_s": 250.0862334411991,
+   "L_s": 0.0,
+   "sigma_plus_lb_before_tau_s": 250.0862334411991,
+   "u_max_at_0": 65.09453479964176,
+   "u_max_after_L": 65.09453479964176,
+   "A_qq_contraction_max_eig": -0.9241021032313883,
+   "tail_ok": true,
+   "u_tail_bound": 53.66300502130652,
+   "T0_max": 53.66300502130652
+  }
+ ]
+}

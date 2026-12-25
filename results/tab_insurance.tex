@@ -1,0 +1,34 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccrllrr@{}}
+\toprule
+\textbf{Attack class} & \textbf{Monitor} & \textbf{AC} & \textbf{Disc.} & \textbf{$G$} & \textbf{$V_{0.5}$} & \textbf{$V_{2}$} & \textbf{$p^{\mathrm{blk}}_{0.5}$} & \textbf{$p^{\mathrm{ind}}_{0.5}$} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Voltage harm}, $G$ in s} \\
+A1 $\rho=0.2$ & $|\Delta V|>0.02$ & $^\dagger$ & no & 0 & below & below & 1 & 1 \\
+A1 $\rho=0.3$, ramp 20\,\%/s & $|\Delta V|>0.02$ & \checkmark & no & 0.4 & below & below & 1 & 1 \\
+A5 $|C|=13$, $T_{90}=1$\,s & $|\Delta V|>0.02$ & \checkmark & no & 0 & below & below & 1 & 1 \\
+A5 $|C|=13$ & $|\Delta V|>0.02$ & \checkmark & no & 0.4 & below & below & 1 & 1 \\
+A5 $|C|=13$, $T_{90}=10$\,s & $|\Delta V|>0.02$ & \checkmark & no & 0.9 & n.a. & below & 0.1321 & 0.0024 \\
+A5 $|C|=4$ & $|\Delta V|>0.02$ & \checkmark & no & 1 & n.a. & below & 0.0844 & 0.0015 \\
+A1 $\rho=0.2$ & $|\Delta V|>0.03$ & $^\dagger$ & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A1 $\rho=0.3$, ramp 20\,\%/s & $|\Delta V|>0.03$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A5 $|C|=13$, $T_{90}=1$\,s & $|\Delta V|>0.03$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A5 $|C|=13$ & $|\Delta V|>0.03$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A5 $|C|=13$, $T_{90}=10$\,s & $|\Delta V|>0.03$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A5 $|C|=4$ & $|\Delta V|>0.03$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Thermal harm}, $G$ in min} \\
+A1 $\rho=0.35$ & $T>65\,^\circ$C & \checkmark & yes & [5.8, 6.2] & above & above & 0.0844 & 0.0015 \\
+A1 $\rho=0.35$, ramp 0.2\,\%/s & $T>65\,^\circ$C & \checkmark & yes & [5.8, 6.2] & above & above & 0.0844 & 0.0015 \\
+A1 $\rho=0.4$ & $T>65\,^\circ$C & \checkmark & yes & [4.2, 4.4] & above & above & 0.0844 & 0.0015 \\
+A1 $\rho=0.4$, ramp 0.2\,\%/s & $T>65\,^\circ$C & \checkmark & yes & [4.2, 4.4] & above & above & 0.0844 & 0.0015 \\
+A1 $\rho=0.35$ & $|\Delta V|>0.02$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A1 $\rho=0.35$, ramp 0.2\,\%/s & $|\Delta V|>0.02$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A1 $\rho=0.4$ & $|\Delta V|>0.02$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A1 $\rho=0.4$, ramp 0.2\,\%/s & $|\Delta V|>0.02$ & \checkmark & -- & $-\infty$ & blind & blind & 1 & 1 \\
+A1 $\rho=0.35$ & $|\Delta P_{12}|>0.5$ & \checkmark & -- & $\le$8.5 & unresolved & unresolved & -- & -- \\
+A1 $\rho=0.35$, ramp 0.2\,\%/s & $|\Delta P_{12}|>0.5$ & \checkmark & -- & $\le$9.7 & unresolved & unresolved & -- & -- \\
+A1 $\rho=0.4$ & $|\Delta P_{12}|>0.5$ & \checkmark & -- & $\le$6.2 & unresolved & unresolved & -- & -- \\
+A1 $\rho=0.4$, ramp 0.2\,\%/s & $|\Delta P_{12}|>0.5$ & \checkmark & -- & $\le$7.7 & unresolved & unresolved & -- & -- \\
+\bottomrule
+\end{tabular}

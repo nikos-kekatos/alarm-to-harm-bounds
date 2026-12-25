@@ -1,0 +1,86 @@
+{
+ "n": 42,
+ "meta": {
+  "script": "code/r2_grc_committed.py",
+  "date": "2026-11-15",
+  "g_grc": 0.0016666666666666668,
+  "W": 600,
+  "H_grc": 400,
+  "c_margin": 0.8,
+  "T_stride": 2,
+  "max_lp": 12,
+  "lp_time_limit": 60.0,
+  "dt": 0.05,
+  "dt_sim": 0.001,
+  "wall_s": 804.4,
+  "note": "achieved side only; a class without a GRC witness is not shown uncommitted under GRC"
+ },
+ "rate_over_grc_range": [
+  77.6,
+  804.2
+ ],
+ "agc": {
+  "n": 21,
+  "rate_over_grc_range": [
+   241.2,
+   804.2
+  ],
+  "lin_witness_harm_on_grc": 0,
+  "grc_committed_B": 0,
+  "lp_failures_or_timeouts": 19,
+  "lp_total": 252,
+  "rows_with_ge6_failures": 1,
+  "f1_peak_on_grc_max": 0.1509,
+  "f1_theta_min": 0.2,
+  "f1_B_best_max": 0.0198,
+  "f1_harm_time_on_grc": [],
+  "Ptie_peak_on_grc_max": 0.0415,
+  "Ptie_theta_min": 0.05,
+  "Ptie_B_best_max": 0.00858,
+  "Ptie_harm_time_on_grc": []
+ },
+ "load": {
+  "n": 21,
+  "rate_over_grc_range": [
+   77.6,
+   434.6
+  ],
+  "lin_witness_harm_on_grc": 21,
+  "grc_committed_B": 0,
+  "lp_failures_or_timeouts": 216,
+  "lp_total": 252,
+  "rows_with_ge6_failures": 21,
+  "f1_peak_on_grc_max": 9.5931,
+  "f1_theta_min": 0.2,
+  "f1_B_best_max": 0.00783,
+  "f1_harm_time_on_grc": [
+   0.85,
+   0.9500000000000001,
+   1.5,
+   1.55,
+   2.1,
+   2.1,
+   2.35,
+   3.0,
+   4.3
+  ],
+  "Ptie_peak_on_grc_max": 0.2038,
+  "Ptie_theta_min": 0.05,
+  "Ptie_B_best_max": 0.00333,
+  "Ptie_harm_time_on_grc": [
+   0.9500000000000001,
+   1.0,
+   2.25,
+   3.4,
+   5.7,
+   5.95,
+   5.95,
+   6.0,
+   8.0,
+   13.35,
+   18.150000000000002,
+   18.2
+  ]
+ },
+ "euler_linear_silence_lost": 42
+}

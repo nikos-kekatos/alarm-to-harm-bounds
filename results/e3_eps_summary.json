@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "script": "code/summarize_e3_eps.py",
+  "scope": "unlimited attack ramp, 112 rows",
+  "eps0": "results/e3_slack.json",
+  "eps005": "results/e3_slack_eps005.json"
+ },
+ "eps0": {
+  "harmful": 100,
+  "blind": 34,
+  "non_blind": 66,
+  "blind_by_signal": {
+   "Ptie": "0 of 32",
+   "f1": "6 of 36",
+   "rocof1": "28 of 32"
+  },
+  "sigma_le_0": {
+   "0": 5,
+   "0.1": 19,
+   "0.5": 53
+  },
+  "sigma_le_0_one_sample": {
+   "0": 13,
+   "0.1": 26,
+   "0.5": 55
+  }
+ },
+ "eps005": {
+  "harmful": 104,
+  "blind": 38,
+  "non_blind": 66,
+  "blind_by_signal": {
+   "Ptie": "4 of 32",
+   "f1": "6 of 40",
+   "rocof1": "28 of 32"
+  },
+  "sigma_le_0": {
+   "0": 6,
+   "0.1": 21,
+   "0.5": 56
+  },
+  "sigma_le_0_one_sample": {
+   "0": 13,
+   "0.1": 27,
+   "0.5": 59
+  }
+ },
+ "non_blind_both": 62,
+ "slack_lb_decrease": {
+  "n_lower": 35,
+  "n_equal": 27,
+  "n_higher": 0,
+  "max": 1.45,
+  "median_of_lower": 0.05
+ },
+ "T_hit_decrease_non_blind_both": {
+  "n_lower": 47,
+  "max": 0.65
+ },
+ "T_hit_decrease_harmful_both": {
+  "n": 100,
+  "n_lower": 64,
+  "n_higher": 0,
+  "max": 0.65
+ },
+ "max_cp95_sigma_pos": {
+  "eps0": 0.012537605409672668,
+  "eps005": 0.012537605409672668
+ },
+ "lp_size_eps005": {
+  "run_max_vars": 3603,
+  "run_max_rows": 1202,
+  "certify_max_vars": 2148,
+  "certify_max_rows": 1202
+ }
+}

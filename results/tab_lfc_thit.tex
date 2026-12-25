@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\small
+\caption{Worst-case time to harm $T_{\mathrm{hit}}$ (s) on the linear load-frequency plant with background imbalance $|w_i|\le0.005$\,pu, by capability $\rho$ (pu of 2000\,MW) and attack ramp limit (pu/s). --: no harm within 120\,s.}
+\label{tab:lfc-thit}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{$\boldsymbol{\rho=0.1}$} & \multicolumn{3}{c}{$\boldsymbol{\rho=0.3}$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Channel} & \textbf{Unsafe set} & \textbf{$\infty$} & \textbf{0.2} & \textbf{0.05} & \textbf{$\infty$} & \textbf{0.2} & \textbf{0.05} \\
+\midrule
+\multirow{7}{*}{AGC setpoint} & $|\Delta f_1|\ge{}$0.2\,Hz & 0.95 & 1.30 & 6.85 & 0.40 & 0.95 & 3.35 \\
+ & $|\Delta f_1|\ge{}$0.5\,Hz & 12.90 & -- & -- & 0.75 & 4.15 & -- \\
+ & $|\Delta f_1|\ge{}$1\,Hz & -- & -- & -- & 2.85 & -- & -- \\
+ & $|\dot f_1|\ge{}$0.5\,Hz/s & 0.70 & 1.20 & -- & 0.20 & 1.20 & -- \\
+ & $|\dot f_1|\ge{}$1\,Hz/s & 1.65 & 5.80 & -- & 0.40 & 5.30 & -- \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.05\,pu & 1.05 & 1.30 & 2.65 & 0.65 & 1.15 & 2.55 \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.1\,pu & 3.25 & 5.70 & -- & 0.85 & 1.60 & 6.00 \\
+\midrule
+\multirow{7}{*}{Load-altering} & $|\Delta f_1|\ge{}$0.2\,Hz & 0.40 & 0.65 & 5.25 & 0.15 & 0.65 & 2.95 \\
+ & $|\Delta f_1|\ge{}$0.5\,Hz & 2.60 & -- & -- & 0.35 & 2.45 & -- \\
+ & $|\Delta f_1|\ge{}$1\,Hz & -- & -- & -- & 1.10 & -- & -- \\
+ & $|\dot f_1|\ge{}$0.5\,Hz/s & 0.00 & 0.45 & 5.90 & 0.00 & 0.45 & 5.90 \\
+ & $|\dot f_1|\ge{}$1\,Hz/s & 0.45 & 1.90 & -- & 0.00 & 1.90 & -- \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.05\,pu & 0.65 & 0.90 & 2.25 & 0.35 & 0.85 & 2.25 \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.1\,pu & 1.65 & 3.25 & -- & 0.50 & 1.25 & 5.60 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "script": "code/r3_grc_pulse.py",
+  "date": "2026-11-15",
+  "g_grc": 0.0016666666666666668,
+  "horizon_s": 90.05,
+  "dt_sim": 0.001
+ },
+ "rows": [
+  {
+   "amplitude_pu": 0.05,
+   "t_viol_005": null,
+   "t_harm_02": null,
+   "peak_f1_hz": 0.015
+  },
+  {
+   "amplitude_pu": 0.1,
+   "t_viol_005": null,
+   "t_harm_02": null,
+   "peak_f1_hz": 0.0299
+  },
+  {
+   "amplitude_pu": 0.15,
+   "t_viol_005": 19.150000000000002,
+   "t_harm_02": 87.2,
+   "peak_f1_hz": 0.3367
+  },
+  {
+   "amplitude_pu": 0.2,
+   "t_viol_005": 0.05,
+   "t_harm_02": 51.65,
+   "peak_f1_hz": 0.5797
+  },
+  {
+   "amplitude_pu": 0.25,
+   "t_viol_005": 0.05,
+   "t_harm_02": 39.550000000000004,
+   "peak_f1_hz": 1.0128
+  },
+  {
+   "amplitude_pu": 0.3,
+   "t_viol_005": 0.05,
+   "t_harm_02": 33.65,
+   "peak_f1_hz": 0.917
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+// LFC area-1 instantaneous threshold monitors (E3 MONITORS), one event per sample.
+// Each output stream is evaluated only on a violating event and carries
+// sid * 1000000 + seq, so the verdict identifies the sample that caused it.
+input sid: Int64
+input seq: Int64
+input f1: Float64
+input ace1: Float64
+input ptie: Float64
+
+output m_f005 eval when f1 > 0.05 || f1 < -0.05 with sid * 1000000 + seq
+output m_f010 eval when f1 > 0.1 || f1 < -0.1 with sid * 1000000 + seq
+output m_ace005 eval when ace1 > 0.05 || ace1 < -0.05 with sid * 1000000 + seq
+output m_ptie002 eval when ptie > 0.02 || ptie < -0.02 with sid * 1000000 + seq

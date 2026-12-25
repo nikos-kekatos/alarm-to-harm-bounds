@@ -1,0 +1,5 @@
+lat-sink cpu=0.00% mem=16.25MiB / 7.653GiB
+lat-gw cpu=0.01% mem=17.48MiB / 7.653GiB
+lat-mon cpu=0.08% mem=520.8MiB / 7.653GiB
+lat-mqtt cpu=0.03% mem=2.484MiB / 7.653GiB
+lat-nats cpu=0.18% mem=28.58MiB / 7.653GiB

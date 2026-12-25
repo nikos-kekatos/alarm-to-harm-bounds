@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "source": "latency/trace/episodes.json",
+  "script": "code/trace_checks.py",
+  "note": "one episode list entry per witness (gen_episodes.py); the 519 episodes per configuration are replays of these witnesses"
+ },
+ "n_witnesses": 124,
+ "witnesses_per_target": {
+  "m_f005": 32,
+  "m_f010": 35,
+  "m_ace005": 34,
+  "m_ptie002": 23
+ },
+ "prev_sample_exactly_at_threshold": 123,
+ "prev_sample_not_at_threshold": [
+  {
+   "index": 123,
+   "target": "m_ptie002",
+   "row": {
+    "channel": "load",
+    "signal": "Ptie",
+    "theta": 0.1,
+    "rho": 0.3,
+    "ramp": 0.2,
+    "slack": 0.45
+   },
+   "prev_sample": "-0.019999938511",
+   "threshold": 0.02
+  }
+ ],
+ "s_silent_samples": 200,
+ "dt": 0.05
+}

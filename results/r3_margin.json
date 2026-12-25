@@ -1,0 +1,969 @@
+{
+ "meta": {
+  "script": "code/r3_margin.py",
+  "date": "2026-11-15",
+  "W": 600,
+  "deltas": [
+   0.1,
+   0.2
+  ],
+  "wall_s": 43.0,
+  "note": "achieved side (x0 = 0, eps = 0, unlimited ramp); silence |m| <= (1 - delta) theta_m"
+ },
+ "summary": {
+  "0.1": {
+   "n": 42,
+   "committed": 42,
+   "by_channel": {
+    "agc": [
+     21,
+     21
+    ],
+    "load": [
+     21,
+     21
+    ]
+   }
+  },
+  "0.2": {
+   "n": 42,
+   "committed": 42,
+   "by_channel": {
+    "agc": [
+     21,
+     21
+    ],
+    "load": [
+     21,
+     21
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 3.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 610,
+   "wall_s": 5.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 0.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 1.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 606,
+   "wall_s": 7.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 607,
+   "wall_s": 9.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 2.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 3.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 3.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 0.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 610,
+   "wall_s": 10.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 4.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 1.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 607,
+   "wall_s": 1.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 605,
+   "wall_s": 2.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 0.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 2.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 4.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 610,
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 606,
+   "wall_s": 3.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 0.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 605,
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 0.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 1.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 610,
+   "wall_s": 3.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 607,
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 1.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 607,
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 0.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 1.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 605,
+   "wall_s": 1.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 2.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 1.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.1,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 2.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 610,
+   "wall_s": 2.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 0.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 4.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 607,
+   "wall_s": 3.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 1.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 0.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 611,
+   "wall_s": 5.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 605,
+   "wall_s": 1.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 2.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 605,
+   "wall_s": 2.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 2.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 0.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 1.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 0.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 3.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 2.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 610,
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 602,
+   "wall_s": 0.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 606,
+   "wall_s": 2.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 3.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 1.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 0.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 600,
+   "wall_s": 0.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 611,
+   "wall_s": 3.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 1.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 1.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 603,
+   "wall_s": 0.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 601,
+   "wall_s": 1.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 608,
+   "wall_s": 2.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "delta": 0.2,
+   "committed": true,
+   "harm_sample": 604,
+   "wall_s": 2.4
+  }
+ ]
+}

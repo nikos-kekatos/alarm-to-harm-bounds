@@ -1,0 +1,8 @@
+{
+ "script": "code/s2_order_check.py",
+ "date": "2026-11-16",
+ "n_pairs": 69,
+ "n_rho_pairs": 44,
+ "n_theta_m_pairs": 25,
+ "violations": []
+}

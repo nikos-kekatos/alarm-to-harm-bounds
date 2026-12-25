@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Deadline exceedance on the linear load-frequency plant ($\varepsilon=0$, unlimited ramp, NATS path). Cell: classes whose 95\,\% upper bound on $\Pr[D_{\mathrm{sw}}>\sigma^+_c]$ is at most 0.05 / largest observed exceedance fraction.}
+\label{tab:latency-decisive}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Configuration} & $\boldsymbol{\Tresp'=0}$ & $\boldsymbol{\Tresp'=0.1}$\,\textbf{s} & $\boldsymbol{\Tresp'=0.5}$\,\textbf{s} \\
+\midrule
+Budget above $\Tresp'$ & 22 & 20 & 7 \\
+\midrule
+Closing (worst of 15) & 22 / 0.004 & 20 / 0.004 & 7 / 0.004 \\
+MonPoly, no closing, idle & 20 / 0.820 & 18 / 0.816 & 6 / 0.802 \\
+MonPoly, no closing, 2\,000\,msg/s & 22 / 0.002 & 20 / 0.004 & 7 / 0.004 \\
+TeSSLa, no closing, idle & 20 / 0.906 & 18 / 0.866 & 6 / 0.865 \\
+TeSSLa, no closing, 2\,000\,msg/s & 22 / 0.000 & 20 / 0.000 & 7 / 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

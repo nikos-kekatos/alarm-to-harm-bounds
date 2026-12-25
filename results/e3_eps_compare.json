@@ -1,0 +1,1720 @@
+{
+ "meta": {
+  "eps0": "results/e3_slack.json",
+  "eps005": "results/e3_slack_eps005.json",
+  "scope": "inf",
+  "script": "code/compare_e3_eps.py"
+ },
+ "eps0": {
+  "rows": 112,
+  "harmful": 100,
+  "blind": 34,
+  "non_blind": 66,
+  "certified_not_blind": 66,
+  "tight": 63,
+  "rows_with_slack_lb": 66,
+  "zero_slack_lb": 5,
+  "T_hit_range": [
+   0.0,
+   3.9000000000000004
+  ],
+  "slack_lb_range": [
+   0.0,
+   1.85
+  ],
+  "median_Thit_over_slack_lb": 4.333333333333333,
+  "n_ratio": 61,
+  "rocof_blind": "28 of 32",
+  "lp_failures": 0
+ },
+ "eps005": {
+  "rows": 112,
+  "harmful": 104,
+  "blind": 38,
+  "non_blind": 66,
+  "certified_not_blind": 66,
+  "tight": 62,
+  "rows_with_slack_lb": 66,
+  "zero_slack_lb": 6,
+  "T_hit_range": [
+   0.0,
+   12.9
+  ],
+  "slack_lb_range": [
+   0.0,
+   5.6000000000000005
+  ],
+  "median_Thit_over_slack_lb": 4.4,
+  "n_ratio": 60,
+  "rocof_blind": "28 of 32",
+  "lp_failures": 0
+ },
+ "newly_blind": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   },
+   "eps005": {
+    "T_hit": 1.05,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.7000000000000001,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.35000000000000003,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   },
+   "eps005": {
+    "T_hit": 0.35000000000000003,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  }
+ ],
+ "newly_harmful": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.6000000000000005,
+    "slack_lb": 5.6000000000000005
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.5,
+    "slack_lb": 5.5
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.45,
+    "slack_lb": 5.45
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.25,
+    "slack_lb": 5.25
+   }
+  }
+ ],
+ "changed_rows": 75,
+ "changes": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   },
+   "eps005": {
+    "T_hit": 0.9500000000000001,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.4,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.05
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.6000000000000005,
+    "slack_lb": 5.6000000000000005
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 0.75,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.2
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0500000000000003,
+    "blind": false,
+    "slack": 0.55,
+    "slack_lb": 0.55
+   },
+   "eps005": {
+    "T_hit": 2.85,
+    "blind": false,
+    "slack": 0.5,
+    "slack_lb": 0.5
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.7000000000000001,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.9500000000000002,
+    "blind": false,
+    "slack": 0.8500000000000001,
+    "slack_lb": 0.8500000000000001
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.75,
+    "slack_lb": 0.75
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   },
+   "eps005": {
+    "T_hit": 1.05,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.2
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.9000000000000004,
+    "blind": false,
+    "slack": 0.8,
+    "slack_lb": 0.8
+   },
+   "eps005": {
+    "T_hit": 3.25,
+    "blind": false,
+    "slack": 0.7000000000000001,
+    "slack_lb": 0.7000000000000001
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.9,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.4
+   },
+   "eps005": {
+    "T_hit": 0.8500000000000001,
+    "blind": false,
+    "slack": 0.4,
+    "slack_lb": 0.4
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   },
+   "eps005": {
+    "T_hit": 0.9500000000000001,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.5,
+    "slack_lb": 5.5
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.75,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0500000000000003,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   },
+   "eps005": {
+    "T_hit": 2.85,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.7000000000000001,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.9500000000000002,
+    "blind": false,
+    "slack": 0.7000000000000001,
+    "slack_lb": 0.7000000000000001
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.55,
+    "slack_lb": 0.55
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   },
+   "eps005": {
+    "T_hit": 1.05,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.9000000000000004,
+    "blind": false,
+    "slack": 0.7000000000000001,
+    "slack_lb": 0.7000000000000001
+   },
+   "eps005": {
+    "T_hit": 3.25,
+    "blind": false,
+    "slack": 0.6000000000000001,
+    "slack_lb": 0.6000000000000001
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.9,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   },
+   "eps005": {
+    "T_hit": 0.8500000000000001,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   },
+   "eps005": {
+    "T_hit": 0.9500000000000001,
+    "blind": false,
+    "slack": 0.0,
+    "slack_lb": 0.0
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.45,
+    "slack_lb": 5.45
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.75,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0500000000000003,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   },
+   "eps005": {
+    "T_hit": 2.85,
+    "blind": false,
+    "slack": 0.4,
+    "slack_lb": 0.4
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.7000000000000001,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.9500000000000002,
+    "blind": false,
+    "slack": 0.65,
+    "slack_lb": 0.65
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   },
+   "eps005": {
+    "T_hit": 1.05,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.9000000000000004,
+    "blind": false,
+    "slack": 0.65,
+    "slack_lb": 0.65
+   },
+   "eps005": {
+    "T_hit": 3.25,
+    "blind": false,
+    "slack": 0.55,
+    "slack_lb": 0.55
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.9,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   },
+   "eps005": {
+    "T_hit": 0.8500000000000001,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.9500000000000001,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": null,
+    "blind": false,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 12.9,
+    "blind": false,
+    "slack": 5.25,
+    "slack_lb": 5.25
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.75,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0500000000000003,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 2.85,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.8,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.7000000000000001,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.9500000000000002,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.2000000000000002,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 1.05,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.9000000000000004,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   },
+   "eps005": {
+    "T_hit": 3.25,
+    "blind": false,
+    "slack": 0.4,
+    "slack_lb": 0.4
+   }
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.9,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   },
+   "eps005": {
+    "T_hit": 0.8500000000000001,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.45,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0,
+    "blind": false,
+    "slack": 1.85,
+    "slack_lb": 1.85
+   },
+   "eps005": {
+    "T_hit": 2.6,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.1500000000000001,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 1.1,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.5,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.45,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.7000000000000001,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.35000000000000003,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.35000000000000003,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.1
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 2.0500000000000003,
+    "blind": false,
+    "slack": 0.6000000000000001,
+    "slack_lb": 0.6000000000000001
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.55,
+    "slack_lb": 0.55
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   },
+   "eps005": {
+    "T_hit": 0.5,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.45,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0,
+    "blind": false,
+    "slack": 1.75,
+    "slack_lb": 1.75
+   },
+   "eps005": {
+    "T_hit": 2.6,
+    "blind": false,
+    "slack": 0.35000000000000003,
+    "slack_lb": 0.35000000000000003
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.1500000000000001,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 1.1,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.5,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.45,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.7000000000000001,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.35000000000000003,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   },
+   "eps005": {
+    "T_hit": 0.35000000000000003,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 2.0500000000000003,
+    "blind": false,
+    "slack": 0.55,
+    "slack_lb": 0.55
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.5,
+    "slack_lb": 0.5
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 0.5,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.45,
+    "blind": false,
+    "slack": 0.0,
+    "slack_lb": 0.0
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": false,
+    "slack": 0.0,
+    "slack_lb": 0.0
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0,
+    "blind": false,
+    "slack": 1.75,
+    "slack_lb": 1.75
+   },
+   "eps005": {
+    "T_hit": 2.6,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.1500000000000001,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 1.1,
+    "blind": false,
+    "slack": 0.2,
+    "slack_lb": 0.2
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.5,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.45,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.7000000000000001,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.35000000000000003,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.35000000000000003,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 2.0500000000000003,
+    "blind": false,
+    "slack": 0.5,
+    "slack_lb": 0.5
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.45,
+    "slack_lb": 0.45
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   },
+   "eps005": {
+    "T_hit": 0.5,
+    "blind": false,
+    "slack": 0.25,
+    "slack_lb": 0.25
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.45,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.4,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 3.0,
+    "blind": false,
+    "slack": 1.55,
+    "slack_lb": 1.55
+   },
+   "eps005": {
+    "T_hit": 2.6,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 1.1500000000000001,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   },
+   "eps005": {
+    "T_hit": 1.1,
+    "blind": false,
+    "slack": 0.05,
+    "slack_lb": 0.05
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.5,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   },
+   "eps005": {
+    "T_hit": 0.45,
+    "blind": true,
+    "slack": null,
+    "slack_lb": null
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.7000000000000001,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   },
+   "eps005": {
+    "T_hit": 0.65,
+    "blind": false,
+    "slack": 0.1,
+    "slack_lb": 0.1
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 2.0500000000000003,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   },
+   "eps005": {
+    "T_hit": 1.6500000000000001,
+    "blind": false,
+    "slack": 0.30000000000000004,
+    "slack_lb": 0.30000000000000004
+   }
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "ramp": null,
+   "eps0": {
+    "T_hit": 0.55,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   },
+   "eps005": {
+    "T_hit": 0.5,
+    "blind": false,
+    "slack": 0.15000000000000002,
+    "slack_lb": 0.15000000000000002
+   }
+  }
+ ],
+ "monotonicity_violations": []
+}

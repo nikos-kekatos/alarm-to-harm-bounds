@@ -1,0 +1,233 @@
+{
+ "rows": [
+  {
+   "channel": "agc",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "T_linear": 1.2000000000000002,
+   "T_sim": 1.165,
+   "diff_s": 0.03500000000000014
+  },
+  {
+   "channel": "agc",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "T_linear": 0.4,
+   "T_sim": 0.39,
+   "diff_s": 0.010000000000000009
+  },
+  {
+   "channel": "agc",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "T_linear": 0.8,
+   "T_sim": 0.755,
+   "diff_s": 0.04500000000000004
+  },
+  {
+   "channel": "agc",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "T_linear": 3.0500000000000003,
+   "T_sim": 2.98,
+   "diff_s": 0.07000000000000028
+  },
+  {
+   "channel": "agc",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "T_linear": 0.8,
+   "T_sim": 0.77,
+   "diff_s": 0.030000000000000027
+  },
+  {
+   "channel": "agc",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "T_linear": 0.2,
+   "T_sim": 0.18,
+   "diff_s": 0.020000000000000018
+  },
+  {
+   "channel": "agc",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "T_linear": 1.9500000000000002,
+   "T_sim": 1.8900000000000001,
+   "diff_s": 0.06000000000000005
+  },
+  {
+   "channel": "agc",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "T_linear": 0.55,
+   "T_sim": 0.515,
+   "diff_s": 0.03500000000000003
+  },
+  {
+   "channel": "agc",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "T_linear": 1.2000000000000002,
+   "T_sim": 1.1400000000000001,
+   "diff_s": 0.06000000000000005
+  },
+  {
+   "channel": "agc",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "T_linear": 0.65,
+   "T_sim": 0.625,
+   "diff_s": 0.025000000000000022
+  },
+  {
+   "channel": "agc",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "T_linear": 3.9000000000000004,
+   "T_sim": 3.8000000000000003,
+   "diff_s": 0.10000000000000009
+  },
+  {
+   "channel": "agc",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "T_linear": 0.9,
+   "T_sim": 0.855,
+   "diff_s": 0.04500000000000004
+  },
+  {
+   "channel": "load",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "T_linear": 0.45,
+   "T_sim": 0.41500000000000004,
+   "diff_s": 0.034999999999999976
+  },
+  {
+   "channel": "load",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "T_linear": 0.15000000000000002,
+   "T_sim": 0.115,
+   "diff_s": 0.03500000000000002
+  },
+  {
+   "channel": "load",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "T_linear": 3.0,
+   "T_sim": 2.93,
+   "diff_s": 0.06999999999999984
+  },
+  {
+   "channel": "load",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "T_linear": 0.35000000000000003,
+   "T_sim": 0.315,
+   "diff_s": 0.03500000000000003
+  },
+  {
+   "channel": "load",
+   "signal": "f1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "T_linear": 1.1500000000000001,
+   "T_sim": 1.11,
+   "diff_s": 0.040000000000000036
+  },
+  {
+   "channel": "load",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "T_linear": 0.0,
+   "T_sim": 0.0,
+   "diff_s": 0.0
+  },
+  {
+   "channel": "load",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "T_linear": 0.0,
+   "T_sim": 0.0,
+   "diff_s": 0.0
+  },
+  {
+   "channel": "load",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "T_linear": 0.5,
+   "T_sim": 0.5,
+   "diff_s": 0.0
+  },
+  {
+   "channel": "load",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "T_linear": 0.0,
+   "T_sim": 0.0,
+   "diff_s": 0.0
+  },
+  {
+   "channel": "load",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "T_linear": 0.7000000000000001,
+   "T_sim": 0.6900000000000001,
+   "diff_s": 0.010000000000000009
+  },
+  {
+   "channel": "load",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "T_linear": 0.35000000000000003,
+   "T_sim": 0.34,
+   "diff_s": 0.010000000000000009
+  },
+  {
+   "channel": "load",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.1,
+   "T_linear": 2.0500000000000003,
+   "T_sim": 1.98,
+   "diff_s": 0.07000000000000028
+  },
+  {
+   "channel": "load",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "T_linear": 0.55,
+   "T_sim": 0.51,
+   "diff_s": 0.040000000000000036
+  }
+ ],
+ "n": 25,
+ "max_early_s": 0.10000000000000009,
+ "max_late_s": -0.0,
+ "n_beyond_one_sample": 6
+}

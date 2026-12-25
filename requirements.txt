@@ -1,0 +1,9 @@
+# Versions used for all experiments (Python 3.14.8).
+# pandas and networkx are dependencies of pandapower.
+# HiGHS 1.12.0 is the copy bundled with SciPy 1.18.1 (scipy.optimize.linprog, method="highs").
+numpy==2.4.6
+scipy==1.18.1
+pandapower==3.5.6
+pandas==2.3.3
+networkx==3.7
+matplotlib==3.11.2

@@ -1,0 +1,46 @@
+\sbox{\fitbox}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{AGC setpoint}} & \multicolumn{2}{c}{\textbf{Load-altering}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Monitor} & \textbf{Unsafe set} & $\boldsymbol{\rho=0.1}$ & $\boldsymbol{\rho=0.3}$ & $\boldsymbol{\rho=0.1}$ & $\boldsymbol{\rho=0.3}$ \\
+\midrule
+\multirow{7}{*}{$|\Delta f_1|>0.05$\,Hz} & $|\Delta f_1|\ge{}$0.2\,Hz & 1.20 / 0.20 & 0.40 / [0.05, 0.10] & 0.45 / 0.10 & 0.15 / 0.00 \\
+ & $|\Delta f_1|\ge{}$0.5\,Hz & -- & 0.80 / 0.25 & 3.00 / 1.85 & 0.35 / 0.10 \\
+ & $|\Delta f_1|\ge{}$1\,Hz & -- & 3.05 / 0.55 & -- & 1.15 / 0.25 \\
+ & $|\dot f_1|\ge{}$0.5\,Hz/s & blind & blind & blind & blind \\
+ & $|\dot f_1|\ge{}$1\,Hz/s & 1.95 / 0.85 & blind & blind & blind \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.05\,pu & 1.20 / 0.45 & 0.65 / [0.25, 0.30] & 0.70 / 0.35 & 0.35 / 0.15 \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.1\,pu & 3.90 / 0.80 & 0.90 / [0.40, 0.45] & 2.05 / 0.60 & 0.55 / 0.30 \\
+\midrule
+\multirow{7}{*}{$|\Delta f_1|>0.1$\,Hz} & $|\Delta f_1|\ge{}$0.2\,Hz & 1.20 / 0.10 & 0.40 / 0.05 & 0.45 / 0.05 & 0.15 / 0.00 \\
+ & $|\Delta f_1|\ge{}$0.5\,Hz & -- & 0.80 / 0.15 & 3.00 / 1.75 & 0.35 / 0.10 \\
+ & $|\Delta f_1|\ge{}$1\,Hz & -- & 3.05 / 0.45 & -- & 1.15 / 0.25 \\
+ & $|\dot f_1|\ge{}$0.5\,Hz/s & blind & blind & blind & blind \\
+ & $|\dot f_1|\ge{}$1\,Hz/s & 1.95 / 0.70 & blind & blind & blind \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.05\,pu & 1.20 / 0.30 & 0.65 / 0.15 & 0.70 / 0.20 & 0.35 / 0.05 \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.1\,pu & 3.90 / 0.70 & 0.90 / 0.35 & 2.05 / 0.55 & 0.55 / 0.25 \\
+\midrule
+\multirow{7}{*}{$|\mathrm{ACE}_1|>0.05$\,pu} & $|\Delta f_1|\ge{}$0.2\,Hz & 1.20 / 0.05 & 0.40 / 0.00 & 0.45 / 0.00 & 0.15 / 0.00 \\
+ & $|\Delta f_1|\ge{}$0.5\,Hz & -- & 0.80 / 0.15 & 3.00 / 1.75 & 0.35 / 0.05 \\
+ & $|\Delta f_1|\ge{}$1\,Hz & -- & 3.05 / 0.45 & -- & 1.15 / 0.25 \\
+ & $|\dot f_1|\ge{}$0.5\,Hz/s & blind & blind & blind & blind \\
+ & $|\dot f_1|\ge{}$1\,Hz/s & 1.95 / 0.65 & blind & blind & blind \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.05\,pu & 1.20 / 0.35 & 0.65 / 0.25 & 0.70 / 0.30 & 0.35 / 0.15 \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.1\,pu & 3.90 / 0.65 & 0.90 / 0.35 & 2.05 / 0.50 & 0.55 / 0.25 \\
+\midrule
+\multirow{7}{*}{$|\Delta P_{\mathrm{tie}}|>0.02$\,pu} & $|\Delta f_1|\ge{}$0.2\,Hz & blind & blind & blind & blind \\
+ & $|\Delta f_1|\ge{}$0.5\,Hz & -- & blind & 3.00 / 1.55 & blind \\
+ & $|\Delta f_1|\ge{}$1\,Hz & -- & 3.05 / 0.25 & -- & 1.15 / 0.10 \\
+ & $|\dot f_1|\ge{}$0.5\,Hz/s & blind & blind & blind & blind \\
+ & $|\dot f_1|\ge{}$1\,Hz/s & 1.95 / 0.35 & blind & blind & blind \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.05\,pu & 1.20 / 0.15 & 0.65 / 0.05 & 0.70 / 0.10 & 0.35 / 0.05 \\
+ & $|\Delta P_{\mathrm{tie}}|\ge{}$0.1\,pu & 3.90 / 0.45 & 0.90 / 0.20 & 2.05 / 0.30 & 0.55 / 0.15 \\
+\bottomrule
+\end{tabular}}
+\begin{table}[t]
+\centering\small
+\caption{Slack under the effective-mitigation assumption, linear load-frequency plant, $\varepsilon=0$, unlimited ramp. Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. blind: monitor blind; --: no harm within 120\,s.}
+\label{tab:lfc-slack}
+\fitted
+\end{table}

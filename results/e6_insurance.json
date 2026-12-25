@@ -1,0 +1,2209 @@
+{
+ "meta": {
+  "taus": [
+   0.1,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "k": 10,
+  "configs": [
+   "nats_rtlola_idle",
+   "nats_rtlola_bg2k",
+   "nats_rtlola_bg10k",
+   "nats_monpoly_idle",
+   "nats_monpoly_bg2k",
+   "nats_monpoly_bg10k",
+   "nats_tessla_idle",
+   "nats_tessla_bg2k",
+   "nats_tessla_bg10k",
+   "fabric_rtlola_idle",
+   "fabric_monpoly_idle",
+   "fabric_tessla_idle",
+   "fabric_rtlola_bg200",
+   "fabric_monpoly_bg200",
+   "fabric_tessla_bg200"
+  ],
+  "note": "Underwriting view of the feeder results (Sec. 8, insurance paragraph).\n\nInputs : results/e5_feeder_slack_v.json, results/e5_feeder_slack_T.json (certified slack G_lb),\n         latency/runs/<config>/events.json (end-to-end latency D, E4).\nOutputs: results/e6_insurance.json, results/tab_insurance.tex\n\nFor each (attack class, monitor) row and response time tau:\n  sigma = G_lb - tau;  p = one-sided 95% Clopper-Pearson upper bound on P(D > sigma),\n  taken as the WORST over the time-point-closing configurations of Table tab:latency\n  (the \"none\"-closing MonPoly/TeSSLa runs are excluded, as in Sec. 7).\n  Blind rows (G = -inf): p = 1.  Rows with no certified lower bound: no p (no credit).\nPortfolio of k sites with the same plant, monitor and stack, attacked by one campaign of the class:\n  E[N] <= k p (linearity, any dependence);  P(N >= 1) <= min(1, k p) (union bound);\n  P(N = k) <= p for any dependence (sharp: all sites share one latency outcome),\n  against p^k if latencies were independent.\nNo monetary value is assumed: loss per harm event L stays a parameter.\n"
+ },
+ "rows": [
+  {
+   "layer": "voltage",
+   "attack": "A1 $\\rho=0.2$",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.2,
+    "monitor": "MV2"
+   },
+   "monitor": "MV2",
+   "G_lb": 0.0,
+   "G_achieved": 0.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": -0.1,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": -0.5,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": -1.0,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": -2.0,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A1 $\\rho=0.3$, ramp 20\\,\\%/s",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.2,
+    "s_max": 20.0,
+    "gap_max": 30.0,
+    "s_grid": [
+     0.0,
+     5.0,
+     10.0,
+     20.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.3,
+    "ramp": 0.2,
+    "monitor": "MV2"
+   },
+   "monitor": "MV2",
+   "G_lb": 0.4,
+   "G_achieved": 0.4,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 0.30000000000000004,
+     "p": 0.002324429413196034,
+     "k": 1,
+     "n": 2039,
+     "config": "nats_monpoly_bg2k",
+     "p_block": 0.13207382513147803,
+     "block": {
+      "p": 0.13207382513147803,
+      "k": 1,
+      "n": 34,
+      "config": "nats_monpoly_bg2k"
+     },
+     "cls": "credit",
+     "cls_post": "not assessed",
+     "verdict": "n.a.",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 1.3207382513147803,
+      "P_all_le_anydep": 0.13207382513147803
+     }
+    },
+    "0.5": {
+     "sigma": -0.09999999999999998,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": -0.6,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": -1.6,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=13$, $T_{90}=1$\\,s",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 1.0,
+    "kc": 13,
+    "monitor": "MV2"
+   },
+   "monitor": "MV2",
+   "G_lb": 0.0,
+   "G_achieved": 0.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": -0.1,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": -0.5,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": -1.0,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": -2.0,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=13$",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 13,
+    "monitor": "MV2"
+   },
+   "monitor": "MV2",
+   "G_lb": 0.4,
+   "G_achieved": 0.4,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 0.30000000000000004,
+     "p": 0.002324429413196034,
+     "k": 1,
+     "n": 2039,
+     "config": "nats_monpoly_bg2k",
+     "p_block": 0.13207382513147803,
+     "block": {
+      "p": 0.13207382513147803,
+      "k": 1,
+      "n": 34,
+      "config": "nats_monpoly_bg2k"
+     },
+     "cls": "credit",
+     "cls_post": "not assessed",
+     "verdict": "n.a.",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 1.3207382513147803,
+      "P_all_le_anydep": 0.13207382513147803
+     }
+    },
+    "0.5": {
+     "sigma": -0.09999999999999998,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": -0.6,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": -1.6,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=13$, $T_{90}=10$\\,s",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 10.0,
+    "kc": 13,
+    "monitor": "MV2"
+   },
+   "monitor": "MV2",
+   "G_lb": 0.9,
+   "G_achieved": 0.9,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 0.8,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "not assessed",
+     "verdict": "n.a.",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "0.5": {
+     "sigma": 0.4,
+     "p": 0.002324429413196034,
+     "k": 1,
+     "n": 2039,
+     "config": "nats_monpoly_bg2k",
+     "p_block": 0.13207382513147803,
+     "block": {
+      "p": 0.13207382513147803,
+      "k": 1,
+      "n": 34,
+      "config": "nats_monpoly_bg2k"
+     },
+     "cls": "credit",
+     "cls_post": "not assessed",
+     "verdict": "n.a.",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 1.3207382513147803,
+      "P_all_le_anydep": 0.13207382513147803
+     }
+    },
+    "1": {
+     "sigma": -0.09999999999999998,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": -1.1,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=4$",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 4,
+    "monitor": "MV2"
+   },
+   "monitor": "MV2",
+   "G_lb": 1.0,
+   "G_achieved": 1.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 0.9,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "not assessed",
+     "verdict": "n.a.",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "0.5": {
+     "sigma": 0.5,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "not assessed",
+     "verdict": "n.a.",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "1": {
+     "sigma": 0.0,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": -1.0,
+     "p": 1.0,
+     "k": 2039,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 1.0,
+     "block": {
+      "p": 1.0,
+      "k": 34,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "response too slow",
+     "cls_post": "response too slow",
+     "verdict": "below",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A1 $\\rho=0.2$",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.2,
+    "monitor": "MV3"
+   },
+   "monitor": "MV3",
+   "G_lb": null,
+   "G_achieved": null,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A1 $\\rho=0.3$, ramp 20\\,\\%/s",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.2,
+    "s_max": 20.0,
+    "gap_max": 30.0,
+    "s_grid": [
+     0.0,
+     5.0,
+     10.0,
+     20.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.3,
+    "ramp": 0.2,
+    "monitor": "MV3"
+   },
+   "monitor": "MV3",
+   "G_lb": null,
+   "G_achieved": null,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=13$, $T_{90}=1$\\,s",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 1.0,
+    "kc": 13,
+    "monitor": "MV3"
+   },
+   "monitor": "MV3",
+   "G_lb": null,
+   "G_achieved": null,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=13$",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 13,
+    "monitor": "MV3"
+   },
+   "monitor": "MV3",
+   "G_lb": null,
+   "G_achieved": null,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=13$, $T_{90}=10$\\,s",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 10.0,
+    "kc": 13,
+    "monitor": "MV3"
+   },
+   "monitor": "MV3",
+   "G_lb": null,
+   "G_achieved": null,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "voltage",
+   "attack": "A5 $|C|=4$",
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 4,
+    "monitor": "MV3"
+   },
+   "monitor": "MV3",
+   "G_lb": null,
+   "G_achieved": null,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.35$",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": null,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MT65",
+   "G_lb": 348.80951863249476,
+   "G_achieved": 370.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 348.70951863249473,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "0.5": {
+     "sigma": 348.30951863249476,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "1": {
+     "sigma": 347.80951863249476,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "2": {
+     "sigma": 346.80951863249476,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.35$, ramp 0.2\\,\\%/s",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": 0.002,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MT65",
+   "G_lb": 348.80951863249476,
+   "G_achieved": 370.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 348.70951863249473,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "0.5": {
+     "sigma": 348.30951863249476,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "1": {
+     "sigma": 347.80951863249476,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "2": {
+     "sigma": 346.80951863249476,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.4$",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": null,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MT65",
+   "G_lb": 250.0862334411991,
+   "G_achieved": 264.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 249.98623344119912,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "0.5": {
+     "sigma": 249.5862334411991,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "1": {
+     "sigma": 249.0862334411991,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "2": {
+     "sigma": 248.0862334411991,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.4$, ramp 0.2\\,\\%/s",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": 0.002,
+    "monitor": "MT65",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MT65",
+   "G_lb": 250.0862334411991,
+   "G_achieved": 264.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": 249.98623344119912,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "0.5": {
+     "sigma": 249.5862334411991,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "1": {
+     "sigma": 249.0862334411991,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    },
+    "2": {
+     "sigma": 248.0862334411991,
+     "p": 0.0014681376465930335,
+     "k": 0,
+     "n": 2039,
+     "config": "nats_rtlola_idle",
+     "p_block": 0.08433964335062537,
+     "block": {
+      "p": 0.08433964335062537,
+      "k": 0,
+      "n": 34,
+      "config": "nats_rtlola_idle"
+     },
+     "cls": "credit",
+     "cls_post": "credit",
+     "verdict": "above",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 0.8433964335062537,
+      "P_all_le_anydep": 0.08433964335062537
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.35$",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": null,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MV2",
+   "G_lb": null,
+   "G_achieved": -Infinity,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.35$, ramp 0.2\\,\\%/s",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": 0.002,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MV2",
+   "G_lb": null,
+   "G_achieved": -Infinity,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.4$",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": null,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MV2",
+   "G_lb": null,
+   "G_achieved": -Infinity,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.4$, ramp 0.2\\,\\%/s",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": 0.002,
+    "monitor": "MV2",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MV2",
+   "G_lb": null,
+   "G_achieved": -Infinity,
+   "blind": true,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "0.5": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "1": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    },
+    "2": {
+     "sigma": null,
+     "p": 1.0,
+     "p_block": 1.0,
+     "cls": "blind",
+     "cls_post": "blind",
+     "verdict": "blind",
+     "portfolio": {
+      "k": 10,
+      "p_used": "p_block",
+      "EN_le": 10.0,
+      "P_all_le_anydep": 1.0
+     }
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.35$",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": null,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MP05",
+   "G_lb": null,
+   "G_achieved": 510.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "0.5": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "2": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.35$, ramp 0.2\\,\\%/s",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.35,
+    "ramp": 0.002,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MP05",
+   "G_lb": null,
+   "G_achieved": 582.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "0.5": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "2": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.4$",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": null,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MP05",
+   "G_lb": null,
+   "G_achieved": 374.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "0.5": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "2": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    }
+   }
+  },
+  {
+   "layer": "thermal",
+   "attack": "A1 $\\rho=0.4$, ramp 0.2\\,\\%/s",
+   "cfg": {
+    "layer": "T",
+    "attack": "A1",
+    "rho": 0.4,
+    "ramp": 0.002,
+    "monitor": "MP05",
+    "T90": 5.0,
+    "tau_th": 10.0,
+    "dt": 2.0
+   },
+   "monitor": "MP05",
+   "G_lb": null,
+   "G_achieved": 462.0,
+   "blind": false,
+   "per_tau": {
+    "0.1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "0.5": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "1": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    },
+    "2": {
+     "sigma": null,
+     "p": null,
+     "p_block": null,
+     "cls": "no certificate",
+     "cls_post": "no certificate",
+     "verdict": "unresolved",
+     "portfolio": null
+    }
+   }
+  }
+ ]
+}

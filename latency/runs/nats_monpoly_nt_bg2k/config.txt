@@ -1,0 +1,3 @@
+nats_monpoly_nt_bg2k engine=monpoly transport=nats close=none bg=100 n=500
+2026-10-07T12:15:09Z
+host: 15:15  up 8 days,  5:27, 6 users, load averages: 7.62 7.89 8.71

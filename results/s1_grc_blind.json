@@ -1,0 +1,3920 @@
+{
+ "meta": {
+  "script": "code/s1_grc_blind.py",
+  "date": "2026-11-16",
+  "g_grc": 0.0016666666666666668,
+  "dt": 0.05,
+  "dt_sim": 0.001,
+  "T_long_samples": 600,
+  "etas": [
+   0.0,
+   0.1
+  ],
+  "eps": 0.0,
+  "wall_s": 69.2,
+  "note": "Blindness witnesses replayed on the rate-limited (GRC) plant.\n\nFor every class that is blind on the linear plant (results/e3_slack.json, eps = 0,\nall three ramp settings), this script re-solves the blindness LP of slack.Slack\n(attack silent on samples 0..T and harmful at sample T) and replays its witness on\nthe nonlinear plant with the generation-rate constraint, using sim_nl of\nr2_grc_committed.py (explicit Euler, 1 ms, monitor and harm sampled every 0.05 s).\n\nWitness horizons T: the linear time to harm T_hit (e2_lfc_ramp.json, eps 0) and\nthe 30 s horizon of the original blindness check.  Silence margins eta in\n{0, 0.1}: the LP requires |m_k| <= (1 - eta) theta_m, so that the witness does\nnot sit exactly at the threshold.\n\nA class counts as blind on the GRC plant if some replayed witness reaches harm\nat a sample at which the monitor has not yet violated (t_harm < t_viol or no\nviolation).  This is an achieved side only: a class without such a witness is\nNOT shown to be non-blind on the GRC plant.\n\nOutput: results/s1_grc_blind.json.  Runtime: minutes, one process.\nUsage: ../.venv/bin/python s1_grc_blind.py\n"
+ },
+ "summary": {
+  "n_blind_lin": 52,
+  "n_blind_lin_unlimited": 34,
+  "n_grc_blind": 19,
+  "n_grc_blind_unlimited": 13,
+  "n_lin_euler_blind": 52,
+  "by_signal": {
+   "f1": [
+    1,
+    10
+   ],
+   "rocof1": [
+    18,
+    42
+   ]
+  },
+  "by_channel": {
+   "agc": [
+    0,
+    23
+   ],
+   "load": [
+    19,
+    29
+   ]
+  },
+  "grc_blind_classes": [
+   [
+    "load",
+    "|\u0394f1| > 0.05 Hz",
+    "rocof1",
+    0.5,
+    0.1,
+    null
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.05 Hz",
+    "rocof1",
+    0.5,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.05 Hz",
+    "rocof1",
+    1.0,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.1 Hz",
+    "rocof1",
+    0.5,
+    0.1,
+    null
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.1 Hz",
+    "rocof1",
+    0.5,
+    0.1,
+    0.2
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.1 Hz",
+    "rocof1",
+    0.5,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.1 Hz",
+    "rocof1",
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    "load",
+    "|\u0394f1| > 0.1 Hz",
+    "rocof1",
+    1.0,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|ACE1| > 0.05 pu",
+    "rocof1",
+    0.5,
+    0.1,
+    null
+   ],
+   [
+    "load",
+    "|ACE1| > 0.05 pu",
+    "rocof1",
+    0.5,
+    0.1,
+    0.2
+   ],
+   [
+    "load",
+    "|ACE1| > 0.05 pu",
+    "rocof1",
+    0.5,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|ACE1| > 0.05 pu",
+    "rocof1",
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    "load",
+    "|ACE1| > 0.05 pu",
+    "rocof1",
+    1.0,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|\u0394Ptie| > 0.02 pu",
+    "f1",
+    0.2,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|\u0394Ptie| > 0.02 pu",
+    "rocof1",
+    0.5,
+    0.1,
+    null
+   ],
+   [
+    "load",
+    "|\u0394Ptie| > 0.02 pu",
+    "rocof1",
+    0.5,
+    0.1,
+    0.2
+   ],
+   [
+    "load",
+    "|\u0394Ptie| > 0.02 pu",
+    "rocof1",
+    0.5,
+    0.3,
+    null
+   ],
+   [
+    "load",
+    "|\u0394Ptie| > 0.02 pu",
+    "rocof1",
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    "load",
+    "|\u0394Ptie| > 0.02 pu",
+    "rocof1",
+    1.0,
+    0.3,
+    null
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.8,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 16,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.0,
+      "t_harm": null,
+      "peak": 0.021
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.45,
+      "t_harm": 29.95,
+      "peak": 0.6733
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 16,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.950000000000001,
+      "t_harm": null,
+      "peak": 0.0184
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.95,
+      "peak": 0.6537
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.2,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.25,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.55,
+      "t_harm": null,
+      "peak": 0.0108
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 29.95,
+      "peak": 1.3304
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0034
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.25,
+      "t_harm": 0.2,
+      "peak": 0.5542
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.55,
+      "t_harm": null,
+      "peak": 0.0069
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.95,
+      "peak": 1.2432
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.55,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 11,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.55,
+      "t_harm": null,
+      "peak": 0.0108
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 30.0,
+      "peak": 1.3304
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 11,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.55,
+      "t_harm": null,
+      "peak": 0.0069
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 30.0,
+      "peak": 1.2432
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.8,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 16,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.1,
+      "t_harm": 0.8,
+      "peak": 0.5244
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0109
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.6,
+      "t_harm": 29.8,
+      "peak": 0.8615
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 16,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.1,
+      "t_harm": 0.8,
+      "peak": 0.5244
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0115
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.85,
+      "peak": 0.8345
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 1.4500000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0242
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.9500000000000001,
+      "t_harm": 29.8,
+      "peak": 0.631
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0225
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.85,
+      "peak": 0.6057
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.2,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0073
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 0.2,
+      "peak": 1.7581
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0074
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.85,
+      "peak": 1.7029
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 1.4500000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0266
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.4000000000000001,
+      "t_harm": 29.8,
+      "peak": 0.6417
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0265
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.85,
+      "peak": 0.6123
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.55,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 11,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0043
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.6,
+      "t_harm": 0.55,
+      "peak": 1.0269
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0073
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 29.900000000000002,
+      "peak": 1.7581
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 11,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0043
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.6,
+      "t_harm": 0.55,
+      "peak": 1.0251
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0074
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.95,
+      "peak": 1.7029
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.8,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 16,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.1500000000000001,
+      "t_harm": 0.8,
+      "peak": 0.5244
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0115
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.6,
+      "t_harm": 3.35,
+      "peak": 0.866
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 16,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.1500000000000001,
+      "t_harm": 0.8,
+      "peak": 0.5212
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0112
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.8,
+      "peak": 0.8444
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 1.4500000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0362
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.9500000000000001,
+      "t_harm": 29.8,
+      "peak": 0.6322
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0383
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 29.85,
+      "peak": 0.6112
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.2,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 15.950000000000001,
+      "t_harm": null,
+      "peak": 0.0066
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.4,
+      "t_harm": 0.2,
+      "peak": 1.8685
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 15.950000000000001,
+      "t_harm": null,
+      "peak": 0.0078
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 27.0,
+      "peak": 1.7871
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 1.4500000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0116
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.9500000000000001,
+      "t_harm": 29.8,
+      "peak": 0.6355
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0107
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.8,
+      "peak": 0.6147
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.55,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 11,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.6,
+      "t_harm": 0.55,
+      "peak": 1.0305
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 15.950000000000001,
+      "t_harm": null,
+      "peak": 0.0066
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.4,
+      "t_harm": 29.900000000000002,
+      "peak": 1.8685
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 11,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0044
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.6,
+      "t_harm": 0.55,
+      "peak": 1.0288
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 15.950000000000001,
+      "t_harm": null,
+      "peak": 0.0078
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.900000000000002,
+      "peak": 1.7871
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 1.2000000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 24,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0028
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.25,
+      "t_harm": 1.2,
+      "peak": 0.2133
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.200000000000001,
+      "t_harm": null,
+      "peak": 0.052
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.9,
+      "t_harm": 29.85,
+      "peak": 0.3494
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 24,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.1,
+      "t_harm": null,
+      "peak": 0.0513
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.900000000000002,
+      "peak": 0.3442
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 1.7000000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 34,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.6,
+      "t_harm": null,
+      "peak": 0.0533
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.25,
+      "t_harm": 29.900000000000002,
+      "peak": 0.292
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 34,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.6,
+      "t_harm": null,
+      "peak": 0.0533
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.95,
+      "peak": 0.2855
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.4,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 8,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0026
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.45,
+      "t_harm": 0.4,
+      "peak": 0.3225
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.200000000000001,
+      "t_harm": null,
+      "peak": 0.0825
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.65,
+      "t_harm": 29.85,
+      "peak": 0.8275
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 8,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0026
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.45,
+      "t_harm": 0.4,
+      "peak": 0.3225
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.25,
+      "t_harm": null,
+      "peak": 0.0729
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.85,
+      "peak": 0.7881
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 1.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 20,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 22.0,
+      "t_harm": null,
+      "peak": 0.1287
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.25,
+      "t_harm": 29.900000000000002,
+      "peak": 0.3593
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 20,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 20.1,
+      "t_harm": null,
+      "peak": 0.1333
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.95,
+      "peak": 0.3589
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.8,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 16,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.200000000000001,
+      "t_harm": null,
+      "peak": 0.0825
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.65,
+      "t_harm": 30.0,
+      "peak": 0.8275
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 16,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.25,
+      "t_harm": null,
+      "peak": 0.0729
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 30.0,
+      "peak": 0.7881
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.8,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 16,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.4000000000000001,
+      "t_harm": 0.8,
+      "peak": 0.5244
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0139
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.9,
+      "t_harm": 5.3,
+      "peak": 0.8739
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 16,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0045
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.4000000000000001,
+      "t_harm": 0.8,
+      "peak": 0.5244
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 22.1,
+      "t_harm": null,
+      "peak": 0.0142
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.3,
+      "t_harm": 28.35,
+      "peak": 0.8542
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 1.4500000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0506
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.25,
+      "t_harm": 29.8,
+      "peak": 0.6335
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0465
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.3,
+      "t_harm": 29.8,
+      "peak": 0.6159
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.2,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.55,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.200000000000001,
+      "t_harm": null,
+      "peak": 0.0119
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.65,
+      "t_harm": 0.2,
+      "peak": 2.1634
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 4,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0037
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.55,
+      "t_harm": 0.2,
+      "peak": 0.5775
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.25,
+      "t_harm": null,
+      "peak": 0.0079
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 0.2,
+      "peak": 2.0957
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 1.4500000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.6,
+      "t_harm": null,
+      "peak": 0.0072
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 1.25,
+      "t_harm": 29.8,
+      "peak": 0.6374
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 29,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 12.6,
+      "t_harm": null,
+      "peak": 0.0059
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.3,
+      "t_harm": 29.8,
+      "peak": 0.6195
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.55,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 11,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0052
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 0.55,
+      "peak": 1.0391
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.200000000000001,
+      "t_harm": null,
+      "peak": 0.0119
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.65,
+      "t_harm": 28.55,
+      "peak": 2.1634
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 11,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": null,
+      "peak": 0.0052
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 0.55,
+      "peak": 1.0391
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 13.25,
+      "t_harm": null,
+      "peak": 0.0079
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 28.650000000000002,
+      "peak": 2.0957
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 1.1556
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 1.3237
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 1.1479
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 0.0,
+      "peak": 1.3112
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": null,
+      "peak": 0.4692
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 0.75,
+      "peak": 0.5015
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 6.75,
+      "peak": 0.5022
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 29.95,
+      "peak": 0.554
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.45,
+      "t_harm": null,
+      "peak": 0.4463
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 30.0,
+      "peak": 0.5284
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 3.269
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 3.5449
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.1377
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 0.0,
+      "peak": 3.3704
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": null,
+      "peak": 0.4692
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 0.75,
+      "peak": 0.5015
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 6.75,
+      "peak": 0.5019
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 29.95,
+      "peak": 0.554
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.45,
+      "t_harm": null,
+      "peak": 0.452
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 30.0,
+      "peak": 0.5284
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.5,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.1,
+      "t_harm": 30.0,
+      "peak": 1.1556
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.1,
+      "t_harm": 30.0,
+      "peak": 1.3237
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 30.0,
+      "peak": 1.1479
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 30.0,
+      "peak": 1.3112
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 3.269
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 3.5449
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.05,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 30.0,
+      "peak": 3.1377
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 30.0,
+      "peak": 3.3704
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.2,
+      "t_harm": 0.0,
+      "peak": 1.3849
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.2,
+      "t_harm": 0.0,
+      "peak": 1.4481
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 0.0,
+      "peak": 1.3846
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.150000000000002,
+      "t_harm": 0.0,
+      "peak": 1.4232
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.45,
+      "t_harm": 3.1,
+      "peak": 0.9991
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.5,
+      "t_harm": 1.1,
+      "peak": 0.7521
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.5,
+      "t_harm": 3.0500000000000003,
+      "peak": 0.9573
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 0.9500000000000001,
+      "peak": 0.721
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 3.1857
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 3.8451
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.2008
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 0.0,
+      "peak": 3.8188
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.45,
+      "t_harm": 2.0,
+      "peak": 1.0464
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.5,
+      "t_harm": 0.85,
+      "peak": 0.7521
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.5,
+      "t_harm": 3.0,
+      "peak": 0.9566
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 0.9,
+      "peak": 0.721
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.5,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.2,
+      "t_harm": 22.85,
+      "peak": 1.3849
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.2,
+      "t_harm": 22.85,
+      "peak": 1.4481
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 22.85,
+      "peak": 1.3846
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.150000000000002,
+      "t_harm": 22.85,
+      "peak": 1.4232
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 3.1857
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 3.8451
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.2008
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 0.0,
+      "peak": 3.8188
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.2,
+      "t_harm": 0.0,
+      "peak": 1.3993
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.2,
+      "t_harm": 0.0,
+      "peak": 1.4267
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 0.0,
+      "peak": 1.3663
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.2,
+      "t_harm": 0.0,
+      "peak": 1.4041
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.45,
+      "t_harm": 15.25,
+      "peak": 0.7986
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.55,
+      "t_harm": 15.35,
+      "peak": 0.761
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.5,
+      "t_harm": 17.5,
+      "peak": 0.6282
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 15.4,
+      "peak": 0.7366
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 3.3014
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.15,
+      "t_harm": 0.0,
+      "peak": 3.7603
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.3434
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 0.0,
+      "peak": 3.6528
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.45,
+      "t_harm": 15.25,
+      "peak": 0.7505
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.55,
+      "t_harm": 15.3,
+      "peak": 0.9369
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.55,
+      "t_harm": 15.35,
+      "peak": 0.6707
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 28.55,
+      "peak": 0.8108
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.5,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.2,
+      "t_harm": 19.35,
+      "peak": 1.3993
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.2,
+      "t_harm": 19.35,
+      "peak": 1.4267
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.35000000000000003,
+      "t_harm": 19.400000000000002,
+      "peak": 1.3663
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.2,
+      "t_harm": 19.400000000000002,
+      "peak": 1.4041
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.1,
+      "t_harm": 0.0,
+      "peak": 3.3014
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.15,
+      "t_harm": 0.0,
+      "peak": 3.7603
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.3434
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.1,
+      "t_harm": 0.0,
+      "peak": 3.6528
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.45,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 9,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 1.7,
+      "peak": 2.0401
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.45,
+      "t_harm": 29.85,
+      "peak": 0.4155
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 9,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.5,
+      "t_harm": 1.9000000000000001,
+      "peak": 1.9398
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.85,
+      "peak": 0.4023
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 1.95,
+      "peak": 1.8825
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.85,
+      "t_harm": 29.85,
+      "peak": 0.3163
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 2.15,
+      "peak": 1.7076
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.900000000000002,
+      "peak": 0.3032
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.15000000000000002,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 3,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.25,
+      "t_harm": 0.15,
+      "peak": 0.3504
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.25,
+      "t_harm": 0.15,
+      "peak": 0.3437
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.25,
+      "t_harm": 0.15,
+      "peak": 5.6251
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.15,
+      "peak": 0.8735
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 3,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.25,
+      "t_harm": 0.15,
+      "peak": 0.3504
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.25,
+      "t_harm": 0.15,
+      "peak": 0.3437
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 0.15,
+      "peak": 4.8271
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 0.15,
+      "peak": 0.8171
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 0.65,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 13,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 3.85,
+      "peak": 4.4333
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.85,
+      "t_harm": 29.85,
+      "peak": 0.4972
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 13,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 2.15,
+      "peak": 3.8329
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.900000000000002,
+      "peak": 0.487
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.35000000000000003,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 7,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.25,
+      "t_harm": 3.5500000000000003,
+      "peak": 5.6251
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 29.95,
+      "peak": 0.8735
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 7,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 4.05,
+      "peak": 4.8271
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.05,
+      "t_harm": 29.95,
+      "peak": 0.8171
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 0.0,
+      "peak": 1.3725
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.45,
+      "t_harm": 0.0,
+      "peak": 1.4023
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 0.6
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.5,
+      "t_harm": 0.0,
+      "peak": 1.5058
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.45,
+      "t_harm": 0.0,
+      "peak": 1.3821
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.1,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 1.35,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 20.400000000000002,
+      "peak": 1.367
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.85,
+      "t_harm": 27.3,
+      "peak": 0.7795
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 1.35,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 20.6,
+      "peak": 1.1204
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.35,
+      "t_harm": 27.900000000000002,
+      "peak": 0.7579
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.25,
+      "t_harm": 0.0,
+      "peak": 3.1195
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.4913
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 0.0,
+      "peak": 3.0187
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.25,
+      "t_harm": 0.0,
+      "peak": 3.338
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "ramp": 0.2,
+   "T_hit_lin": 0.75,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 1.35,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.7000000000000001,
+      "t_harm": 20.6,
+      "peak": 1.3421
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.85,
+      "t_harm": 27.3,
+      "peak": 1.0712
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 15,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 1.35,
+      "t_harm": 0.75,
+      "peak": 0.5083
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.75,
+      "peak": 0.5119
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.75,
+      "t_harm": 20.650000000000002,
+      "peak": 1.2607
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.3,
+      "t_harm": 27.900000000000002,
+      "peak": 0.9384
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.1,
+   "ramp": null,
+   "T_hit_lin": 0.5,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 20.1,
+      "peak": 1.3725
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 0.45,
+      "t_harm": 20.1,
+      "peak": 1.4023
+     },
+     "lin_euler_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 10,
+     "lin_blind": false
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.5,
+      "t_harm": 20.1,
+      "peak": 1.5058
+     },
+     "grc_blind": false,
+     "lin_euler": {
+      "t_viol": 30.45,
+      "t_harm": 20.1,
+      "peak": 1.3821
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": false,
+   "lin_euler_blind": true
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "rocof1",
+   "theta": 1.0,
+   "rho": 0.3,
+   "ramp": null,
+   "T_hit_lin": 0.0,
+   "witnesses": [
+    {
+     "eta": 0.0,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.0,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.25,
+      "t_harm": 0.0,
+      "peak": 3.1195
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 0.3,
+      "t_harm": 0.0,
+      "peak": 3.4913
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 0,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": null,
+      "t_harm": 0.0,
+      "peak": 1.8
+     },
+     "lin_euler_blind": true
+    },
+    {
+     "eta": 0.1,
+     "T": 600,
+     "lin_blind": true,
+     "grc": {
+      "t_viol": 0.4,
+      "t_harm": 0.0,
+      "peak": 3.0187
+     },
+     "grc_blind": true,
+     "lin_euler": {
+      "t_viol": 30.25,
+      "t_harm": 0.0,
+      "peak": 3.338
+     },
+     "lin_euler_blind": true
+    }
+   ],
+   "grc_blind": true,
+   "lin_euler_blind": true
+  }
+ ]
+}

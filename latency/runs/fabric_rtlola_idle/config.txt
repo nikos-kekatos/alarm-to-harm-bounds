@@ -1,0 +1,3 @@
+fabric_rtlola_idle engine=rtlola transport=fabric close=tick bg=0 n=500
+2026-10-07T12:34:20Z
+host: 15:34  up 8 days,  5:47, 6 users, load averages: 16.31 16.21 14.77

@@ -1,0 +1,3 @@
+nats_tessla_nt_bg2k engine=tessla transport=nats close=none bg=100 n=500
+2026-10-07T12:28:21Z
+host: 15:28  up 8 days,  5:41, 6 users, load averages: 17.15 23.81 16.36

@@ -1,0 +1,2650 @@
+{
+ "meta": {
+  "n_rows": 12,
+  "wall_s": 1073.488677740097,
+  "doc": "E5 (L2): evidence-to-harm slack G = inf_a (T_hit(a) - t_sem(a)) on the feeder.\n\nMonitors (conjunctive linear silence, sampled at dt):\n  MV2, MV3   |v_b - v0_b| <= 0.02 / 0.03 pu at the 13 DER buses (inverter terminal\n             voltage, deviation from the pre-attack value)\n  MT65       T_l <= 65 C on every line (conductor temperature alarm)\n  MP05       |P_12 - P0_12| <= 0.5 MW at the feeder head (substation SCADA)\nThe hunting monitor (>= 6 reversals in 10 samples) is a counting property; its\nsilence is not convex.  It is not computed here; run_e5_feeder.py checks the L1\nwitnesses against it (a silent harmful witness gives G = -inf).\n\nHarm: every reachable half-space of the layer (voltage: V <= V_LO or V >= 1.05 at\nany bus; thermal: T >= 75 C on any line).  G = min over half-spaces.\n\nPer (config, monitor):\n  1. blind check per half-space at T_B = S_MAX: an attack silent on 0..T_B and\n     harmful at T_B (LP); the witness is re-simulated.  Any blind half-space\n     gives G = -inf.\n  2. else min_gap at s in S_GRID for each half-space (bisection on the gap, LP);\n     G_ub = min over half-spaces at the largest s (achieved, witness re-simulated:\n     its real t_sem and harm time are recomputed by simulation).\n  3. certified: mimo.CertifiedSlack with K = S_MAX samples, box over R_inf:\n     G_lb = min over half-spaces of the relaxed gap; not-blind certified if every\n     half-space's relaxed silent-and-harmful LP is infeasible.\n\nTHERMAL LAYER.  The linear thermal model drops the term kappa (dP^2 + dQ^2) >= 0\nof the heating.  The true (linear-flow, quadratic-heating) temperature is\nT_lin + rem with 0 <= rem <= kappa_l R_l.  Hence\n  * silence of MT65 on the true model implies T_lin <= 65: the linear silence\n    constraint is a relaxation (attacker-favourable), and\n  * harm on the linear model is relaxed to T_lin + kappa_l R_l >= 75.\nBoth relaxations make the computed gap a LOWER bound on G of the quadratic model\n(certified side).  The upper side re-simulates the witness with the quadratic\nheating and reports its achieved gap (t_sem and T_hit both from simulation).\nOnly the voltage layer is run here (configs()); the thermal layer is in\nrun_e5_slack_thermal.py, because the relaxation below is too loose there.\nWrites results/e5_feeder_slack_v.json.\n",
+  "V_LO": 0.975
+ },
+ "rows": [
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.2,
+    "monitor": "MV2"
+   },
+   "n_harm_reachable": 5,
+   "harms": [
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05"
+   ],
+   "blind_halfspaces": [],
+   "per_harm": [
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 4.2,
+      "2.0": 2.3000000000000003,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03330540489189032,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 1.9000000000000001,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03437372458773135,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 1.0,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03562614413460653,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 0.7000000000000001,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03702467476923405,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 0.5,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03765473656616226,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    }
+   ],
+   "G_ub_linear": 0.0,
+   "G_ub_harm": "V14>=1.05",
+   "gap_vs_s": {
+    "0.0": 4.2,
+    "2.0": 2.3000000000000003,
+    "5.0": 0.0,
+    "10.0": 0.0
+   },
+   "G_ub_achieved": 0.0,
+   "certified_not_blind": true,
+   "G_lb": 0.0,
+   "lp_failures": 0,
+   "wall_s": 61.218220233917236
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.2,
+    "s_max": 20.0,
+    "gap_max": 30.0,
+    "s_grid": [
+     0.0,
+     5.0,
+     10.0,
+     20.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.3,
+    "ramp": 0.2,
+    "monitor": "MV2"
+   },
+   "n_harm_reachable": 28,
+   "harms": [
+    "V9<=0.975",
+    "V10>=1.05",
+    "V10<=0.975",
+    "V11>=1.05",
+    "V11<=0.975",
+    "V12>=1.05",
+    "V12<=0.975",
+    "V13>=1.05",
+    "V13<=0.975",
+    "V14>=1.05",
+    "V14<=0.975",
+    "V15>=1.05",
+    "V15<=0.975",
+    "V16>=1.05",
+    "V16<=0.975",
+    "V17>=1.05",
+    "V17<=0.975",
+    "V18>=1.05",
+    "V18<=0.975",
+    "V28<=0.975",
+    "V29<=0.975",
+    "V30<=0.975",
+    "V31>=1.05",
+    "V31<=0.975",
+    "V32>=1.05",
+    "V32<=0.975",
+    "V33>=1.05",
+    "V33<=0.975"
+   ],
+   "blind_halfspaces": [],
+   "per_harm": [
+    {
+     "harm": "V9<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V10<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V11<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V12<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V13<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V14<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 3.6,
+      "5.0": 0.8,
+      "10.0": 0.6000000000000001,
+      "20.0": 0.6000000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.032055334686543153,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.6000000000000001
+     }
+    },
+    {
+     "harm": "V15<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 1.4000000000000001,
+      "5.0": 0.4,
+      "10.0": 0.4,
+      "20.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.031007013648016436,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V16<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 1.2000000000000002,
+      "5.0": 0.4,
+      "10.0": 0.4,
+      "20.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.03183922330467384,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V17<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 1.2000000000000002,
+      "5.0": 0.4,
+      "10.0": 0.4,
+      "20.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.03239588603026068,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V18<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V28<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V29<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V30<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V31<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V32<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V33<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    }
+   ],
+   "G_ub_linear": 0.4,
+   "G_ub_harm": "V16>=1.05",
+   "gap_vs_s": {
+    "0.0": 1.4000000000000001,
+    "5.0": 0.4,
+    "10.0": 0.4,
+    "20.0": 0.4
+   },
+   "G_ub_achieved": 0.4,
+   "certified_not_blind": true,
+   "G_lb": 0.4,
+   "lp_failures": 0,
+   "wall_s": 1072.4665858745575
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 1.0,
+    "kc": 13,
+    "monitor": "MV2"
+   },
+   "n_harm_reachable": 13,
+   "harms": [
+    "V10>=1.05",
+    "V11>=1.05",
+    "V12>=1.05",
+    "V13>=1.05",
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05",
+    "V30>=1.05",
+    "V31>=1.05",
+    "V32>=1.05",
+    "V33>=1.05"
+   ],
+   "blind_halfspaces": [],
+   "per_harm": [
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.5,
+      "5.0": 0.5,
+      "10.0": 0.5
+     },
+     "check": {
+      "linear_harm_value": 0.03894972947350965,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.5
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.5,
+      "5.0": 0.5,
+      "10.0": 0.5
+     },
+     "check": {
+      "linear_harm_value": 0.03924496519852774,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.5
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": 0.7000000000000001,
+      "2.0": 0.4,
+      "5.0": 0.4,
+      "10.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.03797773719218918,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": 0.5,
+      "2.0": 0.2,
+      "5.0": 0.2,
+      "10.0": 0.2
+     },
+     "check": {
+      "linear_harm_value": 0.03653873663598039,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.2
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 0.4,
+      "2.0": 0.1,
+      "5.0": 0.1,
+      "10.0": 0.1
+     },
+     "check": {
+      "linear_harm_value": 0.033949245463612214,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.1
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 0.4,
+      "2.0": 0.1,
+      "5.0": 0.1,
+      "10.0": 0.1
+     },
+     "check": {
+      "linear_harm_value": 0.03470889354888082,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.1
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 0.30000000000000004,
+      "2.0": 0.1,
+      "5.0": 0.1,
+      "10.0": 0.1
+     },
+     "check": {
+      "linear_harm_value": 0.03547269963154105,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.1
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 0.30000000000000004,
+      "2.0": 0.1,
+      "5.0": 0.1,
+      "10.0": 0.1
+     },
+     "check": {
+      "linear_harm_value": 0.03673618948176121,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.1
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 0.30000000000000004,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.029549318694304424,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V30>=1.05",
+     "gaps": {
+      "0.0": 2.3000000000000003,
+      "2.0": 1.9000000000000001,
+      "5.0": 1.9000000000000001,
+      "10.0": 1.9000000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.04149563808544035,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.9000000000000001
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.5,
+      "5.0": 0.5,
+      "10.0": 0.5
+     },
+     "check": {
+      "linear_harm_value": 0.04005266676779713,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.5
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.4,
+      "5.0": 0.4,
+      "10.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.03917793425522538,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": 0.7000000000000001,
+      "2.0": 0.4,
+      "5.0": 0.4,
+      "10.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.03981353956184336,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.4
+     }
+    }
+   ],
+   "G_ub_linear": 0.0,
+   "G_ub_harm": "V18>=1.05",
+   "gap_vs_s": {
+    "0.0": 0.30000000000000004,
+    "2.0": 0.0,
+    "5.0": 0.0,
+    "10.0": 0.0
+   },
+   "G_ub_achieved": 0.0,
+   "certified_not_blind": true,
+   "G_lb": 0.0,
+   "lp_failures": 0,
+   "wall_s": 192.34128999710083
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 13,
+    "monitor": "MV2"
+   },
+   "n_harm_reachable": 13,
+   "harms": [
+    "V10>=1.05",
+    "V11>=1.05",
+    "V12>=1.05",
+    "V13>=1.05",
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05",
+    "V30>=1.05",
+    "V31>=1.05",
+    "V32>=1.05",
+    "V33>=1.05"
+   ],
+   "blind_halfspaces": [],
+   "per_harm": [
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": 4.0,
+      "2.0": 2.9000000000000004,
+      "5.0": 2.8000000000000003,
+      "10.0": 2.8000000000000003
+     },
+     "check": {
+      "linear_harm_value": 0.03861954538360126,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.8000000000000003
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": 3.8000000000000003,
+      "2.0": 2.7,
+      "5.0": 2.6,
+      "10.0": 2.5
+     },
+     "check": {
+      "linear_harm_value": 0.037842669210064635,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.5
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": 3.4000000000000004,
+      "2.0": 2.3000000000000003,
+      "5.0": 2.2,
+      "10.0": 2.2
+     },
+     "check": {
+      "linear_harm_value": 0.03711041898861367,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.2
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": 2.2,
+      "2.0": 1.2000000000000002,
+      "5.0": 1.1,
+      "10.0": 1.1
+     },
+     "check": {
+      "linear_harm_value": 0.03400031421802524,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.1
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 1.9000000000000001,
+      "2.0": 0.9,
+      "5.0": 0.9,
+      "10.0": 0.9
+     },
+     "check": {
+      "linear_harm_value": 0.03394923772415677,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.9
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 1.7000000000000002,
+      "2.0": 0.7000000000000001,
+      "5.0": 0.7000000000000001,
+      "10.0": 0.7000000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.032283579355848004,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.7000000000000001
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 1.5,
+      "2.0": 0.6000000000000001,
+      "5.0": 0.6000000000000001,
+      "10.0": 0.6000000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.0315534542342951,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.6000000000000001
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 1.4000000000000001,
+      "2.0": 0.5,
+      "5.0": 0.5,
+      "10.0": 0.5
+     },
+     "check": {
+      "linear_harm_value": 0.030951614107610513,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.5
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 1.3,
+      "2.0": 0.4,
+      "5.0": 0.4,
+      "10.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.02954930854835166,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V30>=1.05",
+     "gaps": {
+      "0.0": 11.100000000000001,
+      "2.0": 9.8,
+      "5.0": 9.700000000000001,
+      "10.0": 9.700000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.041473201848989734,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 9.700000000000001
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": 4.0,
+      "2.0": 2.7,
+      "5.0": 2.7,
+      "10.0": 2.7
+     },
+     "check": {
+      "linear_harm_value": 0.03940368744304807,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.7
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": 3.6,
+      "2.0": 2.3000000000000003,
+      "5.0": 2.3000000000000003,
+      "10.0": 2.3000000000000003
+     },
+     "check": {
+      "linear_harm_value": 0.0387599322790855,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.3000000000000003
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": 3.4000000000000004,
+      "2.0": 2.1,
+      "5.0": 2.1,
+      "10.0": 2.1
+     },
+     "check": {
+      "linear_harm_value": 0.03845596394848255,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.1
+     }
+    }
+   ],
+   "G_ub_linear": 0.4,
+   "G_ub_harm": "V18>=1.05",
+   "gap_vs_s": {
+    "0.0": 1.3,
+    "2.0": 0.4,
+    "5.0": 0.4,
+    "10.0": 0.4
+   },
+   "G_ub_achieved": 0.4,
+   "certified_not_blind": true,
+   "G_lb": 0.4,
+   "lp_failures": 0,
+   "wall_s": 194.65068697929382
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 10.0,
+    "kc": 13,
+    "monitor": "MV2"
+   },
+   "n_harm_reachable": 13,
+   "harms": [
+    "V10>=1.05",
+    "V11>=1.05",
+    "V12>=1.05",
+    "V13>=1.05",
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05",
+    "V30>=1.05",
+    "V31>=1.05",
+    "V32>=1.05",
+    "V33>=1.05"
+   ],
+   "blind_halfspaces": [],
+   "per_harm": [
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": 7.9,
+      "2.0": 6.2,
+      "5.0": 5.7,
+      "10.0": 5.6000000000000005
+     },
+     "check": {
+      "linear_harm_value": 0.0383624212110213,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 5.6000000000000005
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": 7.5,
+      "2.0": 5.7,
+      "5.0": 5.300000000000001,
+      "10.0": 5.2
+     },
+     "check": {
+      "linear_harm_value": 0.037934381360990796,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 5.2
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": 6.7,
+      "2.0": 4.9,
+      "5.0": 4.5,
+      "10.0": 4.4
+     },
+     "check": {
+      "linear_harm_value": 0.03677495481746916,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 4.4
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": 4.3,
+      "2.0": 2.6,
+      "5.0": 2.3000000000000003,
+      "10.0": 2.3000000000000003
+     },
+     "check": {
+      "linear_harm_value": 0.0339335856122535,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.3000000000000003
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 3.7,
+      "2.0": 2.0,
+      "5.0": 1.8,
+      "10.0": 1.8
+     },
+     "check": {
+      "linear_harm_value": 0.03339371837324075,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.8
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 3.4000000000000004,
+      "2.0": 1.7000000000000002,
+      "5.0": 1.5,
+      "10.0": 1.5
+     },
+     "check": {
+      "linear_harm_value": 0.03228356747822915,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.5
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 3.0,
+      "2.0": 1.3,
+      "5.0": 1.2000000000000002,
+      "10.0": 1.2000000000000002
+     },
+     "check": {
+      "linear_harm_value": 0.030845973548740385,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.2000000000000002
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 2.7,
+      "2.0": 1.1,
+      "5.0": 1.1,
+      "10.0": 1.1
+     },
+     "check": {
+      "linear_harm_value": 0.030951614107610517,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.1
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 2.6,
+      "2.0": 0.9,
+      "5.0": 0.9,
+      "10.0": 0.9
+     },
+     "check": {
+      "linear_harm_value": 0.029549308548351666,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.9
+     }
+    },
+    {
+     "harm": "V30>=1.05",
+     "gaps": {
+      "0.0": null,
+      "2.0": null,
+      "5.0": 19.6,
+      "10.0": 19.5
+     },
+     "check": {
+      "linear_harm_value": 0.04147119771257895,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 19.5
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": 7.9,
+      "2.0": 6.0,
+      "5.0": 5.4,
+      "10.0": 5.4
+     },
+     "check": {
+      "linear_harm_value": 0.03923188674221651,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 5.4
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": 7.2,
+      "2.0": 5.2,
+      "5.0": 4.7,
+      "10.0": 4.7
+     },
+     "check": {
+      "linear_harm_value": 0.0387599322790855,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 4.7
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": 6.7,
+      "2.0": 4.800000000000001,
+      "5.0": 4.3,
+      "10.0": 4.3
+     },
+     "check": {
+      "linear_harm_value": 0.03845596394848256,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 4.3
+     }
+    }
+   ],
+   "G_ub_linear": 0.9,
+   "G_ub_harm": "V18>=1.05",
+   "gap_vs_s": {
+    "0.0": 2.6,
+    "2.0": 0.9,
+    "5.0": 0.9,
+    "10.0": 0.9
+   },
+   "G_ub_achieved": 0.9,
+   "certified_not_blind": true,
+   "G_lb": 0.9,
+   "lp_failures": 0,
+   "wall_s": 186.39042210578918
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 4,
+    "monitor": "MV2"
+   },
+   "n_harm_reachable": 5,
+   "harms": [
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05"
+   ],
+   "blind_halfspaces": [],
+   "per_harm": [
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 6.4,
+      "2.0": 4.800000000000001,
+      "5.0": 4.6000000000000005,
+      "10.0": 4.5
+     },
+     "check": {
+      "linear_harm_value": 0.032938017903269536,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 4.5
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 4.3,
+      "2.0": 2.8000000000000003,
+      "5.0": 2.6,
+      "10.0": 2.5
+     },
+     "check": {
+      "linear_harm_value": 0.032055635686659444,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.5
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 3.2,
+      "2.0": 1.7000000000000002,
+      "5.0": 1.6,
+      "10.0": 1.6
+     },
+     "check": {
+      "linear_harm_value": 0.03097805711947247,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.6
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 2.6,
+      "2.0": 1.2000000000000002,
+      "5.0": 1.2000000000000002,
+      "10.0": 1.2000000000000002
+     },
+     "check": {
+      "linear_harm_value": 0.030760504718819876,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.2000000000000002
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 2.4000000000000004,
+      "2.0": 1.0,
+      "5.0": 1.0,
+      "10.0": 1.0
+     },
+     "check": {
+      "linear_harm_value": 0.030154400254996314,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.0
+     }
+    }
+   ],
+   "G_ub_linear": 1.0,
+   "G_ub_harm": "V18>=1.05",
+   "gap_vs_s": {
+    "0.0": 2.4000000000000004,
+    "2.0": 1.0,
+    "5.0": 1.0,
+    "10.0": 1.0
+   },
+   "G_ub_achieved": 1.0,
+   "certified_not_blind": true,
+   "G_lb": 1.0,
+   "lp_failures": 2,
+   "wall_s": 21.039884090423584
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.2,
+    "monitor": "MV3"
+   },
+   "n_harm_reachable": 5,
+   "harms": [
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05"
+   ],
+   "blind_halfspaces": [
+    {
+     "harm": "V18>=1.05",
+     "check": {
+      "linear_harm_value": 0.030000000087036488,
+      "linear_ok": true,
+      "linear_t_sem": null,
+      "achieved_gap": null
+     }
+    }
+   ],
+   "G": "-inf",
+   "blind_witness_ok": true,
+   "per_harm": [
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 4.2,
+      "2.0": 2.2,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.033305412612180285,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 1.9000000000000001,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03437373007773938,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 1.0,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03562614804024586,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 0.7000000000000001,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03702467776852721,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 0.5,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03765473927613993,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    }
+   ],
+   "certified_not_blind": false,
+   "G_lb": "-inf (not certified)",
+   "lp_failures": 0,
+   "wall_s": 52.523346185684204
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.2,
+    "s_max": 20.0,
+    "gap_max": 30.0,
+    "s_grid": [
+     0.0,
+     5.0,
+     10.0,
+     20.0
+    ],
+    "attack": "A1",
+    "T90": 5.0,
+    "rho": 0.3,
+    "ramp": 0.2,
+    "monitor": "MV3"
+   },
+   "n_harm_reachable": 28,
+   "harms": [
+    "V9<=0.975",
+    "V10>=1.05",
+    "V10<=0.975",
+    "V11>=1.05",
+    "V11<=0.975",
+    "V12>=1.05",
+    "V12<=0.975",
+    "V13>=1.05",
+    "V13<=0.975",
+    "V14>=1.05",
+    "V14<=0.975",
+    "V15>=1.05",
+    "V15<=0.975",
+    "V16>=1.05",
+    "V16<=0.975",
+    "V17>=1.05",
+    "V17<=0.975",
+    "V18>=1.05",
+    "V18<=0.975",
+    "V28<=0.975",
+    "V29<=0.975",
+    "V30<=0.975",
+    "V31>=1.05",
+    "V31<=0.975",
+    "V32>=1.05",
+    "V32<=0.975",
+    "V33>=1.05",
+    "V33<=0.975"
+   ],
+   "blind_halfspaces": [
+    {
+     "harm": "V18>=1.05",
+     "check": {
+      "linear_harm_value": 0.03000000606630827,
+      "linear_ok": true,
+      "linear_t_sem": null,
+      "achieved_gap": null
+     }
+    }
+   ],
+   "G": "-inf",
+   "blind_witness_ok": true,
+   "per_harm": [
+    {
+     "harm": "V9<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V10<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V11<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V12<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V13<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V14<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 3.6,
+      "5.0": 0.2,
+      "10.0": 0.2,
+      "20.0": 0.2
+     },
+     "check": {
+      "linear_harm_value": 0.0335288089506117,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.2
+     }
+    },
+    {
+     "harm": "V15<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 1.4000000000000001,
+      "5.0": 0.0,
+      "10.0": 0.0,
+      "20.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03237971127075354,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V16<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 1.2000000000000002,
+      "5.0": 0.0,
+      "10.0": 0.0,
+      "20.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03313720400880447,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V17<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 1.2000000000000002,
+      "5.0": 0.0,
+      "10.0": 0.0,
+      "20.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03370819082805711,
+      "linear_ok": true,
+      "linear_t_sem": 20.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V28<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V29<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V30<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V31<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V32<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    },
+    {
+     "harm": "V33<=0.975",
+     "gaps": {
+      "0.0": null,
+      "5.0": null,
+      "10.0": null,
+      "20.0": null
+     }
+    }
+   ],
+   "certified_not_blind": false,
+   "G_lb": "-inf (not certified)",
+   "lp_failures": 0,
+   "wall_s": 718.012953042984
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 1.0,
+    "kc": 13,
+    "monitor": "MV3"
+   },
+   "n_harm_reachable": 13,
+   "harms": [
+    "V10>=1.05",
+    "V11>=1.05",
+    "V12>=1.05",
+    "V13>=1.05",
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05",
+    "V30>=1.05",
+    "V31>=1.05",
+    "V32>=1.05",
+    "V33>=1.05"
+   ],
+   "blind_halfspaces": [
+    {
+     "harm": "V18>=1.05",
+     "check": {
+      "linear_harm_value": 0.03000001379049307,
+      "linear_ok": true,
+      "linear_t_sem": null,
+      "achieved_gap": null
+     }
+    }
+   ],
+   "G": "-inf",
+   "blind_witness_ok": true,
+   "per_harm": [
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.4,
+      "5.0": 0.4,
+      "10.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.03954905312797283,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.30000000000000004,
+      "5.0": 0.30000000000000004,
+      "10.0": 0.30000000000000004
+     },
+     "check": {
+      "linear_harm_value": 0.038222740338060605,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.30000000000000004
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": 0.7000000000000001,
+      "2.0": 0.30000000000000004,
+      "5.0": 0.30000000000000004,
+      "10.0": 0.30000000000000004
+     },
+     "check": {
+      "linear_harm_value": 0.038743504273311524,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.30000000000000004
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": 0.5,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.033791157034472996,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 0.4,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.035717365495332026,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 0.4,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.036145369819064535,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 0.30000000000000004,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03656640425910489,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 0.30000000000000004,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.037277953810355355,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 0.30000000000000004,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.037492601864497606,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V30>=1.05",
+     "gaps": {
+      "0.0": 2.3000000000000003,
+      "2.0": 1.7000000000000002,
+      "5.0": 1.7000000000000002,
+      "10.0": 1.7000000000000002
+     },
+     "check": {
+      "linear_harm_value": 0.04148813588308782,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.7000000000000002
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.30000000000000004,
+      "5.0": 0.30000000000000004,
+      "10.0": 0.30000000000000004
+     },
+     "check": {
+      "linear_harm_value": 0.03992670478220602,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.30000000000000004
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": 0.8,
+      "2.0": 0.2,
+      "5.0": 0.2,
+      "10.0": 0.2
+     },
+     "check": {
+      "linear_harm_value": 0.03900220545946395,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.2
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": 0.7000000000000001,
+      "2.0": 0.2,
+      "5.0": 0.2,
+      "10.0": 0.2
+     },
+     "check": {
+      "linear_harm_value": 0.039465880433889586,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.2
+     }
+    }
+   ],
+   "certified_not_blind": false,
+   "G_lb": "-inf (not certified)",
+   "lp_failures": 0,
+   "wall_s": 171.17875599861145
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 13,
+    "monitor": "MV3"
+   },
+   "n_harm_reachable": 13,
+   "harms": [
+    "V10>=1.05",
+    "V11>=1.05",
+    "V12>=1.05",
+    "V13>=1.05",
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05",
+    "V30>=1.05",
+    "V31>=1.05",
+    "V32>=1.05",
+    "V33>=1.05"
+   ],
+   "blind_halfspaces": [
+    {
+     "harm": "V18>=1.05",
+     "check": {
+      "linear_harm_value": 0.030000000000000006,
+      "linear_ok": true,
+      "linear_t_sem": null,
+      "achieved_gap": null
+     }
+    }
+   ],
+   "G": "-inf",
+   "blind_witness_ok": true,
+   "per_harm": [
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": 4.0,
+      "2.0": 2.4000000000000004,
+      "5.0": 2.1,
+      "10.0": 2.1
+     },
+     "check": {
+      "linear_harm_value": 0.038617214827006696,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.1
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": 3.8000000000000003,
+      "2.0": 2.2,
+      "5.0": 1.9000000000000001,
+      "10.0": 1.8
+     },
+     "check": {
+      "linear_harm_value": 0.037834213528489175,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.8
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": 3.4000000000000004,
+      "2.0": 1.8,
+      "5.0": 1.5,
+      "10.0": 1.5
+     },
+     "check": {
+      "linear_harm_value": 0.037088052715537154,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.5
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": 2.2,
+      "2.0": 0.6000000000000001,
+      "5.0": 0.5,
+      "10.0": 0.4
+     },
+     "check": {
+      "linear_harm_value": 0.0337802047314332,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.4
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 1.9000000000000001,
+      "2.0": 0.30000000000000004,
+      "5.0": 0.2,
+      "10.0": 0.2
+     },
+     "check": {
+      "linear_harm_value": 0.033587011270272665,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.2
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 1.7000000000000002,
+      "2.0": 0.2,
+      "5.0": 0.1,
+      "10.0": 0.1
+     },
+     "check": {
+      "linear_harm_value": 0.032633833113334954,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.1
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 1.5,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03143693222630921,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 1.4000000000000001,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03160295457996165,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 1.3,
+      "2.0": 0.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.03163961319512172,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V30>=1.05",
+     "gaps": {
+      "0.0": 11.100000000000001,
+      "2.0": 9.3,
+      "5.0": 8.8,
+      "10.0": 8.8
+     },
+     "check": {
+      "linear_harm_value": 0.04147641585600354,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 8.8
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": 4.0,
+      "2.0": 2.1,
+      "5.0": 1.7000000000000002,
+      "10.0": 1.7000000000000002
+     },
+     "check": {
+      "linear_harm_value": 0.03925974616076361,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.7000000000000002
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": 3.6,
+      "2.0": 1.8,
+      "5.0": 1.4000000000000001,
+      "10.0": 1.4000000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.03900219841907328,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.4000000000000001
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": 3.4000000000000004,
+      "2.0": 1.5,
+      "5.0": 1.2000000000000002,
+      "10.0": 1.2000000000000002
+     },
+     "check": {
+      "linear_harm_value": 0.03854827566302773,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.2000000000000002
+     }
+    }
+   ],
+   "certified_not_blind": false,
+   "G_lb": "-inf (not certified)",
+   "lp_failures": 1,
+   "wall_s": 173.2977271080017
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 10.0,
+    "kc": 13,
+    "monitor": "MV3"
+   },
+   "n_harm_reachable": 13,
+   "harms": [
+    "V10>=1.05",
+    "V11>=1.05",
+    "V12>=1.05",
+    "V13>=1.05",
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05",
+    "V30>=1.05",
+    "V31>=1.05",
+    "V32>=1.05",
+    "V33>=1.05"
+   ],
+   "blind_halfspaces": [
+    {
+     "harm": "V18>=1.05",
+     "check": {
+      "linear_harm_value": 0.03,
+      "linear_ok": true,
+      "linear_t_sem": null,
+      "achieved_gap": null
+     }
+    }
+   ],
+   "G": "-inf",
+   "blind_witness_ok": true,
+   "per_harm": [
+    {
+     "harm": "V10>=1.05",
+     "gaps": {
+      "0.0": 7.9,
+      "2.0": 5.9,
+      "5.0": 4.6000000000000005,
+      "10.0": 4.3
+     },
+     "check": {
+      "linear_harm_value": 0.03842321675911636,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 4.3
+     }
+    },
+    {
+     "harm": "V11>=1.05",
+     "gaps": {
+      "0.0": 7.5,
+      "2.0": 5.5,
+      "5.0": 4.1000000000000005,
+      "10.0": 3.8000000000000003
+     },
+     "check": {
+      "linear_harm_value": 0.03780858019004257,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 3.8000000000000003
+     }
+    },
+    {
+     "harm": "V12>=1.05",
+     "gaps": {
+      "0.0": 6.7,
+      "2.0": 4.7,
+      "5.0": 3.4000000000000004,
+      "10.0": 3.1
+     },
+     "check": {
+      "linear_harm_value": 0.03684388823425968,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 3.1
+     }
+    },
+    {
+     "harm": "V13>=1.05",
+     "gaps": {
+      "0.0": 4.3,
+      "2.0": 2.3000000000000003,
+      "5.0": 1.2000000000000002,
+      "10.0": 1.0
+     },
+     "check": {
+      "linear_harm_value": 0.03394391535846258,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.0
+     }
+    },
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 3.7,
+      "2.0": 1.7000000000000002,
+      "5.0": 0.6000000000000001,
+      "10.0": 0.5
+     },
+     "check": {
+      "linear_harm_value": 0.033337285063538925,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.5
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 3.4000000000000004,
+      "2.0": 1.4000000000000001,
+      "5.0": 0.30000000000000004,
+      "10.0": 0.30000000000000004
+     },
+     "check": {
+      "linear_harm_value": 0.032501063917408285,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.30000000000000004
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 3.0,
+      "2.0": 1.0,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.030726737394521995,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 2.7,
+      "2.0": 0.7000000000000001,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.030817229297423303,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 2.6,
+      "2.0": 0.6000000000000001,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.030829244552825645,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V30>=1.05",
+     "gaps": {
+      "0.0": null,
+      "2.0": null,
+      "5.0": 18.0,
+      "10.0": 17.7
+     },
+     "check": {
+      "linear_harm_value": 0.04147152457899618,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 17.7
+     }
+    },
+    {
+     "harm": "V31>=1.05",
+     "gaps": {
+      "0.0": 7.9,
+      "2.0": 5.9,
+      "5.0": 3.7,
+      "10.0": 3.5
+     },
+     "check": {
+      "linear_harm_value": 0.03920617477521275,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 3.5
+     }
+    },
+    {
+     "harm": "V32>=1.05",
+     "gaps": {
+      "0.0": 7.2,
+      "2.0": 5.2,
+      "5.0": 2.9000000000000004,
+      "10.0": 2.8000000000000003
+     },
+     "check": {
+      "linear_harm_value": 0.038791512115441004,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.8000000000000003
+     }
+    },
+    {
+     "harm": "V33>=1.05",
+     "gaps": {
+      "0.0": 6.7,
+      "2.0": 4.7,
+      "5.0": 2.5,
+      "10.0": 2.5
+     },
+     "check": {
+      "linear_harm_value": 0.03854827566302773,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 2.5
+     }
+    }
+   ],
+   "certified_not_blind": false,
+   "G_lb": "-inf (not certified)",
+   "lp_failures": 0,
+   "wall_s": 163.90190720558167
+  },
+  {
+   "cfg": {
+    "layer": "v",
+    "dt": 0.1,
+    "s_max": 10.0,
+    "gap_max": 20.0,
+    "s_grid": [
+     0.0,
+     2.0,
+     5.0,
+     10.0
+    ],
+    "attack": "A5",
+    "T90": 5.0,
+    "kc": 4,
+    "monitor": "MV3"
+   },
+   "n_harm_reachable": 5,
+   "harms": [
+    "V14>=1.05",
+    "V15>=1.05",
+    "V16>=1.05",
+    "V17>=1.05",
+    "V18>=1.05"
+   ],
+   "blind_halfspaces": [
+    {
+     "harm": "V18>=1.05",
+     "check": {
+      "linear_harm_value": 0.029999999999999992,
+      "linear_ok": true,
+      "linear_t_sem": null,
+      "achieved_gap": null
+     }
+    }
+   ],
+   "G": "-inf",
+   "blind_witness_ok": true,
+   "per_harm": [
+    {
+     "harm": "V14>=1.05",
+     "gaps": {
+      "0.0": 6.4,
+      "2.0": 4.4,
+      "5.0": 3.4000000000000004,
+      "10.0": 3.3000000000000003
+     },
+     "check": {
+      "linear_harm_value": 0.03296301350390263,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 3.3000000000000003
+     }
+    },
+    {
+     "harm": "V15>=1.05",
+     "gaps": {
+      "0.0": 4.3,
+      "2.0": 2.3000000000000003,
+      "5.0": 1.5,
+      "10.0": 1.4000000000000001
+     },
+     "check": {
+      "linear_harm_value": 0.0322282916623718,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 1.4000000000000001
+     }
+    },
+    {
+     "harm": "V16>=1.05",
+     "gaps": {
+      "0.0": 3.2,
+      "2.0": 1.2000000000000002,
+      "5.0": 0.4,
+      "10.0": 0.30000000000000004
+     },
+     "check": {
+      "linear_harm_value": 0.03061594176326666,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.30000000000000004
+     }
+    },
+    {
+     "harm": "V17>=1.05",
+     "gaps": {
+      "0.0": 2.6,
+      "2.0": 0.6000000000000001,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.030316230341452345,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    },
+    {
+     "harm": "V18>=1.05",
+     "gaps": {
+      "0.0": 2.4000000000000004,
+      "2.0": 0.4,
+      "5.0": 0.0,
+      "10.0": 0.0
+     },
+     "check": {
+      "linear_harm_value": 0.030700215501213143,
+      "linear_ok": true,
+      "linear_t_sem": 10.0,
+      "achieved_gap": 0.0
+     }
+    }
+   ],
+   "certified_not_blind": false,
+   "G_lb": "-inf (not certified)",
+   "lp_failures": 0,
+   "wall_s": 17.633501052856445
+  }
+ ]
+}

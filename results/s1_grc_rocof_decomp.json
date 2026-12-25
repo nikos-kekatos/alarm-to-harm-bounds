@@ -1,0 +1,27 @@
+{
+ "meta": {
+  "script": "code/s1_grc_rocof_decomp.py",
+  "date": "2026-11-16",
+  "eps": 0.0,
+  "note": "Why the rate-limited plant is slower for load-altering ROCOF harm (rho = 0.1, 1 Hz/s, unlimited ramp).\n\nTable tab:lfc-grc: linear 0.45 s (eps 0.005) / 0.5 s (eps 0) against T_lb 0.65 / 0.75 s with the\ngeneration-rate constraint.  This script takes the linear worst-case witness of Proposition\nprop:exact (eps = 0, harm sample t = T_lin / dt), simulates it on the linear plant and splits\nrocof1 = (Kp/Tp) (Pm1 - PL1 - Ptie) - f1/Tp at the harm sample into its terms.  It also reports\nthe largest change of Pm1 that the GRC allows over the same time, g_GRC * T_lin.\nOutput: results/s1_grc_rocof_decomp.json.  Runtime: about a second.\n"
+ },
+ "result": {
+  "side": 1.0,
+  "T_lin_s": 0.5,
+  "harm_sample": 10,
+  "rocof": 1.071644899749862,
+  "terms_Hz_per_s": {
+   "Pm1": 0.2659370569167233,
+   "PL1": 0.6000000000000001,
+   "Ptie": 0.1949442398343686,
+   "f1": 0.010763602998770064
+  },
+  "Pm1_dev_pu": 0.04432284281945389,
+  "Ptie_pu": -0.03249070663906143,
+  "a_last": -0.1,
+  "sign_switches": 1,
+  "grc_max_Pm1_change_pu": 0.0008333333333333334,
+  "grc_max_Pm1_term_Hz_per_s": 0.005,
+  "load_term_alone_Hz_per_s": 0.6000000000000001
+ }
+}

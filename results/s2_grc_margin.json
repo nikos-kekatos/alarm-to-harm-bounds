@@ -1,0 +1,2097 @@
+{
+ "meta": {
+  "script": "code/s2_grc_margin.py",
+  "date": "2026-11-16",
+  "W": 600,
+  "etas": [
+   0.1,
+   0.2
+  ],
+  "g_grc": 0.0016666666666666668,
+  "dt_sim": 0.001,
+  "wall_s": 40.0,
+  "note": "achieved post(W,0) witness with silence |m| <= (1-eta) theta_m, attack zero from W; replayed with sim_nl (Euler 1 ms), monitor threshold theta_m; g=inf linear, g=G_GRC rate-limited"
+ },
+ "summary": {
+  "0.1_agc": {
+   "n": 21,
+   "linear_euler_silent_and_harmful": 21,
+   "linear_euler_silent": 21,
+   "grc_silent_before_alarm": 8,
+   "grc_silent_and_harm_after_alarm": 0,
+   "grc_viol_s_range": [
+    12.55,
+    55.2
+   ],
+   "grc_harm": 0,
+   "grc_harm_s_range": null,
+   "grc_peak_max": 0.1476
+  },
+  "0.1_load": {
+   "n": 21,
+   "linear_euler_silent_and_harmful": 21,
+   "linear_euler_silent": 21,
+   "grc_silent_before_alarm": 0,
+   "grc_silent_and_harm_after_alarm": 0,
+   "grc_viol_s_range": [
+    0.3,
+    0.5
+   ],
+   "grc_harm": 21,
+   "grc_harm_s_range": [
+    1.0,
+    20.75
+   ],
+   "grc_peak_max": 9.3303
+  },
+  "0.2_agc": {
+   "n": 21,
+   "linear_euler_silent_and_harmful": 21,
+   "linear_euler_silent": 21,
+   "grc_silent_before_alarm": 8,
+   "grc_silent_and_harm_after_alarm": 0,
+   "grc_viol_s_range": [
+    12.55,
+    58.25
+   ],
+   "grc_harm": 0,
+   "grc_harm_s_range": null,
+   "grc_peak_max": 0.1516
+  },
+  "0.2_load": {
+   "n": 21,
+   "linear_euler_silent_and_harmful": 21,
+   "linear_euler_silent": 21,
+   "grc_silent_before_alarm": 0,
+   "grc_silent_and_harm_after_alarm": 0,
+   "grc_viol_s_range": [
+    0.4,
+    4.4
+   ],
+   "grc_harm": 21,
+   "grc_harm_s_range": [
+    1.2,
+    25.3
+   ],
+   "grc_peak_max": 8.9617
+  }
+ },
+ "rows": [
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.2652,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.950000000000001,
+    "t_harm": null,
+    "peak": 0.1476,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.5789,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0733,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.5,
+    "peak": 0.0689,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.950000000000001,
+    "t_harm": null,
+    "peak": 0.0216,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.3051,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0965,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.3,
+    "peak": 0.5813,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0733,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 3.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.7411,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0945,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.3,
+    "peak": 0.1418,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0312,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.7436,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0961,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.0764,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0216,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.1551,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0387,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.5,
+    "peak": 0.1486,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0312,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 4.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.3165,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 41.7,
+    "t_harm": null,
+    "peak": 0.0857,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 0.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.6878,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0916,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1939,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0403,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 2.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.7354,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0916,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.35,
+    "peak": 0.0758,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 55.2,
+    "t_harm": null,
+    "peak": 0.0227,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 2.2
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.0948,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 13.75,
+    "t_harm": null,
+    "peak": 0.0215,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.25,
+    "peak": 0.1779,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0385,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.2221,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 13.25,
+    "t_harm": null,
+    "peak": 0.0306,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.2524,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 2.25,
+    "peak": 5.7639,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.1
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1894,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.950000000000001,
+    "t_harm": null,
+    "peak": 0.0385,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 3.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.5623,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 2.25,
+    "peak": 6.5423,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.8
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.2221,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 13.25,
+    "t_harm": null,
+    "peak": 0.0306,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.5,
+    "peak": 0.0673,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 8.2,
+    "peak": 0.0696,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.25,
+    "peak": 0.5623,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 4.7,
+    "peak": 6.5423,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.25,
+    "peak": 0.1206,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 8.2,
+    "peak": 0.1201,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.7232,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 1.0,
+    "peak": 9.3303,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.2833,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.35000000000000003,
+    "t_harm": 1.05,
+    "peak": 6.1157,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.7237,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 2.5,
+    "peak": 9.3125,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.5,
+    "peak": 0.147,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 20.75,
+    "peak": 0.134,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 3.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.1453,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 1.1,
+    "peak": 0.1926,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.0678,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.35000000000000003,
+    "t_harm": 1.1500000000000001,
+    "peak": 0.1077,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.2903,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.35000000000000003,
+    "t_harm": 1.75,
+    "peak": 5.7302,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.6583,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 1.7,
+    "peak": 6.5717,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.35,
+    "peak": 0.1726,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 8.2,
+    "peak": 0.1943,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.6807,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 3.4,
+    "peak": 6.792,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.5
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.35,
+    "peak": 0.0724,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.35000000000000003,
+    "t_harm": 2.05,
+    "peak": 0.0784,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.1416,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 5.65,
+    "peak": 0.155,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.0927,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.5,
+    "t_harm": 7.75,
+    "peak": 0.1019,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1765,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.3,
+    "t_harm": 15.75,
+    "peak": 0.1701,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.19,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 6.0,
+    "peak": 0.1449,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.25,
+    "peak": 0.2594,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.9,
+    "t_harm": null,
+    "peak": 0.1516,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.1,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.19,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 20.75,
+    "peak": 0.1452,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.533,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0751,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.5,
+    "peak": 0.0678,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.9,
+    "t_harm": null,
+    "peak": 0.0216,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.2962,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 58.25,
+    "t_harm": null,
+    "peak": 0.119,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.5343,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0753,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 3.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.7278,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0961,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.35,
+    "peak": 0.1335,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.032,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 3.3
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.7285,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.096,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.5
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.55,
+    "peak": 0.1374,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 12.55,
+    "t_harm": null,
+    "peak": 0.0313,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 4.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.0744,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0217,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.25,
+    "peak": 0.1689,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0396,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 2.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.3081,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 41.300000000000004,
+    "t_harm": null,
+    "peak": 0.1111,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 1.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.6374,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.9,
+    "t_harm": null,
+    "peak": 0.0803,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1911,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": null,
+    "t_harm": null,
+    "peak": 0.0406,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 2.6
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.6787,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.9,
+    "t_harm": null,
+    "peak": 0.0803,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.1
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.25,
+    "peak": 0.1658,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.9,
+    "t_harm": null,
+    "peak": 0.0336,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.4
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.0925,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 14.35,
+    "t_harm": null,
+    "peak": 0.0213,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.0
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.0761,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 55.050000000000004,
+    "t_harm": null,
+    "peak": 0.0228,
+    "silent_before_alarm": true,
+    "harm": false
+   },
+   "wall_s": 2.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.2492,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.45,
+    "t_harm": 2.45,
+    "peak": 5.6358,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.1
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.2087,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 13.200000000000001,
+    "t_harm": null,
+    "peak": 0.0313,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "agc",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1718,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 15.9,
+    "t_harm": null,
+    "peak": 0.0336,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 3.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.5032,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 2.45,
+    "peak": 6.5969,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.1
+  },
+  {
+   "channel": "agc",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.2087,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 13.200000000000001,
+    "t_harm": null,
+    "peak": 0.0312,
+    "silent_before_alarm": false,
+    "harm": false
+   },
+   "wall_s": 2.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.5,
+    "peak": 0.0666,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.45,
+    "t_harm": 8.65,
+    "peak": 0.0675,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.1,
+    "peak": 0.276,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.45,
+    "t_harm": 1.25,
+    "peak": 6.0912,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.3,
+    "peak": 0.1114,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 8.65,
+    "peak": 0.1097,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.3
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.5032,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 5.1000000000000005,
+    "peak": 6.5969,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 3.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.715,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 1.2,
+    "peak": 8.9617,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.7155,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 2.65,
+    "peak": 8.9526,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.05 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.55,
+    "peak": 0.133,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 25.25,
+    "peak": 0.1153,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 3.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.0665,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.45,
+    "t_harm": 3.2,
+    "peak": 0.099,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.6
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.1513,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 3.15,
+    "peak": 0.1871,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.2
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.2847,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.45,
+    "t_harm": 1.95,
+    "peak": 5.7069,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.2,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.0,
+    "peak": 0.5967,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 1.9000000000000001,
+    "peak": 6.4698,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 0.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394f1| > 0.1 Hz",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1852,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 8.6,
+    "peak": 0.1987,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.0
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "f1",
+   "theta": 0.5,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.6152,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 4.1,
+    "peak": 6.4541,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.8
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.1274,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 5.8500000000000005,
+    "peak": 0.1402,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.0721,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.45,
+    "t_harm": 5.9,
+    "peak": 0.0735,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.9
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.1,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.150000000000002,
+    "peak": 0.0905,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 4.4,
+    "t_harm": 7.45,
+    "peak": 0.0999,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.1
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.05,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.05,
+    "peak": 0.174,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.5,
+    "t_harm": 8.3,
+    "peak": 0.134,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 1.4
+  },
+  {
+   "channel": "load",
+   "monitor": "|ACE1| > 0.05 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.400000000000002,
+    "peak": 0.1582,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.4,
+    "t_harm": 20.25,
+    "peak": 0.1517,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.7
+  },
+  {
+   "channel": "load",
+   "monitor": "|\u0394Ptie| > 0.02 pu",
+   "signal": "Ptie",
+   "theta": 0.1,
+   "rho": 0.3,
+   "eta": 0.2,
+   "lin_committed": true,
+   "linear_euler": {
+    "t_viol": 30.0,
+    "t_harm": 30.2,
+    "peak": 0.1741,
+    "silent_before_alarm": true,
+    "harm_after_alarm": true
+   },
+   "grc": {
+    "t_viol": 0.5,
+    "t_harm": 25.3,
+    "peak": 0.136,
+    "silent_before_alarm": false,
+    "harm": true
+   },
+   "wall_s": 2.7
+  }
+ ]
+}

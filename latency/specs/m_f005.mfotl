@@ -1,0 +1,1 @@
+(EXISTS a, p. s(sid, seq, f, a, p) AND (f > 0.05 OR f < -0.05))
