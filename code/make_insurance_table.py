@@ -8,6 +8,7 @@ For each (attack class, monitor) row and response time tau:
   sigma = G_lb - tau;  p = one-sided 95% Clopper-Pearson upper bound on P(D > sigma),
   taken as the WORST over the time-point-closing configurations of Table tab:latency
   (the "none"-closing MonPoly/TeSSLa runs are excluded, as in Sec. 7).
+  Rows of the temperature monitor (MT65) use its own runs, five per engine (latency/runs/rep*/feeder_*), worst over the engines.
   Blind rows (G = -inf): p = 1.  Rows with no certified lower bound: no p (no credit).
 Portfolio of k sites with the same plant, monitor and stack, attacked by one campaign of the class:
   E[N] <= k p (linearity, any dependence);  P(N >= 1) <= min(1, k p) (union bound);
@@ -15,7 +16,7 @@ Portfolio of k sites with the same plant, monitor and stack, attacked by one cam
   against p^k if latencies were independent.
 No monetary value is assumed: loss per harm event L stays a parameter.
 """
-import json, math, os
+import glob, json, math, os
 import numpy as np
 from scipy.stats import beta
 
@@ -53,6 +54,21 @@ def load_D():
     return out
 
 
+def load_feeder():
+    """Temperature monitor on the stack: per engine, the five runs pooled (latencies [s], 10 s block index over all runs)."""
+    out = {}
+    for e in ("rtlola", "monpoly", "tessla"):
+        ds, bs, off = [], [], 0
+        for f in sorted(glob.glob(os.path.join(RUNS, "rep*", f"feeder_{e}_bg2k", "events.json"))):
+            ev = json.load(open(f))["events"]
+            t = np.array([v["t_a"] for v in ev], float) / 1e9
+            b = np.floor((t - t.min()) / BLOCK_S).astype(int)
+            ds.append(np.array([v["D"] for v in ev], float) / 1e9); bs.append(b + off); off += int(b.max()) + 1
+        assert len(ds) == 5, (e, len(ds))
+        out[f"feeder_{e}_bg2k"] = (np.concatenate(ds), np.concatenate(bs))
+    return out
+
+
 def label(cfg):
     a = cfg["attack"]
     if a == "A1":
@@ -74,7 +90,7 @@ def glb(r):
 
 
 def main():
-    D = load_D()
+    D, DT = load_D(), load_feeder()
     rows = []
     for f, layer in (("e5_feeder_slack_v.json", "voltage"), ("e5_feeder_slack_T.json", "thermal")):
         for r in json.load(open(os.path.join(RES, f)))["rows"]:
@@ -95,7 +111,7 @@ def main():
                     continue
                 sigma = g - tau
                 worst = None; wblk = None
-                for name, (d, blk) in D.items():
+                for name, (d, blk) in (DT if cfg["monitor"] == "MT65" else D).items():
                     exc = d > sigma
                     k = int(exc.sum())
                     ub = cp_upper(k, d.size)

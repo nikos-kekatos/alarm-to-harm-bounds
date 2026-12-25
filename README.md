@@ -49,7 +49,7 @@ temporary copy.
 
 The latency measurements need Docker. `latency/docker/base/Dockerfile` builds the base image with the three engines. `latency/README.md` lists the engine versions and the commands. The
 measured events of all 19 configurations are in `latency/runs/`, and the repeated runs of five of them in
-`latency/runs/rep01/` to `rep05/`.
+`latency/runs/rep01/` to `rep05/`. The same folders hold the runs of the feeder's temperature monitor (`feeder_*`).
 
 ## Data
 

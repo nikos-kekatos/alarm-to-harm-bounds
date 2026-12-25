@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering\small
+\caption{Repeated latency runs by run and by block length. Late alarms (out of 2\,039) and late 10\,s blocks (out of 34) are listed for runs 1 to 5. The last columns give the 95\,\% upper bound on the probability of a late block. Bold: at most 0.05.}
+\label{tab:latency-runs}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & & & \multicolumn{4}{c@{}}{\textbf{Bound by block length}} \\
+\cmidrule(l){5-8}
+\textbf{Engine} & \textbf{Margin} & \textbf{Late alarms} & \textbf{Late blocks} & \textbf{5\,s} & \textbf{10\,s} & \textbf{20\,s} & \textbf{30\,s} \\
+\midrule
+RTLola & 0.05\,s & 0, 0, 3, 2, 1 & 0, 0, 1, 1, 1 & \textbf{0.023} & \textbf{0.045} & 0.089 & 0.125 \\
+ & 0.1\,s & 0, 0, 0, 0, 0 & 0, 0, 0, 0, 0 & \textbf{0.009} & \textbf{0.018} & \textbf{0.035} & \textbf{0.049} \\
+ & 0.25\,s & 0, 0, 0, 0, 0 & 0, 0, 0, 0, 0 & \textbf{0.009} & \textbf{0.018} & \textbf{0.035} & \textbf{0.049} \\
+ & 0.5\,s & 0, 0, 0, 0, 0 & 0, 0, 0, 0, 0 & \textbf{0.009} & \textbf{0.018} & \textbf{0.035} & \textbf{0.049} \\
+\addlinespace
+MonPoly & 0.05\,s & 3, 0, 1, 1, 0 & 1, 0, 1, 1, 0 & \textbf{0.023} & \textbf{0.045} & 0.089 & 0.125 \\
+ & 0.1\,s & 0, 0, 0, 0, 0 & 0, 0, 0, 0, 0 & \textbf{0.009} & \textbf{0.018} & \textbf{0.035} & \textbf{0.049} \\
+ & 0.25\,s & 0, 0, 0, 0, 0 & 0, 0, 0, 0, 0 & \textbf{0.009} & \textbf{0.018} & \textbf{0.035} & \textbf{0.049} \\
+ & 0.5\,s & 0, 0, 0, 0, 0 & 0, 0, 0, 0, 0 & \textbf{0.009} & \textbf{0.018} & \textbf{0.035} & \textbf{0.049} \\
+\addlinespace
+TeSSLa & 0.05\,s & 0, 1, 2, 3, 14 & 0, 1, 1, 1, 2 & \textbf{0.035} & 0.061 & 0.120 & 0.168 \\
+ & 0.1\,s & 0, 0, 2, 3, 14 & 0, 0, 1, 1, 2 & \textbf{0.031} & 0.054 & 0.105 & 0.147 \\
+ & 0.25\,s & 0, 0, 0, 0, 12 & 0, 0, 0, 0, 1 & \textbf{0.014} & \textbf{0.028} & 0.055 & 0.077 \\
+ & 0.5\,s & 0, 0, 0, 0, 9 & 0, 0, 0, 0, 1 & \textbf{0.014} & \textbf{0.028} & 0.055 & 0.077 \\
+\bottomrule
+\end{tabular}
+\end{table}

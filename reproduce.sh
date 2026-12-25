@@ -24,6 +24,8 @@ run python3 make_tables.py
 run python3 s2_summarize.py
 run python3 s1_latency_decisive.py
 run python3 latency_replicates.py
+run python3 latency_blocklen.py
+run python3 latency_feeder.py
 run python3 feeder/make_e5_table.py
 run python3 make_insurance_table.py
 (cd ../latency && run python3 analyze.py --table-only)

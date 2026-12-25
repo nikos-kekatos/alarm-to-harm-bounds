@@ -1,0 +1,8 @@
+-- Conductor-temperature monitor of the feeder case study: hottest line above 65 C.
+in key: Events[Int]
+in tmax: Events[Float]
+in tick: Events[Unit]
+
+def m_t65 = filter(key, tmax >. 65.0)
+
+out m_t65

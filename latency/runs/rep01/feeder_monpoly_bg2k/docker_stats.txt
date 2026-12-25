@@ -1,0 +1,4 @@
+lat-bg cpu=7.61% mem=16.46MiB / 7.653GiB
+lat-sink cpu=0.00% mem=16.33MiB / 7.653GiB
+lat-mon cpu=12.11% mem=26.3MiB / 7.653GiB
+lat-nats cpu=5.53% mem=15.54MiB / 7.653GiB

@@ -75,3 +75,12 @@ python3 ../code/latency_replicates.py
 ```
 Versions of the repeated runs (2026-12-25): rtlola-cli 0.1.2, TeSSLa 2.1.0 on OpenJDK 21.0.13, MonPoly master at commit
 adf23484, Python 3.10.22, nats-py 2.15.0, nats-server 2.14.5, on the same host as the single runs.
+
+## Temperature monitor of the feeder
+`feeder/` measures the alarm "hottest line above 65 C, sampled every 2 s" on the core NATS path: 80 feeders, 2,000 background
+messages per second, five runs per engine in random order. `feeder/gen_episodes.py` builds `feeder/episodes.json` from simulated
+attacks that reach the conductor limit, `feeder/plan.py` holds the schedule, and `feeder/extract.py` stops on a missing or false alarm.
+```
+REPS=5 N=29 ./feeder/run_feeder.sh      # about 1.7 h, after a short test of each engine
+python3 ../code/latency_feeder.py
+```

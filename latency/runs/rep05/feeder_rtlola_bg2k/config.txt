@@ -1,0 +1,3 @@
+rep05/feeder_rtlola_bg2k monitor=m_t65 engine=rtlola transport=nats bg=2000 n=29
+2026-12-25T19:50:02Z
+host: 21:50  up 10:37, 4 users, load averages: 23.85 10.67 7.06

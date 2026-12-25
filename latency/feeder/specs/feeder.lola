@@ -1,0 +1,6 @@
+// Conductor-temperature monitor of the feeder case study: hottest line above 65 C, one event per sample.
+input sid: Int64
+input seq: Int64
+input tmax: Float64
+
+output m_t65 eval when tmax > 65.0 with sid * 1000000 + seq

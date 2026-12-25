@@ -1,0 +1,1 @@
+(EXISTS t. s(sid, seq, t) AND t > 65.0)

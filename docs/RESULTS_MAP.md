@@ -24,7 +24,8 @@ The names `tab:...` are the labels printed inside the table files.
 | Continuous-time crossing | `check_continuous.py` | `e2_continuous_check.json` |
 | Latency block bounds (RQ3) | `latency_block.py`, `trace_checks.py` | `e4_latency_block.json`, `e4_trace_checks.json` |
 | Latency table and figure (RQ3) | `../latency/analyze.py` | `e4_latency_stats.json`, `e4_latency_table.tex`, `e4_latency_cdf.pdf` |
-| Repeated runs, Table tab:latency-rep | `latency_replicates.py`, `latency_blocklen.py` | `e4_latency_replicates.json`, `e4_latency_blocklen.json`, `tab_latency_replicates.tex` |
+| Repeated runs, Table tab:latency-rep | `latency_replicates.py`, `latency_blocklen.py` | `e4_latency_replicates.json`, `e4_latency_blocklen.json`, `tab_latency_replicates.tex`, `tab_latency_runs.tex` |
+| Temperature monitor of the feeder on the stack, Table tab:latency-feeder | `latency_feeder.py`; runs by `../latency/feeder/run_feeder.sh` | `e4_latency_feeder.json`, `tab_latency_feeder.tex` |
 | Lower bound without explicit completion | `latency_lower.py` | `e4_latency_lower.json` |
 | Table tab:latency-decisive | `s1_latency_decisive.py` | `s1_latency_decisive.json`, `tab_s1_latency_decisive.tex` |
 | Feeder tables tab:feeder, tab:feeder-slack | `feeder/run_e5_feeder.py`, `feeder/run_e5_slack.py`, `feeder/run_e5_slack_thermal.py`, `feeder/run_e5_cosim.py`, `feeder/validate.py`; LaTeX by `feeder/make_e5_table.py` | `e5_feeder_*.json`, `e5_feeder_table.tex`, `e5_feeder_slack_table.tex` |

@@ -24,7 +24,7 @@
    "fabric_monpoly_bg200",
    "fabric_tessla_bg200"
   ],
-  "note": "Underwriting view of the feeder results (Sec. 8, insurance paragraph).\n\nInputs : results/e5_feeder_slack_v.json, results/e5_feeder_slack_T.json (certified slack G_lb),\n         latency/runs/<config>/events.json (end-to-end latency D, E4).\nOutputs: results/e6_insurance.json, results/tab_insurance.tex\n\nFor each (attack class, monitor) row and response time tau:\n  sigma = G_lb - tau;  p = one-sided 95% Clopper-Pearson upper bound on P(D > sigma),\n  taken as the WORST over the time-point-closing configurations of Table tab:latency\n  (the \"none\"-closing MonPoly/TeSSLa runs are excluded, as in Sec. 7).\n  Blind rows (G = -inf): p = 1.  Rows with no certified lower bound: no p (no credit).\nPortfolio of k sites with the same plant, monitor and stack, attacked by one campaign of the class:\n  E[N] <= k p (linearity, any dependence);  P(N >= 1) <= min(1, k p) (union bound);\n  P(N = k) <= p for any dependence (sharp: all sites share one latency outcome),\n  against p^k if latencies were independent.\nNo monetary value is assumed: loss per harm event L stays a parameter.\n"
+  "note": "Underwriting view of the feeder results (Sec. 8, insurance paragraph).\n\nInputs : results/e5_feeder_slack_v.json, results/e5_feeder_slack_T.json (certified slack G_lb),\n         latency/runs/<config>/events.json (end-to-end latency D, E4).\nOutputs: results/e6_insurance.json, results/tab_insurance.tex\n\nFor each (attack class, monitor) row and response time tau:\n  sigma = G_lb - tau;  p = one-sided 95% Clopper-Pearson upper bound on P(D > sigma),\n  taken as the WORST over the time-point-closing configurations of Table tab:latency\n  (the \"none\"-closing MonPoly/TeSSLa runs are excluded, as in Sec. 7).\n  Rows of the temperature monitor (MT65) use its own runs, five per engine (latency/runs/rep*/feeder_*), worst over the engines.\n  Blind rows (G = -inf): p = 1.  Rows with no certified lower bound: no p (no credit).\nPortfolio of k sites with the same plant, monitor and stack, attacked by one campaign of the class:\n  E[N] <= k p (linearity, any dependence);  P(N >= 1) <= min(1, k p) (union bound);\n  P(N = k) <= p for any dependence (sharp: all sites share one latency outcome),\n  against p^k if latencies were independent.\nNo monetary value is assumed: loss per harm event L stays a parameter.\n"
  },
  "rows": [
   {
@@ -530,9 +530,9 @@
      "k": 0,
      "n": 2039,
      "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "p_block": 0.08433964335062538,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.08433964335062538,
       "k": 0,
       "n": 34,
       "config": "nats_rtlola_idle"
@@ -543,8 +543,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.8433964335062538,
+      "P_all_le_anydep": 0.08433964335062538
      }
     },
     "0.5": {
@@ -648,9 +648,9 @@
      "k": 0,
      "n": 2039,
      "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "p_block": 0.08433964335062538,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.08433964335062538,
       "k": 0,
       "n": 34,
       "config": "nats_rtlola_idle"
@@ -661,8 +661,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.8433964335062538,
+      "P_all_le_anydep": 0.08433964335062538
      }
     },
     "0.5": {
@@ -671,9 +671,9 @@
      "k": 0,
      "n": 2039,
      "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "p_block": 0.08433964335062538,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.08433964335062538,
       "k": 0,
       "n": 34,
       "config": "nats_rtlola_idle"
@@ -684,8 +684,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.8433964335062538,
+      "P_all_le_anydep": 0.08433964335062538
      }
     },
     "1": {
@@ -1249,16 +1249,16 @@
    "per_tau": {
     "0.1": {
      "sigma": 348.70951863249473,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1266,22 +1266,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "0.5": {
      "sigma": 348.30951863249476,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1289,22 +1289,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "1": {
      "sigma": 347.80951863249476,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1312,22 +1312,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "2": {
      "sigma": 346.80951863249476,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1335,8 +1335,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     }
    }
@@ -1361,16 +1361,16 @@
    "per_tau": {
     "0.1": {
      "sigma": 348.70951863249473,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1378,22 +1378,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "0.5": {
      "sigma": 348.30951863249476,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1401,22 +1401,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "1": {
      "sigma": 347.80951863249476,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1424,22 +1424,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "2": {
      "sigma": 346.80951863249476,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1447,8 +1447,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     }
    }
@@ -1473,16 +1473,16 @@
    "per_tau": {
     "0.1": {
      "sigma": 249.98623344119912,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1490,22 +1490,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "0.5": {
      "sigma": 249.5862334411991,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1513,22 +1513,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "1": {
      "sigma": 249.0862334411991,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1536,22 +1536,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "2": {
      "sigma": 248.0862334411991,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1559,8 +1559,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     }
    }
@@ -1585,16 +1585,16 @@
    "per_tau": {
     "0.1": {
      "sigma": 249.98623344119912,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1602,22 +1602,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "0.5": {
      "sigma": 249.5862334411991,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1625,22 +1625,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "1": {
      "sigma": 249.0862334411991,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1648,22 +1648,22 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     },
     "2": {
      "sigma": 248.0862334411991,
-     "p": 0.0014681376465930335,
+     "p": 0.0002582194378236604,
      "k": 0,
-     "n": 2039,
-     "config": "nats_rtlola_idle",
-     "p_block": 0.08433964335062537,
+     "n": 11600,
+     "config": "feeder_rtlola_bg2k",
+     "p_block": 0.01697278163071123,
      "block": {
-      "p": 0.08433964335062537,
+      "p": 0.01697278163071123,
       "k": 0,
-      "n": 34,
-      "config": "nats_rtlola_idle"
+      "n": 175,
+      "config": "feeder_rtlola_bg2k"
      },
      "cls": "credit",
      "cls_post": "credit",
@@ -1671,8 +1671,8 @@
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
-      "EN_le": 0.8433964335062537,
-      "P_all_le_anydep": 0.08433964335062537
+      "EN_le": 0.16972781630711228,
+      "P_all_le_anydep": 0.01697278163071123
      }
     }
    }

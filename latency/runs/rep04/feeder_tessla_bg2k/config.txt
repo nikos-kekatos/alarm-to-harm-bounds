@@ -1,0 +1,3 @@
+rep04/feeder_tessla_bg2k monitor=m_t65 engine=tessla transport=nats bg=2000 n=29
+2026-12-25T19:43:41Z
+host: 21:43  up 10:30, 4 users, load averages: 4.95 4.47 4.68
