@@ -158,33 +158,34 @@ def tex(o):
     def cr(c):
         return " & ".join(str(c[f"{t:g}"]) for t in TAUS)
 
-    L = [r"\begin{table}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3pt}",
+    L = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}",
          r"\caption{Sensitivity of the verdicts under isolation to three modelling choices (linear "
          r"load-frequency plant, $\varepsilon=0$). Harm.: harmful scenarios; Irr.: irrecoverable (simulated "
-         r"witness); sufficient: scenarios whose lower bound on $\Biso$ exceeds $\tauext$; "
-         r"held rows give a range.}",
+         r"witness); sufficient: scenarios whose lower bound on $\Biso$ exceeds $\tauext$. "
+         r"ROCOF windows are $W\Delta t$ long. Held rows give a range.}",
          r"\label{tab:s2-sens}",
          r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
-         r" & & & & \multicolumn{5}{c}{\textbf{sufficient at $\boldsymbol{\tauext}$ (s)}} \\",
+         r" & & & & \multicolumn{5}{c@{}}{\textbf{Sufficient at $\boldsymbol{\tauext}$ (s)}} \\",
          r"\cmidrule(l){5-9}",
-         r"\textbf{Analysis} & \textbf{Harm.} & \textbf{Blind} & \textbf{Irr.} & 0 & 0.1 & 0.5 & 1 & 2 \\",
-         r"\midrule"]
+         r"\textbf{Analysis} & \textbf{Harm.} & \textbf{Blind} & \textbf{Irr.} & "
+         + " & ".join(r"\multicolumn{1}{r%s}{\textbf{%s}}" % ("@{}" if t == "2" else "", t) for t in ("0", "0.1", "0.5", "1", "2")) + r" \\",
+         r"\midrule", r"\rowcolor{tabhead}\multicolumn{9}{@{}l@{}}{\emph{Both channels}} \\"]
     p = o["primary"]
-    L.append(rf"Primary (unlimited ramp) & {p['harmful']} & {p['blind']} & {p['committed_witness']} & {cr(p['credit'])} \\")
+    L.append(rf"Unlimited ramp (primary) & {p['harmful']} & {p['blind']} & {p['committed_witness']} & {cr(p['credit'])} \\")
     for w in (0.5, 0.1):
         k = f"rocof_window_{w:g}"
         if k in o:
             t = o[k]["total"]
-            L.append(rf"Windowed ROCOF, $W\Delta t={w:g}$\,s & {t['harmful']} & {t['blind']} & {t['committed_witness']} & {cr(t['credit'])} \\")
+            L.append(rf"ROCOF window {w:g}\,s & {t['harmful']} & {t['blind']} & {t['committed_witness']} & {cr(t['credit'])} \\")
     for rp in (0.2, 0.05):
         k = f"ramp_{rp:g}"
         if k in o:
             t = o[k]
             L.append(rf"Ramp limit {rp:g}\,pu/s & {t['harmful']} & {t['blind']} & {t['committed_witness']} & {cr(t['credit'])} \\")
     if "primary_agc" in o:
-        L.append(r"\midrule")
+        L += [r"\addlinespace[2pt]", r"\rowcolor{tabhead}\multicolumn{9}{@{}l@{}}{\emph{Setpoint channel only}} \\"]
         p = o["primary_agc"]
-        L.append(rf"Setpoint channel, unlimited ramp & {p['harmful']} & {p['blind']} & {p['committed_witness']} & {cr(p['credit'])} \\")
+        L.append(rf"Unlimited ramp & {p['harmful']} & {p['blind']} & {p['committed_witness']} & {cr(p['credit'])} \\")
         for hs in (2.0, 4.0):
             k = f"hold_{hs:g}"
             if k in o:
@@ -192,7 +193,7 @@ def tex(o):
                 rng = " & ".join(
                     (str(t['credit_lower'][f'{x:g}']) if t['credit_lower'][f'{x:g}'] == t['credit_upper'][f'{x:g}']
                      else f"{t['credit_lower'][f'{x:g}']}--{t['credit_upper'][f'{x:g}']}") for x in TAUS)
-                L.append(rf"Setpoint held {hs:g}\,s & {t['harmful_unlimited']} & {t['blind_witness']} & {t['committed_witness']} & {rng} \\")
+                L.append(rf"Held for {hs:g}\,s & {t['harmful_unlimited']} & {t['blind_witness']} & {t['committed_witness']} & {rng} \\")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     return "\n".join(L)
 

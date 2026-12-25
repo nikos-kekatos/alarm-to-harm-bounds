@@ -215,28 +215,33 @@ def figure(S):
 
 def table(S, runs):
     f = lambda v: f"{v * 1e3:.1f}"
+    thousands = lambda b: f"{int(b):,}".replace(",", r"\,")
     lines = [r"\begin{table}[t]", r"\centering", r"\small",
              r"\caption{Software-path latency $D_{\mathrm{sw}}$ (ms) from the first violating sample to the "
-             r"delivered alarm, pooled over the four monitors. Completion: explicit after each sample (yes), on the next input (no), "
-             r"not needed (--). Bg: background msg/s. $\hat P_{50}$: fraction above 50\,ms [95\,\% upper bound].}",
+             r"delivered alarm, pooled over the four monitors (2\,039 events per row). Compl.: explicit after each sample (yes), on the next input (no), "
+             r"not needed (--). Bg: background msg/s. $\hat P_{50}$: fraction above 50\,ms [95\,\% upper bound]. Shaded cells: median above 50\,ms.}",
              r"\label{tab:latency}",
              r"\setlength{\tabcolsep}{4pt}",
-             r"\begin{tabular}{@{}lllrrrrrrrl@{}}", r"\toprule",
-             r"\textbf{Path} & \textbf{Engine} & \textbf{Completion} & \textbf{Bg} & $\boldsymbol{n}$ & \textbf{mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{max} & $\boldsymbol{\hat P_{50}}$ \textbf{[UB]} \\",
+             r"\begin{tabular}{@{}llrrrrrrr@{}}", r"\toprule",
+             r"\textbf{Engine} & \textbf{Compl.} & \textbf{Bg} & \textbf{mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{max} & $\boldsymbol{\hat P_{50}}$ \textbf{[UB]} \\",
              r"\midrule"]
     prev = None
     for name, eng, path, close, bg in CONFIGS:
         if name not in S:
             continue
-        if prev is not None and path != prev:
-            lines.append(r"\midrule")
+        if path != prev:
+            head = {"NATS": "Core NATS path"}.get(path, "Durable RV-Fabric path")
+            lines += ([r"\addlinespace[2pt]"] if prev is not None else []) + [
+                r"\rowcolor{tabhead}\multicolumn{9}{@{}l@{}}{\emph{%s}} \\" % head]
         prev = path
         p = S[name]["pooled"]
         D = np.array(S[name]["ecdf_s"])
         k = int((D > 0.05).sum()); n = D.size
         cl = {"--": "--", "tick": "yes", "none": "no"}[close]
-        lines.append(f"{path} & {eng} & {cl} & {bg} & {p['n']} & {f(p['mean'])} & {f(p['p50'])} & {f(p['p95'])} & "
-                     f"{f(p['p99'])} & {f(p['max'])} & {k / n:.3f} [{cp_upper(k, n):.3f}] \\\\")
+        assert n == 2039, (name, n)
+        sh = r"\cellcolor{tabbelow}" if p["p50"] > 0.05 else ""
+        lines.append(f"{eng} & {cl} & {thousands(bg)} & {f(p['mean'])} & {sh}{f(p['p50'])} & {f(p['p95'])} & "
+                     f"{f(p['p99'])} & {f(p['max'])} & {sh}{k / n:.3f} [{cp_upper(k, n):.3f}] \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(os.path.join(RES, "e4_latency_table.tex"), "w").write("\n".join(lines) + "\n")
 

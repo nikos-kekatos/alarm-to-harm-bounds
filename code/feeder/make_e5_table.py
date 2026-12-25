@@ -135,15 +135,13 @@ def slack_table():
             return r"$\le$" + f(ub)
         return f"[{lo1(lb)}, {f(ub)}]"
 
-    # One row per attack class, one column per monitor. Shading: blind / zero / positive lower bound / achieved value only.
+    # One row per attack class, one column per monitor. Bold: positive lower bound.
     def shade(g):
         if "infty" in g:
-            return r"\cellcolor{tabblind}" + g
-        if g == "0":
-            return r"\cellcolor{tabbelow}" + g
-        if r"\le" in g:
-            return r"\cellcolor{tabopen}" + g
-        return r"\cellcolor{tabbudget}" + g
+            return "blind"
+        if g == "0" or r"\le" in g:
+            return g
+        return r"\textbf{" + g + "}"
 
     def panel(rows, mons, value, t0):
         order, cell = [], {}
@@ -157,7 +155,7 @@ def slack_table():
         for k in order:
             assert len({cell[k, m][0] for m in mons}) == 1, "time to harm differs between monitors"
             out.append(f"{k} & {cell[k, mons[0]][0]} & " + " & ".join(shade(cell[k, m][1]) for m in mons)
-                       + (" & " if len(mons) == 2 else "") + r" \\")
+                       + r" \\")
 
     TH = {(r["tau_th"], r["rho"], r["ramp"]): r for r in L("l1t")["rows"]}
 
@@ -169,19 +167,18 @@ def slack_table():
     out = [r"\begin{table}[t]", r"\centering\small",
            r"\caption{Feeder: time to harm from rest $\Tharm$ and safe response budget under ideal mitigation $\Bid$ "
            r"($T_{90}=5$\,s unless stated). The thermal budgets also hold under isolation. Voltage values: lower bound and achieved value coincide. Thermal values: "
-           r"[lower bound, achieved]; $\le$: achieved value only. Red: blind ($-\infty$); orange: no time "
-           r"left; green: positive lower bound; yellow: no lower bound.}",
+           r"[lower bound, achieved]. "
+           r"Bold: positive lower bound. Blind: $\Bid=-\infty$.}",
            r"\label{tab:feeder-slack}",
-           r"\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}",
-           r"\begin{tabular}{@{}lcccc@{}}", r"\toprule",
-           r"\textbf{Attack class} & \textbf{$\Tharm$} & \multicolumn{3}{c@{}}{\textbf{Budget $\Bid$ by monitor}} \\",
+           r"\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.15}",
+           r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
+           r"\textbf{Attack class} & \textbf{$\Tharm$} & \multicolumn{2}{c@{}}{\textbf{Budget $\Bid$ by monitor}} \\",
            r"\midrule",
-           r"\rowcolor{tabhead}\emph{Voltage harm}, in s & & $|\Delta V|>0.02$\,pu & $|\Delta V|>0.03$\,pu & \\"]
+           r"\rowcolor{tabhead}\emph{Voltage harm}, in s & & $|\Delta V|>0.02$\,pu & $|\Delta V|>0.03$\,pu \\"]
     panel(V, ["MV2", "MV3"], lambda r: vrow(r)[1], lambda r: vrow(r)[0])
     out.append(r"\midrule")
-    out.append(r"\rowcolor{tabhead}\emph{Thermal harm}, in min & & $T>65\,^\circ$C & $|\Delta V|>0.02$\,pu & "
-               r"$|\Delta P_{12}|>0.5$\,MW \\")
-    panel(T, ["MT65", "MV2", "MP05"], trow, t0_thermal)
+    out.append(r"\rowcolor{tabhead}\emph{Thermal harm}, in min & & $T>65\,^\circ$C & $|\Delta V|>0.02$\,pu \\")
+    panel([r for r in T if r["cfg"]["monitor"] != "MP05"], ["MT65", "MV2"], trow, t0_thermal)
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(os.path.join(RES, "e5_feeder_slack_table.tex"), "w").write("\n".join(out) + "\n")
 

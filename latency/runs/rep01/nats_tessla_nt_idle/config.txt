@@ -1,0 +1,3 @@
+rep01/nats_tessla_nt_idle engine=tessla transport=nats close=none bg=0 n=250
+2026-12-25T07:19:37Z
+host:  9:19  up 10:03, 4 users, load averages: 2.84 3.67 4.33

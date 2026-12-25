@@ -1,0 +1,3 @@
+rep05/nats_tessla_bg2k engine=tessla transport=nats close=tick bg=100 n=500
+2026-12-25T06:55:04Z
+host:  8:55  up  9:38, 4 users, load averages: 4.72 6.48 6.53

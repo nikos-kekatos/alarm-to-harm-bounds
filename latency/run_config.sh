@@ -15,7 +15,7 @@ docker network inspect $NET >/dev/null 2>&1 || docker network create $NET >/dev/
 echo "$NAME engine=$ENGINE transport=$TRANSPORT close=$CLOSE bg=$BG n=$N" | tee "$OUT/config.txt"
 date -u +%Y-%m-%dT%H:%M:%SZ >> "$OUT/config.txt"; echo "host: $(uptime)" >> "$OUT/config.txt"
 
-docker run -d --name lat-nats --network $NET nats:2 -js >/dev/null
+docker run -d --name lat-nats --network $NET nats:2.14.5 -js >/dev/null
 if [ "$TRANSPORT" = fabric ]; then
   docker run -d --name lat-mqtt --network $NET -v "$HERE/docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro" eclipse-mosquitto:2 >/dev/null
 fi

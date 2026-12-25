@@ -1,0 +1,3 @@
+rep03/nats_rtlola_bg2k engine=rtlola transport=nats close=tick bg=100 n=500
+2026-12-25T06:07:19Z
+host:  8:07  up  8:51, 4 users, load averages: 5.01 6.17 5.55

@@ -1,25 +1,25 @@
 \begin{table}[t]
 \centering\small
-\caption{Feeder: time to harm from rest $\Tharm$ and safe response budget under ideal mitigation $\Bid$ ($T_{90}=5$\,s unless stated). The thermal budgets also hold under isolation. Voltage values: lower bound and achieved value coincide. Thermal values: [lower bound, achieved]; $\le$: achieved value only. Red: blind ($-\infty$); orange: no time left; green: positive lower bound; yellow: no lower bound.}
+\caption{Feeder: time to harm from rest $\Tharm$ and safe response budget under ideal mitigation $\Bid$ ($T_{90}=5$\,s unless stated). The thermal budgets also hold under isolation. Voltage values: lower bound and achieved value coincide. Thermal values: [lower bound, achieved]. Bold: positive lower bound. Blind: $\Bid=-\infty$.}
 \label{tab:feeder-slack}
-\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Attack class} & \textbf{$\Tharm$} & \multicolumn{3}{c@{}}{\textbf{Budget $\Bid$ by monitor}} \\
+\textbf{Attack class} & \textbf{$\Tharm$} & \multicolumn{2}{c@{}}{\textbf{Budget $\Bid$ by monitor}} \\
 \midrule
-\rowcolor{tabhead}\emph{Voltage harm}, in s & & $|\Delta V|>0.02$\,pu & $|\Delta V|>0.03$\,pu & \\
-A1 $\rho=0.2$ & 0.5 & \cellcolor{tabbelow}0 & \cellcolor{tabblind}$-\infty$ &  \\
-A1 $\rho=0.3$, ramp 20\,\%/s & 1.2 & \cellcolor{tabbudget}0.4 & \cellcolor{tabblind}$-\infty$ &  \\
-A5 $|C|=13$, $T_{90}=1$\,s & 0.3 & \cellcolor{tabbelow}0 & \cellcolor{tabblind}$-\infty$ &  \\
-A5 $|C|=13$ & 1.3 & \cellcolor{tabbudget}0.4 & \cellcolor{tabblind}$-\infty$ &  \\
-A5 $|C|=13$, $T_{90}=10$\,s & 2.6 & \cellcolor{tabbudget}0.9 & \cellcolor{tabblind}$-\infty$ &  \\
-A5 $|C|=4$ & 2.4 & \cellcolor{tabbudget}1 & \cellcolor{tabblind}$-\infty$ &  \\
+\rowcolor{tabhead}\emph{Voltage harm}, in s & & $|\Delta V|>0.02$\,pu & $|\Delta V|>0.03$\,pu \\
+A1 $\rho=0.2$ & 0.5 & 0 & blind \\
+A1 $\rho=0.3$, ramp 20\,\%/s & 1.2 & \textbf{0.4} & blind \\
+A5 $|C|=13$, $T_{90}=1$\,s & 0.3 & 0 & blind \\
+A5 $|C|=13$ & 1.3 & \textbf{0.4} & blind \\
+A5 $|C|=13$, $T_{90}=10$\,s & 2.6 & \textbf{0.9} & blind \\
+A5 $|C|=4$ & 2.4 & \textbf{1} & blind \\
 \midrule
-\rowcolor{tabhead}\emph{Thermal harm}, in min & & $T>65\,^\circ$C & $|\Delta V|>0.02$\,pu & $|\Delta P_{12}|>0.5$\,MW \\
-A1 $\rho=0.35$ & [10.2, 10.4] & \cellcolor{tabbudget}[5.8, 6.2] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$8.5 \\
-A1 $\rho=0.35$, ramp 0.2\,\%/s & [10.2, 12.0] & \cellcolor{tabbudget}[5.8, 6.2] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$9.7 \\
-A1 $\rho=0.4$ & [7.7, 7.8] & \cellcolor{tabbudget}[4.1, 4.4] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$6.2 \\
-A1 $\rho=0.4$, ramp 0.2\,\%/s & [7.7, 9.7] & \cellcolor{tabbudget}[4.1, 4.4] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$7.7 \\
+\rowcolor{tabhead}\emph{Thermal harm}, in min & & $T>65\,^\circ$C & $|\Delta V|>0.02$\,pu \\
+A1 $\rho=0.35$ & [10.2, 10.4] & \textbf{[5.8, 6.2]} & blind \\
+A1 $\rho=0.35$, ramp 0.2\,\%/s & [10.2, 12.0] & \textbf{[5.8, 6.2]} & blind \\
+A1 $\rho=0.4$ & [7.7, 7.8] & \textbf{[4.1, 4.4]} & blind \\
+A1 $\rho=0.4$, ramp 0.2\,\%/s & [7.7, 9.7] & \textbf{[4.1, 4.4]} & blind \\
 \bottomrule
 \end{tabular}
 \end{table}

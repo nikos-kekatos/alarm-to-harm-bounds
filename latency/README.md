@@ -62,3 +62,16 @@ paper use 200 msg/s. The raw run files are kept unchanged as recorded.
 
 The repository holds the joined events of each run (`events.json`). The raw publisher and sink logs,
 which `extract.py` reads, are written when a configuration is run.
+
+## Repeated runs
+`run_replicates.sh` repeats three configurations (`nats_{rtlola,monpoly,tessla}_bg2k`) five times in random order, with new
+containers for every run. `run_replicates_named.sh` repeats the configurations named in `ONLY`.
+```
+docker build -t hierarchical_rv-monitor:latest docker/base   # engines
+docker build -t rv-latency:latest docker                   # broker clients
+REPS=5 N=500 ./run_replicates.sh                             # about 1.5 h
+ONLY="nats_monpoly_nt_idle nats_tessla_nt_idle" REPS=3 N=250 ./run_replicates_named.sh   # about 20 min
+python3 ../code/latency_replicates.py
+```
+Versions of the repeated runs (2026-12-25): rtlola-cli 0.1.2, TeSSLa 2.1.0 on OpenJDK 21.0.13, MonPoly master at commit
+adf23484, Python 3.10.22, nats-py 2.15.0, nats-server 2.14.5, on the same host as the single runs.
