@@ -4,20 +4,29 @@ Code, specifications and results for bounds on the time that a runtime monitor l
 between its first violating sample and physical harm. The repository contains:
 
 - the time to harm of amplitude- and ramp-limited attacks on linear plants;
-- the alarm-to-harm margin of threshold monitors, bounded from both sides by linear
-  programs, with and without disconnection of the attacker;
+- the safe response budget of threshold monitors, bounded from both sides by linear
+  programs, under ideal mitigation and under isolation of the attacker;
 - two case studies, a two-area load-frequency benchmark and the IEEE 33-bus feeder;
 - the software latency of RTLola, MonPoly and TeSSLa monitors on a message broker.
 
 | Folder | Content |
 |---|---|
 | `code/` | bounds, load-frequency experiments, table generators |
-| `code/feeder/` | distribution feeder: model, slack, AC co-simulation |
+| `code/feeder/` | distribution feeder: model, budgets, AC co-simulation |
 | `latency/` | latency harness, monitor specifications, replay trace, measured events |
 | `results/` | result files (JSON) and generated tables (LaTeX) |
 | `docs/RESULTS_MAP.md` | script and result file behind each table |
 
-In the code and the result files, "slack" means the alarm-to-harm margin.
+The code and the result files use short names for the quantities:
+
+| Name in code and results | Meaning |
+|---|---|
+| `slack`, `G` | safe response budget under ideal mitigation |
+| `post`, `sigma_post`, `g_post` | budget under isolation of the attacker |
+| `committed` | irrecoverable under isolation at the first violating sample |
+| `credit` | budget larger than the external delay |
+| `eff-mitigation` | ideal mitigation |
+| `closing` | the monitor node marks each sample as complete |
 
 ## Installation
 

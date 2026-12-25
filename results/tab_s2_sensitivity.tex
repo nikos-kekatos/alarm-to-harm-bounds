@@ -1,13 +1,13 @@
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Sensitivity of the verdicts under disconnection to three modelling choices (linear load-frequency plant, $\varepsilon=0$). Harm.: harmful classes; Com.: committed (simulated witness); budget: classes whose lower bound on $(\gamma^+_c-1)\Delta t$ exceeds $\Tresp'$; held rows give a range.}
+\caption{Sensitivity of the verdicts under isolation to three modelling choices (linear load-frequency plant, $\varepsilon=0$). Harm.: harmful scenarios; Irr.: irrecoverable (simulated witness); sufficient: scenarios whose lower bound on $\Biso$ exceeds $\tauext$; held rows give a range.}
 \label{tab:s2-sens}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
- & & & & \multicolumn{5}{c}{\textbf{budget above $\boldsymbol{\Tresp'}$ (s)}} \\
+ & & & & \multicolumn{5}{c}{\textbf{sufficient at $\boldsymbol{\tauext}$ (s)}} \\
 \cmidrule(l){5-9}
-\textbf{Analysis} & \textbf{Harm.} & \textbf{Blind} & \textbf{Com.} & 0 & 0.1 & 0.5 & 1 & 2 \\
+\textbf{Analysis} & \textbf{Harm.} & \textbf{Blind} & \textbf{Irr.} & 0 & 0.1 & 0.5 & 1 & 2 \\
 \midrule
 Primary (unlimited ramp) & 100 & 34 & 42 & 22 & 20 & 7 & 4 & 0 \\
 Windowed ROCOF, $W\Delta t=0.5$\,s & 100 & 17 & 56 & 25 & 23 & 9 & 8 & 0 \\

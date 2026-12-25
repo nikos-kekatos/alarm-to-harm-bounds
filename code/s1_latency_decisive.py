@@ -117,25 +117,26 @@ def main():
     # LaTeX table: eps = 0, rows = worst closing configuration and the four non-closing ones
     def f2(x):
         return "--" if x is None else f"{x:.3f}"
-    lab = {"nats_monpoly_nt_idle": r"MonPoly, no closing, idle",
-           "nats_monpoly_nt_bg2k": r"MonPoly, no closing, 2\,000\,msg/s",
-           "nats_tessla_nt_idle": r"TeSSLa, no closing, idle",
-           "nats_tessla_nt_bg2k": r"TeSSLa, no closing, 2\,000\,msg/s"}
-    # 2026-11-18 (external review, credit rule): the table reports, per configuration, how many of
+    lab = {"nats_monpoly_nt_idle": r"MonPoly, no completion, idle",
+           "nats_monpoly_nt_bg2k": r"MonPoly, no completion, 2\,000\,msg/s",
+           "nats_tessla_nt_idle": r"TeSSLa, no completion, idle",
+           "nats_tessla_nt_bg2k": r"TeSSLa, no completion, 2\,000\,msg/s"}
+    # The table reports, per configuration, how many of
     # the classes with a budget above tau' meet a STATED exceedance tolerance of 0.05 (one-sided 95 %
     # Clopper-Pearson upper bound on the deadline exceedance Pr[D_sw > sigma^+] <= 0.05, field
     # n_ub_le_005) and the largest observed exceedance fraction.  The earlier rule "lower bound >= 0.5"
     # is kept in the JSON (n_decided) but no longer used: exceedance is a missed timing guarantee, not
     # a lower bound on harm.
     L = [r"\begin{table}[t]", r"\centering\small",
-         r"\caption{Deadline exceedance on the linear load-frequency plant ($\varepsilon=0$, unlimited ramp, "
-         r"NATS path). Cell: classes whose 95\,\% upper bound on $\Pr[D_{\mathrm{sw}}>\sigma^+_c]$ is at most "
-         r"0.05 / largest observed exceedance fraction.}",
+         r"\caption{Sensitivity analysis of the late alarms under independent events (linear load-frequency "
+         r"plant, $\varepsilon=0$, unlimited ramp). Cell: scenarios whose 95\,\% upper bound on "
+         r"$\Pr[D_{\mathrm{sw}}>M_q]$ is at most 0.05 / largest observed fraction of late alarms. "
+         r"The 15 configurations with completion cover the NATS and the RV-Fabric path, the others the NATS path.}",
          r"\label{tab:latency-decisive}",
          r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
-         r"\textbf{Configuration} & $\boldsymbol{\Tresp'=0}$ & $\boldsymbol{\Tresp'=0.1}$\,\textbf{s} & "
-         r"$\boldsymbol{\Tresp'=0.5}$\,\textbf{s} \\", r"\midrule"]
-    L.append(r"Budget above $\Tresp'$ & " + " & ".join(
+         r"\textbf{Configuration} & $\boldsymbol{\tauext=0}$ & $\boldsymbol{\tauext=0.1}$\,\textbf{s} & "
+         r"$\boldsymbol{\tauext=0.5}$\,\textbf{s} \\", r"\midrule"]
+    L.append(r"Sufficient budget & " + " & ".join(
         str(summ["0"][f"{t:g}"]["n_credit"]) for t in TAUS) + r" \\")
     L.append(r"\midrule")
     cells = []
@@ -144,7 +145,7 @@ def main():
         nt = min(pt[c[0]]["n_ub_le_005"] for c in CLOSING)
         mp = max(pt[c[0]]["max_p_hat"] or 0 for c in CLOSING)
         cells.append(f"{nt} / {f2(mp)}")
-    L.append("Closing (worst of 15) & " + " & ".join(cells) + r" \\")
+    L.append("With completion (worst of 15) & " + " & ".join(cells) + r" \\")
     for c in NONCLOSING:
         cells = []
         for t in TAUS:

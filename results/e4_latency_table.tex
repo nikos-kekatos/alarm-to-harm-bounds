@@ -1,12 +1,12 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Software-path latency $D_{\mathrm{sw}}$ (ms) from the first violating sample to the delivered verdict, pooled over the four monitors. Closing: per sample (yes), on the next input (no), not needed (--). Bg: background msg/s. $\hat P_{50}$: fraction above 50\,ms [95\,\% upper bound].}
+\caption{Software-path latency $D_{\mathrm{sw}}$ (ms) from the first violating sample to the delivered alarm, pooled over the four monitors. Completion: explicit after each sample (yes), on the next input (no), not needed (--). Bg: background msg/s. $\hat P_{50}$: fraction above 50\,ms [95\,\% upper bound].}
 \label{tab:latency}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lllrrrrrrrl@{}}
 \toprule
-\textbf{Path} & \textbf{Engine} & \textbf{Closing} & \textbf{Bg} & $\boldsymbol{n}$ & \textbf{mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{max} & $\boldsymbol{\hat P_{50}}$ \textbf{[UB]} \\
+\textbf{Path} & \textbf{Engine} & \textbf{Completion} & \textbf{Bg} & $\boldsymbol{n}$ & \textbf{mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{max} & $\boldsymbol{\hat P_{50}}$ \textbf{[UB]} \\
 \midrule
 NATS & RTLola & -- & 0 & 2039 & 2.3 & 2.0 & 3.7 & 7.2 & 40.1 & 0.000 [0.001] \\
 NATS & RTLola & -- & 2000 & 2039 & 2.1 & 1.9 & 3.5 & 5.7 & 48.8 & 0.000 [0.001] \\

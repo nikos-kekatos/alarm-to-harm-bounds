@@ -159,15 +159,15 @@ def tex(o):
         return " & ".join(str(c[f"{t:g}"]) for t in TAUS)
 
     L = [r"\begin{table}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3pt}",
-         r"\caption{Sensitivity of the verdicts under disconnection to three modelling choices (linear "
-         r"load-frequency plant, $\varepsilon=0$). Harm.: harmful classes; Com.: committed (simulated "
-         r"witness); budget: classes whose lower bound on $(\gamma^+_c-1)\Delta t$ exceeds $\Tresp'$; "
+         r"\caption{Sensitivity of the verdicts under isolation to three modelling choices (linear "
+         r"load-frequency plant, $\varepsilon=0$). Harm.: harmful scenarios; Irr.: irrecoverable (simulated "
+         r"witness); sufficient: scenarios whose lower bound on $\Biso$ exceeds $\tauext$; "
          r"held rows give a range.}",
          r"\label{tab:s2-sens}",
          r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
-         r" & & & & \multicolumn{5}{c}{\textbf{budget above $\boldsymbol{\Tresp'}$ (s)}} \\",
+         r" & & & & \multicolumn{5}{c}{\textbf{sufficient at $\boldsymbol{\tauext}$ (s)}} \\",
          r"\cmidrule(l){5-9}",
-         r"\textbf{Analysis} & \textbf{Harm.} & \textbf{Blind} & \textbf{Com.} & 0 & 0.1 & 0.5 & 1 & 2 \\",
+         r"\textbf{Analysis} & \textbf{Harm.} & \textbf{Blind} & \textbf{Irr.} & 0 & 0.1 & 0.5 & 1 & 2 \\",
          r"\midrule"]
     p = o["primary"]
     L.append(rf"Primary (unlimited ramp) & {p['harmful']} & {p['blind']} & {p['committed_witness']} & {cr(p['credit'])} \\")

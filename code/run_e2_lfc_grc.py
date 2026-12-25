@@ -54,15 +54,14 @@ def main():
                                   lin_witness=wit, p=p)
                     row = dict(eps=eps, channel=ch, signal=sig, theta=th, rho=rho, ramp=ramp,
                                T_lin=None if tl is None else tl * DT, T_lb=lb, T_ub=ub)
-                    if lb is not None and ub is not None and lb > ub + DT + 1e-9:   # sampled vs continuous
+                    if lb is not None and ub is not None and lb > ub + 1e-9:
                         row["inconsistent"] = True
                     rows.append(row)
                     print(f"[{time.time()-t0:6.0f}s] eps={eps} {ch:4} {sig:6} {th:<4} rho={rho} ramp={ramp}: "
                           f"lin={row['T_lin']} lb={lb} ub={ub}", flush=True)
     meta = dict(dt=DT, horizon=HORIZON, g_pu_per_s=grc.G_GRC, pm0=PM0, eps=EPSS, Ki=0.2,
-                dt_sim=0.005, note="T_lb certified (adversarial rate-limited Pm); T_ub achieved by "
-                "falsification on the nonlinear plant; T_lin linear no-GRC, same eps. Discrete T_hit is checked at samples; the continuous crossing can be "
-                "up to one sample earlier.")
+                dt_sim=0.01, method="rk4", note="T_lb certified (adversarial rate-limited Pm); T_ub achieved by "
+                "falsification on the nonlinear plant; T_lin linear no-GRC, same eps. Harm is evaluated at the sample instants for both bounds.")
     json.dump(dict(meta=meta, rows=rows), open(OUT, "w"), indent=1)
     bad = [r for r in rows if r.get("inconsistent")]
     print(f"done: {len(rows)} rows, inconsistent lb>ub: {len(bad)}")

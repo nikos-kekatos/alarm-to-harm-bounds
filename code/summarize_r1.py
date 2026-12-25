@@ -49,18 +49,18 @@ def tex_postmit():
                  and o["theta"] == th and o["rho"] == rho)
         gl, gu = o["g_post_lb"], o["g_post_ub"]
         if gu == 0:
-            post = "c"
+            post = "irr."
         elif gl == 0:
-            post = rf"[c, {f((gu - 1) * 0.05)}]"
+            post = rf"[irr., {f((gu - 1) * 0.05)}]"
         elif gl == gu:
             post = f((gl - 1) * 0.05)
         else:
             post = rf"[{f((gl - 1) * 0.05)}, {f((gu - 1) * 0.05)}]"
         return f"{f(r['slack_lb'])} / {post}"
     out = [r"\begin{table}[t]", r"\centering\small",
-           r"\caption{Response budgets on the linear load-frequency plant ($\varepsilon=0$, unlimited "
-           r"ramp), in s. Cell: lower bound on $G_c$ / $(\gamma^+_c-1)\Delta t$; [lower bound, achieved] "
-           r"where they differ. c: committed; blind: monitor blind; --: no harm within 120\,s.}",
+           r"\caption{Safe response budgets on the linear load-frequency plant ($\varepsilon=0$, unlimited "
+           r"ramp), in s. Cell: lower bound on $\Bid$ / $\Biso$; [lower bound, achieved] "
+           r"where they differ. irr.: irrecoverable under isolation; blind: monitor blind; --: no harm within 120\,s.}",
            r"\label{tab:lfc-postmit}",
            r"\begin{tabular}{@{}ll" + "c" * len(cols) + "@{}}", r"\toprule",
            r" & & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{\textbf{{{CH_NAME[ch]}}}}}" for ch in ("agc", "load")) + r" \\",

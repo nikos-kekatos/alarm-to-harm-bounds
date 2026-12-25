@@ -28,7 +28,7 @@ CLOSING = ["nats_rtlola_idle", "nats_rtlola_bg2k", "nats_rtlola_bg10k",
            "nats_tessla_idle", "nats_tessla_bg2k", "nats_tessla_bg10k",
            "fabric_rtlola_idle", "fabric_monpoly_idle", "fabric_tessla_idle",
            "fabric_rtlola_bg200", "fabric_monpoly_bg200", "fabric_tessla_bg200"]
-TAUS = [0.1, 0.5, 1.0, 2.0]   # tau' = response time plus delays outside the software path (r2: 1 and 2 s added)
+TAUS = [0.1, 0.5, 1.0, 2.0]   # tau' = response time plus delays outside the software path
 BLOCK_S = 10.0
 K = 10
 MON = {"MV2": r"$|\Delta V|>0.02$", "MV3": r"$|\Delta V|>0.03$",
@@ -112,7 +112,7 @@ def main():
                 worst["cls"] = "credit" if sigma > 0 else "response too slow"
                 row["per_tau"][f"{tau:g}"] = worst
             rows.append(row)
-    # a credit verdict needs the slack under disconnection.
+    # A credit verdict needs the slack under disconnection.
     # Thermal rows: G_lb is also a lower bound under disconnection (results/r3_thermal_post.json,
     # code/feeder/r3_thermal_post.py: return lag L = 0).  Voltage rows: slack under disconnection
     # not computed, so their effective-mitigation credit is reported as "not assessed".
@@ -124,12 +124,12 @@ def main():
             if c == "credit" and (row["layer"] == "voltage" or not thermal_ok):
                 c = "not assessed"
             t["cls_post"] = c
-    # 2026-11-18 (external review, items A and C): verdict of the slack test against the direction of
+    # Verdict of the slack test against the direction of
     # each bound.  G_lb is a LOWER bound on the budget, G_achieved an UPPER bound (attained by a witness).
     #   blind       witness-backed G = -inf
-    #   above       G_lb > tau' and G_lb also bounds the slack under disconnection (thermal rows)
+    #   sufficient  G_lb > tau' and G_lb also bounds the slack under disconnection (thermal rows)
     #   n.a.        G_lb > tau' under the effective-mitigation assumption only (voltage rows)
-    #   below       G_achieved <= tau' (the true budget, also under disconnection, is at most tau')
+    #   insufficient G_achieved <= tau' (the true budget, also under disconnection, is at most tau')
     #   unresolved  otherwise (no lower bound above tau' and no achieved value at or below tau')
     # The strict ">" is conservative at equality: Thm 2 bounds harm by Pr[D > sigma^+], and at
     # sigma^+ = 0 this is Pr[D > 0] = 1.
@@ -139,9 +139,9 @@ def main():
             if row["blind"]:
                 v = "blind"
             elif g is not None and g > tau:
-                v = "above" if t["cls_post"] == "credit" else "n.a."
+                v = "sufficient" if t["cls_post"] == "credit" else "n.a."
             elif a is not None and a <= tau:
-                v = "below"
+                v = "insufficient"
             else:
                 v = "unresolved"
             t["verdict"] = v
@@ -188,7 +188,8 @@ def main():
             return r"$\le$" + fm(a)
         if a is not None and abs(a - g) < 1e-9:
             return fm(g)
-        return f"[{fm(g)}, {fm(a)}]" if a is not None else fm(g)
+        lo = f"{math.floor(g / 6 + 1e-9) / 10:.1f}" if th else fm(g)   # lower bounds are rounded down
+        return f"[{lo}, {fm(a)}]" if a is not None else fm(g)
     # time-to-harm witness of the row replayed in the AC co-simulation (e5_feeder_cosim.json):
     # A1 voltage rows from part l1v (dagger if every matching witness fails), A5 rows all reach harm
     # (33 of 33, parts l1v and osc), thermal rows all reach the limit (18 of 18, part l1t).
@@ -204,27 +205,44 @@ def main():
 
     def ac_mark(row):
         return r"$^\dagger$" if ac_fail(row) else r"\checkmark"
-    L = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}llccrllrr@{}}", r"\toprule",
-         r"\textbf{Attack class} & \textbf{Monitor} & \textbf{AC} & \textbf{Disc.} & \textbf{$G$} & "
-         r"\textbf{$V_{0.5}$} & \textbf{$V_{2}$} & \textbf{$p^{\mathrm{blk}}_{0.5}$} & \textbf{$p^{\mathrm{ind}}_{0.5}$} \\",
-         r"\midrule"]
-    seen = set(); cur = None
+    # Rows are grouped by harm and monitor. A group whose rows agree in every column except G becomes one row.
+    COL = {"blind": "tabblind", "sufficient": "tabbudget", "insufficient": "tabbelow", "unresolved": "tabopen", "n.a.": "tabopen"}
+    HARM = {"voltage": r"\emph{Voltage harm}, $\Bid$ in s", "thermal": r"\emph{Thermal harm}, $\Bid$ in min"}
+    WORD = {4: "four", 6: "six"}
+
+    def vd(v):
+        return rf"\cellcolor{{{COL[v]}}}{v}"
+    L = [r"\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}", r"\begin{tabular}{@{}lcccccrr@{}}", r"\toprule",
+         r"& & & & \multicolumn{2}{c}{\textbf{Verdict at $\tauext$}} & \multicolumn{2}{c@{}}{\textbf{Evidence $p$}} \\",
+         r"\cmidrule(lr){5-6}\cmidrule(l){7-8}",
+         r"\textbf{Attack class} & \textbf{AC} & \textbf{Iso.} & \textbf{$\Bid$} & "
+         r"\textbf{0.5\,s} & \textbf{2\,s} & \textbf{blk} & \textbf{ind} \\", r"\midrule"]
+    groups = {}
     for row in rows:
-        key = (row["layer"], row["attack"], row["monitor"])
-        if key in seen:
-            continue
-        seen.add(key)
-        if row["layer"] != cur:
-            if cur is not None:
-                L.append(r"\midrule")
-            L.append(r"\multicolumn{9}{@{}l}{\emph{Voltage harm}, $G$ in s} \\" if row["layer"] == "voltage"
-                     else r"\multicolumn{9}{@{}l}{\emph{Thermal harm}, $G$ in min} \\")
-            cur = row["layer"]
-        t5, t2 = row["per_tau"]["0.5"], row["per_tau"]["2"]
-        disc = "--" if (row["blind"] or row["G_lb"] is None) else ("yes" if (row["layer"] == "thermal" and thermal_ok and row["G_lb"] is not None)
-                                          else "no")
-        L.append(f"{row['attack']} & {MON[row['monitor']]} & {ac_mark(row)} & {disc} & {g_pair(row)} & "
-                 f"{t5['verdict']} & {t2['verdict']} & {fp(t5['p_block'])} & {fp(t5['p'])} \\\\")
+        g = groups.setdefault((row["layer"], row["monitor"]), {})
+        g.setdefault(row["attack"], row)
+    for n_g, ((layer, mon), g) in enumerate(groups.items()):
+        if n_g:
+            L.append(r"\addlinespace[2pt]")
+        L.append(rf"\rowcolor{{tabhead}}\multicolumn{{8}}{{@{{}}l@{{}}}}{{{HARM[layer]}, monitor {MON[mon]}"
+                 + {"MV2": r"\,pu", "MV3": r"\,pu", "MT65": "", "MP05": r"\,MW"}[mon] + r"} \\")
+        cells = []
+        for row in g.values():
+            t5, t2 = row["per_tau"]["0.5"], row["per_tau"]["2"]
+            disc = "--" if (row["blind"] or row["G_lb"] is None) else ("yes" if (layer == "thermal" and thermal_ok) else "n.a.")
+            cells.append((row["attack"], ac_mark(row), disc, g_pair(row), vd(t5["verdict"]), vd(t2["verdict"]),
+                          fp(t5["p_block"]), fp(t5["p"])))
+        same = len({c[2:3] + c[4:] for c in cells}) == 1 and all(r["blind"] or r["G_lb"] is None for r in g.values())
+        if same:
+            c = cells[0]; gs = {x[3] for x in cells}
+            if len(gs) == 1:
+                gtxt = c[3]
+            else:       # achieved values only: print their range
+                v = sorted(r["G_achieved"] / (60 if layer == "thermal" else 1) for r in g.values())
+                gtxt = rf"$\le${v[0]:.1f}--{v[-1]:.1f}"
+            ac = c[1] if len({x[1] for x in cells}) == 1 else r"\checkmark/$^\dagger$"
+            cells = [(f"All {WORD[len(cells)]} scenarios", ac, c[2], gtxt) + c[4:]]
+        L += [" & ".join(c) + r" \\" for c in cells]
     L += [r"\bottomrule", r"\end{tabular}"]
     open(os.path.join(RES, "tab_insurance.tex"), "w").write("\n".join(L) + "\n")
     for row in rows:

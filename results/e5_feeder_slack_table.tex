@@ -1,38 +1,25 @@
 \begin{table}[t]
 \centering\small
-\caption{Feeder: gap $G$ of the threshold monitors ($T_{90}=5$\,s unless stated). $T^0_{\mathrm{hit}}$: time to harm from rest. Voltage rows in s, one value where lower bound and achieved value coincide; thermal rows in min, [lower bound, achieved]. $\le$: achieved value only; $-\infty$: blind.}
+\caption{Feeder: time to harm from rest $\Tharm$ and safe response budget under ideal mitigation $\Bid$ ($T_{90}=5$\,s unless stated). The thermal budgets also hold under isolation. Voltage values: lower bound and achieved value coincide. Thermal values: [lower bound, achieved]; $\le$: achieved value only. Red: blind ($-\infty$); orange: no time left; green: positive lower bound; yellow: no lower bound.}
 \label{tab:feeder-slack}
-\begin{tabular}{@{}lllr@{}}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Attack class & Monitor & $T_{\mathrm{hit}}^{0}$ & $G$ \\
+\textbf{Attack class} & \textbf{$\Tharm$} & \multicolumn{3}{c@{}}{\textbf{Budget $\Bid$ by monitor}} \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Voltage harm} ($V\le0.975$ or $V\ge1.05$\,pu), seconds} \\
-A1 $\rho=0.2$ & $|\Delta V|>0.02$ (DER buses) & 0.5 & 0 \\
-A1 $\rho=0.3$, ramp 20\,\%/s & $|\Delta V|>0.02$ (DER buses) & 1.2 & 0.4 \\
-A5 $|C|=13$, $T_{90}=1$\,s & $|\Delta V|>0.02$ (DER buses) & 0.3 & 0 \\
-A5 $|C|=13$ & $|\Delta V|>0.02$ (DER buses) & 1.3 & 0.4 \\
-A5 $|C|=13$, $T_{90}=10$\,s & $|\Delta V|>0.02$ (DER buses) & 2.6 & 0.9 \\
-A5 $|C|=4$ & $|\Delta V|>0.02$ (DER buses) & 2.4 & 1 \\
-A1 $\rho=0.2$ & $|\Delta V|>0.03$ (DER buses) & 0.5 & $-\infty$ \\
-A1 $\rho=0.3$, ramp 20\,\%/s & $|\Delta V|>0.03$ (DER buses) & 1.2 & $-\infty$ \\
-A5 $|C|=13$, $T_{90}=1$\,s & $|\Delta V|>0.03$ (DER buses) & 0.3 & $-\infty$ \\
-A5 $|C|=13$ & $|\Delta V|>0.03$ (DER buses) & 1.3 & $-\infty$ \\
-A5 $|C|=13$, $T_{90}=10$\,s & $|\Delta V|>0.03$ (DER buses) & 2.6 & $-\infty$ \\
-A5 $|C|=4$ & $|\Delta V|>0.03$ (DER buses) & 2.4 & $-\infty$ \\
+\rowcolor{tabhead}\emph{Voltage harm}, in s & & $|\Delta V|>0.02$\,pu & $|\Delta V|>0.03$\,pu & \\
+A1 $\rho=0.2$ & 0.5 & \cellcolor{tabbelow}0 & \cellcolor{tabblind}$-\infty$ &  \\
+A1 $\rho=0.3$, ramp 20\,\%/s & 1.2 & \cellcolor{tabbudget}0.4 & \cellcolor{tabblind}$-\infty$ &  \\
+A5 $|C|=13$, $T_{90}=1$\,s & 0.3 & \cellcolor{tabbelow}0 & \cellcolor{tabblind}$-\infty$ &  \\
+A5 $|C|=13$ & 1.3 & \cellcolor{tabbudget}0.4 & \cellcolor{tabblind}$-\infty$ &  \\
+A5 $|C|=13$, $T_{90}=10$\,s & 2.6 & \cellcolor{tabbudget}0.9 & \cellcolor{tabblind}$-\infty$ &  \\
+A5 $|C|=4$ & 2.4 & \cellcolor{tabbudget}1 & \cellcolor{tabblind}$-\infty$ &  \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Thermal harm} ($T\ge75\,^\circ$C), minutes} \\
-A1 $\rho=0.35$ & $T>65\,^\circ$C (any line) & [10.2, 10.4] & [5.8, 6.2] \\
-A1 $\rho=0.35$, ramp 0.2\,\%/s & $T>65\,^\circ$C (any line) & [10.3, 12.0] & [5.8, 6.2] \\
-A1 $\rho=0.4$ & $T>65\,^\circ$C (any line) & [7.7, 7.8] & [4.2, 4.4] \\
-A1 $\rho=0.4$, ramp 0.2\,\%/s & $T>65\,^\circ$C (any line) & [7.7, 9.7] & [4.2, 4.4] \\
-A1 $\rho=0.35$ & $|\Delta V|>0.02$ (DER buses) & [10.2, 10.4] & $-\infty$ \\
-A1 $\rho=0.35$, ramp 0.2\,\%/s & $|\Delta V|>0.02$ (DER buses) & [10.3, 12.0] & $-\infty$ \\
-A1 $\rho=0.4$ & $|\Delta V|>0.02$ (DER buses) & [7.7, 7.8] & $-\infty$ \\
-A1 $\rho=0.4$, ramp 0.2\,\%/s & $|\Delta V|>0.02$ (DER buses) & [7.7, 9.7] & $-\infty$ \\
-A1 $\rho=0.35$ & $|\Delta P_{12}|>0.5$\,MW (head) & [10.2, 10.4] & $\le$8.5 \\
-A1 $\rho=0.35$, ramp 0.2\,\%/s & $|\Delta P_{12}|>0.5$\,MW (head) & [10.3, 12.0] & $\le$9.7 \\
-A1 $\rho=0.4$ & $|\Delta P_{12}|>0.5$\,MW (head) & [7.7, 7.8] & $\le$6.2 \\
-A1 $\rho=0.4$, ramp 0.2\,\%/s & $|\Delta P_{12}|>0.5$\,MW (head) & [7.7, 9.7] & $\le$7.7 \\
+\rowcolor{tabhead}\emph{Thermal harm}, in min & & $T>65\,^\circ$C & $|\Delta V|>0.02$\,pu & $|\Delta P_{12}|>0.5$\,MW \\
+A1 $\rho=0.35$ & [10.2, 10.4] & \cellcolor{tabbudget}[5.8, 6.2] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$8.5 \\
+A1 $\rho=0.35$, ramp 0.2\,\%/s & [10.2, 12.0] & \cellcolor{tabbudget}[5.8, 6.2] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$9.7 \\
+A1 $\rho=0.4$ & [7.7, 7.8] & \cellcolor{tabbudget}[4.1, 4.4] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$6.2 \\
+A1 $\rho=0.4$, ramp 0.2\,\%/s & [7.7, 9.7] & \cellcolor{tabbudget}[4.1, 4.4] & \cellcolor{tabblind}$-\infty$ & \cellcolor{tabopen}$\le$7.7 \\
 \bottomrule
 \end{tabular}
 \end{table}

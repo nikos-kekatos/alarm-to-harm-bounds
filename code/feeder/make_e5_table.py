@@ -3,6 +3,7 @@
 results/e5_feeder_slack_table.tex (tab:feeder-slack) from the E5 JSON files.
 No number in either table is typed by hand."""
 import json
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +16,11 @@ def num(v, nd=2):
         return "--"
     s = f"{v:.{nd}f}"
     return s.rstrip("0").rstrip(".") if "." in s else s
+
+
+def lo1(sec):
+    """Lower bound in minutes, rounded down to one decimal."""
+    return f"{math.floor(sec / 6 + 1e-9) / 10:.1f}"
 
 
 def ac_mark(cos, part, idx):
@@ -53,7 +59,7 @@ def l1_table():
                 lb, ub = r["T_lb"], r["T_ub_quad"]
                 if lb is None:
                     return "--"
-                lo = f"{lb / 60:.1f}"          # fixed one decimal (minutes)
+                lo = lo1(lb)          # fixed one decimal (minutes)
                 hi = r"$>$" + num(r["horizon_s"] / 60, 0) if ub is None else f"{ub / 60:.1f}"
                 return f"[{lo}, {hi}]"
         raise KeyError((tt, rho, ramp))
@@ -61,15 +67,15 @@ def l1_table():
     out = []
     out.append(r"\begin{table}[t]")
     out.append(r"\centering\small")
-    # 2026-11-18 (external review): short caption; the witness-failure counts
+    # The witness-failure counts
     # (mv/mt witness_failures of n_finite) are stated in Sec. 7 with a src line.
-    out.append(r"\caption{Feeder: worst-case time to harm. Voltage layer: $T_{\mathrm{hit}}$ (s) on the linear model, "
+    out.append(r"\caption{Feeder: worst-case time to harm. Voltage layer: $\Tharm$ (s) on the linear model, "
                r"best step or ramp-to-full attack in parentheses. Thermal layer: [lower bound, achieved] (min). "
                r"$^\dagger$: witness does not reach harm in the AC co-simulation.}")
     out.append(r"\label{tab:feeder}")
     out.append(r"\begin{tabular}{@{}llrrr@{}}")
     out.append(r"\toprule")
-    out.append(r"\multicolumn{5}{@{}l}{\emph{Voltage layer}: $T_{\mathrm{hit}}$ [s] (step)} \\")
+    out.append(r"\multicolumn{5}{@{}l}{\emph{Voltage layer}: $\Tharm$ [s] (step)} \\")
     out.append(r"Attack & Parameters & $T_{90}=1$\,s & $T_{90}=5$\,s & $T_{90}=10$\,s \\")
     out.append(r"\midrule")
     for rho, ramp in [(0.2, None), (0.3, None), (0.4, None), (0.2, 0.2), (0.3, 0.2), (0.4, 0.2), (0.4, 0.02), (0.4, 0.002)]:
@@ -93,9 +99,6 @@ def l1_table():
 def slack_table():
     V = L("slack_v")["rows"]
     T = L("slack_T")["rows"]
-    MON = {"MV2": r"$|\Delta V|>0.02$ (DER buses)", "MV3": r"$|\Delta V|>0.03$ (DER buses)",
-           "MT65": r"$T>65\,^\circ$C (any line)", "MP05": r"$|\Delta P_{12}|>0.5$\,MW (head)"}
-
     def cls(c):
         if c["attack"] == "A1":
             s = f"A1 $\\rho={num(c['rho'])}$"
@@ -130,27 +133,55 @@ def slack_table():
             return "no harm found"
         if lb is None:
             return r"$\le$" + f(ub)
-        return f"[{f(lb)}, {f(ub)}]"
+        return f"[{lo1(lb)}, {f(ub)}]"
 
-    out = [r"\begin{table}[t]", r"\centering\small",
-           r"\caption{Feeder: gap $G$ of the threshold monitors ($T_{90}=5$\,s unless stated). $T^0_{\mathrm{hit}}$: "
-           r"time to harm from rest. Voltage rows in s, one value where lower bound and achieved value coincide; "
-           r"thermal rows in min, [lower bound, achieved]. $\le$: achieved value only; $-\infty$: blind.}",
-           r"\label{tab:feeder-slack}",
-           r"\begin{tabular}{@{}lllr@{}}", r"\toprule",
-           r"Attack class & Monitor & $T_{\mathrm{hit}}^{0}$ & $G$ \\", r"\midrule",
-           r"\multicolumn{4}{@{}l}{\emph{Voltage harm} ($V\le0.975$ or $V\ge1.05$\,pu), seconds} \\"]
-    for r in V:
-        t0, gv = vrow(r)
-        out.append(f"{cls(r['cfg'])} & {MON[r['cfg']['monitor']]} & {t0} & {gv} \\\\")
-    out.append(r"\midrule")
-    out.append(r"\multicolumn{4}{@{}l}{\emph{Thermal harm} ($T\ge75\,^\circ$C), minutes} \\")
+    # One row per attack class, one column per monitor. Shading: blind / zero / positive lower bound / achieved value only.
+    def shade(g):
+        if "infty" in g:
+            return r"\cellcolor{tabblind}" + g
+        if g == "0":
+            return r"\cellcolor{tabbelow}" + g
+        if r"\le" in g:
+            return r"\cellcolor{tabopen}" + g
+        return r"\cellcolor{tabbudget}" + g
+
+    def panel(rows, mons, value, t0):
+        order, cell = [], {}
+        for r in rows:
+            k = cls(r["cfg"])
+            if k not in order:
+                order.append(k)
+            assert (k, r["cfg"]["monitor"]) not in cell, k
+            cell[k, r["cfg"]["monitor"]] = (t0(r), value(r))
+        assert len(cell) == len(order) * len(mons), "incomplete grid"
+        for k in order:
+            assert len({cell[k, m][0] for m in mons}) == 1, "time to harm differs between monitors"
+            out.append(f"{k} & {cell[k, mons[0]][0]} & " + " & ".join(shade(cell[k, m][1]) for m in mons)
+                       + (" & " if len(mons) == 2 else "") + r" \\")
+
     TH = {(r["tau_th"], r["rho"], r["ramp"]): r for r in L("l1t")["rows"]}
-    for r in T:
+
+    def t0_thermal(r):
         c = r["cfg"]
         l1 = TH[(c["tau_th"], c["rho"], c.get("ramp"))]
-        t0 = "--" if l1["T_ub_quad"] is None else f"[{l1['T_lb'] / 60:.1f}, {l1['T_ub_quad'] / 60:.1f}]"
-        out.append(f"{cls(c)} & {MON[c['monitor']]} & {t0} & {trow(r)} \\\\")
+        return "--" if l1["T_ub_quad"] is None else f"[{lo1(l1['T_lb'])}, {l1['T_ub_quad'] / 60:.1f}]"
+
+    out = [r"\begin{table}[t]", r"\centering\small",
+           r"\caption{Feeder: time to harm from rest $\Tharm$ and safe response budget under ideal mitigation $\Bid$ "
+           r"($T_{90}=5$\,s unless stated). The thermal budgets also hold under isolation. Voltage values: lower bound and achieved value coincide. Thermal values: "
+           r"[lower bound, achieved]; $\le$: achieved value only. Red: blind ($-\infty$); orange: no time "
+           r"left; green: positive lower bound; yellow: no lower bound.}",
+           r"\label{tab:feeder-slack}",
+           r"\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}",
+           r"\begin{tabular}{@{}lcccc@{}}", r"\toprule",
+           r"\textbf{Attack class} & \textbf{$\Tharm$} & \multicolumn{3}{c@{}}{\textbf{Budget $\Bid$ by monitor}} \\",
+           r"\midrule",
+           r"\rowcolor{tabhead}\emph{Voltage harm}, in s & & $|\Delta V|>0.02$\,pu & $|\Delta V|>0.03$\,pu & \\"]
+    panel(V, ["MV2", "MV3"], lambda r: vrow(r)[1], lambda r: vrow(r)[0])
+    out.append(r"\midrule")
+    out.append(r"\rowcolor{tabhead}\emph{Thermal harm}, in min & & $T>65\,^\circ$C & $|\Delta V|>0.02$\,pu & "
+               r"$|\Delta P_{12}|>0.5$\,MW \\")
+    panel(T, ["MT65", "MV2", "MP05"], trow, t0_thermal)
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(os.path.join(RES, "e5_feeder_slack_table.tex"), "w").write("\n".join(out) + "\n")
 

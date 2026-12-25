@@ -48,7 +48,7 @@ def ramp_label(r, tex):
 def tex(sc=0.005):
     ncol = len(TEX_RHOS) * len(TEX_RAMPS)
     out = [r"\begin{table}[t]", r"\centering\small",
-           r"\caption{Worst-case time to harm $T_{\mathrm{hit}}$ (s) on the linear load-frequency plant "
+           r"\caption{Worst-case time to harm $\Tharm$ (s) on the linear load-frequency plant "
            r"with background imbalance $|w_i|\le0.005$\,pu, by capability $\rho$ (pu of 2000\,MW) and "
            r"attack ramp limit (pu/s). --: no harm within 120\,s.}",
            r"\label{tab:lfc-thit}",
@@ -135,9 +135,9 @@ def tex_slack_both(path0, path5, ramp=None, rhos=(0.1, 0.3), eps5=0.005):
                 body.append(f"{first} & {spec} & {e:g} & " + " & ".join(cells) + r" \\")
     body += [r"\bottomrule", r"\end{tabular}"]
     head = [r"\begin{table}[p]", r"\centering\small",
-            r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, unlimited ramp, "
+            r"\caption{Safe response budget under ideal mitigation, linear load-frequency plant, unlimited ramp, "
             rf"without imbalance ($\varepsilon=0$) and with adversarial imbalance $|w_i|\le{eps5:g}$\,pu. "
-            r"Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. "
+            r"Cell: $\Tharm$ / $\Bid$ (s); [lower bound, achieved] where they differ. "
             r"blind: monitor blind; --: no harm within 120\,s.}",
             r"\label{tab:lfc-slack}"]
     return ("\\sbox{\\fitbox}{%\n" + "\n".join(body) + "}\n" + "\n".join(head)
@@ -210,13 +210,13 @@ def tex_slack(path_json, ramp=None, rhos=(0.1, 0.3), eps=0.0):
         return f"{_f(r['T_hit_L1'])} / [{_f(lb)}, {_f(ub)}]"
     cols = [(ch, rho) for ch in ("agc", "load") for rho in rhos]
     out = [r"\begin{table}[t]", r"\centering\small",
-           (r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, "
+           (r"\caption{Safe response budget under ideal mitigation, linear load-frequency plant, "
             r"$\varepsilon=0$, unlimited ramp. "
             if eps == 0 else
-            r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, "
+            r"\caption{Safe response budget under ideal mitigation, linear load-frequency plant, "
             rf"adversarial imbalance $|w_i|\le{eps:g}$\,pu, unlimited ramp. ")
            +
-           r"Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. "
+           r"Cell: $\Tharm$ / $\Bid$ (s); [lower bound, achieved] where they differ. "
            r"blind: monitor blind; --: no harm within 120\,s.}", (r"\label{tab:lfc-slack}" if eps == 0 else r"\label{tab:lfc-slack-eps}"),
            r"\begin{tabular}{@{}ll" + "c" * len(cols) + "@{}}", r"\toprule",
            r" & & " + " & ".join(rf"\multicolumn{{{len(rhos)}}}{{c}}{{\textbf{{{CH_NAME[ch]}}}}}" for ch in ("agc", "load")) + r" \\",
@@ -285,9 +285,9 @@ def tex_slack_both(path0, path5, ramp=None, rhos=(0.1, 0.3), eps5=0.005):
                 body.append(f"{first} & {spec} & {e:g} & " + " & ".join(cells) + r" \\")
     body += [r"\bottomrule", r"\end{tabular}"]
     head = [r"\begin{table}[p]", r"\centering\small",
-            r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, unlimited ramp, "
+            r"\caption{Safe response budget under ideal mitigation, linear load-frequency plant, unlimited ramp, "
             rf"without imbalance ($\varepsilon=0$) and with adversarial imbalance $|w_i|\le{eps5:g}$\,pu. "
-            r"Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. "
+            r"Cell: $\Tharm$ / $\Bid$ (s); [lower bound, achieved] where they differ. "
             r"blind: monitor blind; --: no harm within 120\,s.}",
             r"\label{tab:lfc-slack}"]
     return ("\\sbox{\\fitbox}{%\n" + "\n".join(body) + "}\n" + "\n".join(head)

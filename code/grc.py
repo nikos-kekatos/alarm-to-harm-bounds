@@ -22,10 +22,10 @@ which covers the within-step drift.  Fully adversarial generators make the bound
 conservative, by up to roughly 2*g*T of mechanical power.
 
 UPPER BOUND (achieved).  Simulate the full nonlinear plant (9 states, GRC as
-saturation of dPm/dt, explicit Euler at DT_SIM) from equilibrium against a batch
+saturation of dPm/dt, fourth-order Runge-Kutta) from equilibrium against a batch
 of admissible attacks (step, square waves, the linear-model optimum, random
 search with local refinement) and constant background imbalances at the corners
-of |w_i| <= eps; the earliest harm found is T_ub.
+of |w_i| <= eps; the earliest harm found at a sample instant is T_ub.
 
 INITIAL CONDITION.  Equilibrium plus background load noise |w_i| <= eps (see
 lfc.py).  An independent box on the states is not used: its corners are not in
@@ -176,9 +176,11 @@ class LowerBound:
 # nonlinear simulator (full 9-state plant with GRC), batched
 # --------------------------------------------------------------------------- #
 def simulate_batch(attacks, channel, x0s, sig, theta, dt_a, g=G_GRC, dt_sim=0.005,
-                   horizon=120.0, p=lfc.P, w=None):
+                   horizon=120.0, p=lfc.P, w=None, method="euler", at_samples=False):
     """attacks: (B, K) piecewise-constant on dt_a; x0s: (B, 9); w: (B, 2)
     constant background load imbalance per area (or None).
+    method: "euler" or "rk4" (the input is constant over each step).
+    at_samples: evaluate harm only at the sample instants k*dt_a, as the time to harm is defined.
     Returns first-harm time per trajectory (np.inf if none)."""
     Kp, Tp, Tt, Tg, R, B_, T, Ki = (p[k] for k in ("Kp", "Tp", "Tt", "Tg", "R", "B", "T", "Ki"))
     X = np.array(x0s, float)
@@ -191,26 +193,34 @@ def simulate_batch(attacks, channel, x0s, sig, theta, dt_a, g=G_GRC, dt_sim=0.00
     for s in range(steps + 1):
         k = min(s // per, K - 1)
         a = attacks[:, k]
-        f1, Pm1, Pv1, f2, Pm2, Pv2, Pt, z1, z2 = X.T
         PL1 = (a if channel == "load" else 0.0) + w[:, 0]
         PL2 = w[:, 1]
-        u1 = -Ki * z1 + (a if channel == "agc" else 0.0)
-        u2 = -Ki * z2
-        df1 = (Kp / Tp) * (Pm1 - PL1 - Pt) - f1 / Tp
-        df2 = (Kp / Tp) * (Pm2 - PL2 + Pt) - f2 / Tp
-        dPm1 = np.clip((Pv1 - Pm1) / Tt, -g, g)
-        dPm2 = np.clip((Pv2 - Pm2) / Tt, -g, g)
-        dPv1 = (u1 - f1 / R - Pv1) / Tg
-        dPv2 = (u2 - f2 / R - Pv2) / Tg
-        dPt = T * (f1 - f2)
-        y = {"f1": f1, "Ptie": Pt, "rocof1": df1}[sig]
-        newly = (np.abs(y) >= theta) & np.isinf(hit)
-        hit[newly] = s * dt_sim
-        if np.all(np.isfinite(hit)):
-            break
-        dz1 = B_ * f1 + Pt
-        dz2 = B_ * f2 - Pt
-        X = X + dt_sim * np.stack([df1, dPm1, dPv1, df2, dPm2, dPv2, dPt, dz1, dz2], 1)
+        ua = a if channel == "agc" else 0.0
+
+        def rhs(X):
+            f1, Pm1, Pv1, f2, Pm2, Pv2, Pt, z1, z2 = X.T
+            u1 = -Ki * z1 + ua
+            u2 = -Ki * z2
+            df1 = (Kp / Tp) * (Pm1 - PL1 - Pt) - f1 / Tp
+            df2 = (Kp / Tp) * (Pm2 - PL2 + Pt) - f2 / Tp
+            dPm1 = np.clip((Pv1 - Pm1) / Tt, -g, g)
+            dPm2 = np.clip((Pv2 - Pm2) / Tt, -g, g)
+            dPv1 = (u1 - f1 / R - Pv1) / Tg
+            dPv2 = (u2 - f2 / R - Pv2) / Tg
+            return np.stack([df1, dPm1, dPv1, df2, dPm2, dPv2, T * (f1 - f2),
+                             B_ * f1 + Pt, B_ * f2 - Pt], 1)
+        k1 = rhs(X)
+        if not at_samples or s % per == 0:
+            y = {"f1": X[:, 0], "Ptie": X[:, 6], "rocof1": k1[:, 0]}[sig]
+            newly = (np.abs(y) >= theta) & np.isinf(hit)
+            hit[newly] = s * dt_sim
+            if np.all(np.isfinite(hit)):
+                break
+        if method == "rk4":
+            k2 = rhs(X + dt_sim / 2 * k1); k3 = rhs(X + dt_sim / 2 * k2); k4 = rhs(X + dt_sim * k3)
+            X = X + dt_sim / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        else:
+            X = X + dt_sim * k1
     return hit
 
 
@@ -253,7 +263,7 @@ def candidate_attacks(rho, ramp, dt_a, horizon, rng, lin_witness=None, n_random=
 
 
 def T_ub(channel, sig, theta, rho, ramp, eps, dt_a, horizon, g=G_GRC, seed=0,
-         lin_witness=None, refine_rounds=2, p=lfc.P):
+         lin_witness=None, refine_rounds=2, p=lfc.P, method="rk4", dt_sim=0.01):
     """Earliest harm found from equilibrium, with constant background imbalance
     at the corners of |w_i| <= eps (admissible noise)."""
     rng = np.random.default_rng(seed)
@@ -265,7 +275,7 @@ def T_ub(channel, sig, theta, rho, ramp, eps, dt_a, horizon, g=G_GRC, seed=0,
         A = np.repeat(Cset, len(ws), 0)
         W = np.tile(np.array(ws), (Cset.shape[0], 1))
         h = simulate_batch(A, channel, np.zeros((A.shape[0], 9)), sig, theta, dt_a, g,
-                           horizon=horizon, p=p, w=W)
+                           dt_sim=dt_sim, horizon=horizon, p=p, w=W, method=method, at_samples=True)
         return h.reshape(Cset.shape[0], len(ws)).min(1)
 
     h = run(C)

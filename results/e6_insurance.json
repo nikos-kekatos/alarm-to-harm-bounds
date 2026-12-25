@@ -66,7 +66,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -89,7 +89,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -112,7 +112,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -135,7 +135,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -208,7 +208,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -231,7 +231,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -254,7 +254,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -303,7 +303,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -326,7 +326,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -349,7 +349,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -372,7 +372,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -444,7 +444,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -467,7 +467,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -490,7 +490,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -585,7 +585,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -608,7 +608,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -703,7 +703,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -726,7 +726,7 @@
      },
      "cls": "response too slow",
      "cls_post": "response too slow",
-     "verdict": "below",
+     "verdict": "insufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1262,7 +1262,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1285,7 +1285,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1308,7 +1308,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1331,7 +1331,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1374,7 +1374,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1397,7 +1397,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1420,7 +1420,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1443,7 +1443,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1486,7 +1486,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1509,7 +1509,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1532,7 +1532,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1555,7 +1555,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1598,7 +1598,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1621,7 +1621,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1644,7 +1644,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",
@@ -1667,7 +1667,7 @@
      },
      "cls": "credit",
      "cls_post": "credit",
-     "verdict": "above",
+     "verdict": "sufficient",
      "portfolio": {
       "k": 10,
       "p_used": "p_block",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the nonlinear falsifier against the exact linear time to harm.
 
-With g = infinity the GRC simulator (explicit Euler, 5 ms) must reproduce the
+With g = infinity the GRC simulator (fourth-order Runge-Kutta, 10 ms) must reproduce the
 linear plant.  For every finite worst-case witness (unlimited ramp, eps = 0,
 rho in {0.1, 0.3}) we simulate the witness and compare its first harm time with
 the exact sampled T_hit.  Writes results/e2_grc_simcheck.json.
@@ -34,7 +34,8 @@ def main():
                 a, _ = tth.witness(g, d, rho, t, side)
                 A = np.array([np.concatenate([a, np.full(20, a[-1])])])
                 hsim = float(grc.simulate_batch(A, ch, np.zeros((1, 9)), sig, th, DT,
-                                                g=np.inf, dt_sim=0.005, horizon=T + 1.0, p=p)[0])
+                                                g=np.inf, dt_sim=0.01, horizon=T + 1.0, p=p,
+                                                method="rk4", at_samples=True)[0])
                 rows.append(dict(channel=ch, signal=sig, theta=th, rho=rho, T_linear=T,
                                  T_sim=hsim, diff_s=T - hsim))
     diffs = [r["diff_s"] for r in rows]

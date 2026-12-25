@@ -173,22 +173,22 @@ def figure(S):
     plt.rcParams.update({"font.size": 7, "font.family": "serif", "axes.linewidth": 0.6,
                          "lines.linewidth": 1.0, "legend.fontsize": 6})
     panels = [
-        ("(a) NATS, time-points closed per sample", [
+        ("(a) NATS, explicit completion of each sample", [
             ("nats_rtlola_idle", "RTLola, idle", "0.0", "-"),
             ("nats_rtlola_bg10k", "RTLola, 10k msg/s", "0.0", "--"),
             ("nats_monpoly_idle", "MonPoly, idle", "0.45", "-"),
             ("nats_monpoly_bg10k", "MonPoly, 10k msg/s", "0.45", "--"),
             ("nats_tessla_idle", "TeSSLa, idle", "0.7", "-"),
             ("nats_tessla_bg10k", "TeSSLa, 10k msg/s", "0.7", "--")]),
-        ("(b) No time-point closing, and RV-Fabric path", [
-            ("nats_monpoly_nt_idle", "MonPoly, no closing, idle", "0.0", ":"),
-            ("nats_tessla_nt_idle", "TeSSLa, no closing, idle", "0.55", (0, (4, 1, 1, 1))),
-            ("nats_tessla_nt_bg2k", "TeSSLa, no closing, 2k msg/s", "0.3", "-."),
+        ("(b) No explicit completion, and RV-Fabric path", [
+            ("nats_monpoly_nt_idle", "MonPoly, no completion, idle", "0.0", ":"),
+            ("nats_tessla_nt_idle", "TeSSLa, no completion, idle", "0.55", (0, (4, 1, 1, 1))),
+            ("nats_tessla_nt_bg2k", "TeSSLa, no completion, 2k msg/s", "0.3", "-."),
             ("fabric_rtlola_idle", "Fabric RTLola, idle", "0.0", "-"),
             ("fabric_tessla_bg200", "Fabric TeSSLa, 200 msg/s", "0.6", "--")]),
     ]
     fig, axes = plt.subplots(2, 1, figsize=(3.4, 4.4), sharex=True)
-    sigmas = [0.05, 0.1, 0.2]          # reference latencies (r3: not slack values)
+    sigmas = [0.05, 0.1, 0.2]          # reference latencies
     for ax, (title, curves) in zip(axes, panels):
         for name, lab, col, ls in curves:
             if name not in S:
@@ -217,12 +217,12 @@ def table(S, runs):
     f = lambda v: f"{v * 1e3:.1f}"
     lines = [r"\begin{table}[t]", r"\centering", r"\small",
              r"\caption{Software-path latency $D_{\mathrm{sw}}$ (ms) from the first violating sample to the "
-             r"delivered verdict, pooled over the four monitors. Closing: per sample (yes), on the next input (no), "
+             r"delivered alarm, pooled over the four monitors. Completion: explicit after each sample (yes), on the next input (no), "
              r"not needed (--). Bg: background msg/s. $\hat P_{50}$: fraction above 50\,ms [95\,\% upper bound].}",
              r"\label{tab:latency}",
              r"\setlength{\tabcolsep}{4pt}",
              r"\begin{tabular}{@{}lllrrrrrrrl@{}}", r"\toprule",
-             r"\textbf{Path} & \textbf{Engine} & \textbf{Closing} & \textbf{Bg} & $\boldsymbol{n}$ & \textbf{mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{max} & $\boldsymbol{\hat P_{50}}$ \textbf{[UB]} \\",
+             r"\textbf{Path} & \textbf{Engine} & \textbf{Completion} & \textbf{Bg} & $\boldsymbol{n}$ & \textbf{mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{max} & $\boldsymbol{\hat P_{50}}$ \textbf{[UB]} \\",
              r"\midrule"]
     prev = None
     for name, eng, path, close, bg in CONFIGS:
