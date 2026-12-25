@@ -19,13 +19,17 @@ for e in ("rtlola", "monpoly", "tessla"):
                   median_ms_per_run=[float(np.median(d) * 1e3) for _, d in X], p99_ms_per_run=[float(np.quantile(d, .99) * 1e3) for _, d in X], block_length_s={})
     for L in LENS:
         n = sum(len(set(t // L)) for t, _ in X); b = out[e]["block_length_s"][str(L)] = dict(blocks=n)
+        b["min_alarms_per_block"] = min(int(np.bincount((t // L).astype(int)).min()) for t, _ in X)
+        b["blocks_without_incomplete_last"] = nf = sum(int(t.max() // L) for t, _ in X)
         for x in XS:
             k = sum(len(set(t[d > x] // L)) for t, d in X)
-            b[f"{x:g}"] = dict(late_alarms=int((D > x).sum()), late=k, ub95=cp(k, n, .95), ub_bonferroni=cp(k, n, 1 - .05 / 12))
+            b[f"{x:g}"] = dict(late_alarms=int((D > x).sum()), late=k, ub95=cp(k, n, .95), ub_bonferroni=cp(k, n, 1 - .05 / 12), ub_3engines=cp(k, n, 1 - .05 / 3))
+            kf = sum(len({b_ for b_ in t[d > x] // L if b_ < t.max() // L}) for t, d in X)
+            b[f"{x:g}"].update(ub95_full=cp(kf, nf, .95), ub_3engines_full=cp(kf, nf, 1 - .05 / 3))
 json.dump(out, open(os.path.join(HERE, "..", "results", "e4_latency_feeder.json"), "w"), indent=1)
 for e, r in out.items():
     print(e, {k: v for k, v in r.items() if k != "block_length_s"})
-    for L, b in r["block_length_s"].items(): print("  ", L, b["blocks"], {k: (v["late_alarms"], v["late"], round(v["ub95"], 4), round(v["ub_bonferroni"], 4)) for k, v in b.items() if k != "blocks"})
+    for L, b in r["block_length_s"].items(): print("  ", L, b["blocks"], {k: (v["late_alarms"], v["late"], round(v["ub95"], 4), round(v["ub_bonferroni"], 4)) for k, v in b.items() if isinstance(v, dict)})
 
 up = lambda v: f"{math.ceil(v * 1000 - 1e-9) / 1000:.3f}"
 rng = lambda v, f: f"{min(v):{f}}--{max(v):{f}}"
