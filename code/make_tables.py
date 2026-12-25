@@ -135,7 +135,7 @@ def tex_slack_both(path0, path5, ramp=None, rhos=(0.1, 0.3), eps5=0.005):
                 body.append(f"{first} & {spec} & {e:g} & " + " & ".join(cells) + r" \\")
     body += [r"\bottomrule", r"\end{tabular}"]
     head = [r"\begin{table}[p]", r"\centering\small",
-            r"\caption{Slack under the effective-mitigation assumption, linear load-frequency plant, unlimited ramp, "
+            r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, unlimited ramp, "
             rf"without imbalance ($\varepsilon=0$) and with adversarial imbalance $|w_i|\le{eps5:g}$\,pu. "
             r"Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. "
             r"blind: monitor blind; --: no harm within 120\,s.}",
@@ -210,10 +210,10 @@ def tex_slack(path_json, ramp=None, rhos=(0.1, 0.3), eps=0.0):
         return f"{_f(r['T_hit_L1'])} / [{_f(lb)}, {_f(ub)}]"
     cols = [(ch, rho) for ch in ("agc", "load") for rho in rhos]
     out = [r"\begin{table}[t]", r"\centering\small",
-           (r"\caption{Slack under the effective-mitigation assumption, linear load-frequency plant, "
+           (r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, "
             r"$\varepsilon=0$, unlimited ramp. "
             if eps == 0 else
-            r"\caption{Slack under the effective-mitigation assumption, linear load-frequency plant, "
+            r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, "
             rf"adversarial imbalance $|w_i|\le{eps:g}$\,pu, unlimited ramp. ")
            +
            r"Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. "
@@ -285,7 +285,7 @@ def tex_slack_both(path0, path5, ramp=None, rhos=(0.1, 0.3), eps5=0.005):
                 body.append(f"{first} & {spec} & {e:g} & " + " & ".join(cells) + r" \\")
     body += [r"\bottomrule", r"\end{tabular}"]
     head = [r"\begin{table}[p]", r"\centering\small",
-            r"\caption{Slack under the effective-mitigation assumption, linear load-frequency plant, unlimited ramp, "
+            r"\caption{Margin under the effective-mitigation assumption, linear load-frequency plant, unlimited ramp, "
             rf"without imbalance ($\varepsilon=0$) and with adversarial imbalance $|w_i|\le{eps5:g}$\,pu. "
             r"Cell: $T_{\mathrm{hit}}$ / gap $G$ (s); [lower bound, achieved] where they differ. "
             r"blind: monitor blind; --: no harm within 120\,s.}",

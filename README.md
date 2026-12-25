@@ -4,7 +4,7 @@ Code, specifications and results for bounds on the time that a runtime monitor l
 between its first violating sample and physical harm. The repository contains:
 
 - the time to harm of amplitude- and ramp-limited attacks on linear plants;
-- the evidence-to-harm slack of threshold monitors, bounded from both sides by linear
+- the alarm-to-harm margin of threshold monitors, bounded from both sides by linear
   programs, with and without disconnection of the attacker;
 - two case studies, a two-area load-frequency benchmark and the IEEE 33-bus feeder;
 - the software latency of RTLola, MonPoly and TeSSLa monitors on a message broker.
@@ -16,6 +16,8 @@ between its first violating sample and physical harm. The repository contains:
 | `latency/` | latency harness, monitor specifications, replay trace, measured events |
 | `results/` | result files (JSON) and generated tables (LaTeX) |
 | `docs/RESULTS_MAP.md` | script and result file behind each table |
+
+In the code and the result files, "slack" means the alarm-to-harm margin.
 
 ## Installation
 
